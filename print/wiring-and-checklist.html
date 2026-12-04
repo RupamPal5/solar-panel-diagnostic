@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solar panel diagnostic — wiring &amp; bench checklist</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root{
+    --ink:#141414; --line:#3a3a3a; --mute:#5c5c5c; --soft:#f3f4f6;
+    --red:#a3231b; --blue:#1d4d8a; --rule:#c9ccd1;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Segoe UI",Arial,Helvetica,sans-serif; color:var(--ink);
+    font-size:7.5pt; line-height:1.32; background:#e8e8e8;
+  }
+  .sheet{
+    width:210mm; height:297mm; padding:5mm 7.5mm; margin:0 auto; background:#fff;
+    display:flex; flex-direction:column; gap:1.8mm; box-shadow:0 0 0 1px #b9b9b9; overflow:hidden;
+  }
+  header{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:5mm;
+    border-bottom:1.4pt solid var(--ink); padding-bottom:1.1mm;
+  }
+  h1{ font-size:12pt; margin:0; letter-spacing:-.25pt; }
+  .sub{ color:var(--mute); font-size:6.8pt; margin-top:.5mm; }
+  .fields{ font-size:6.4pt; color:var(--mute); text-align:right; white-space:nowrap; line-height:1.75; }
+  .fields b{ color:var(--ink); font-weight:600; }
+  .fields u{ text-decoration:none; border-bottom:.5pt solid #a8a8a8; display:inline-block; min-width:19mm; }
+
+  .panel{ border:.6pt solid var(--rule); border-radius:1.6mm; padding:1.4mm 1.8mm; }
+  .ttl{
+    font-size:7.4pt; font-weight:700; letter-spacing:.35pt; text-transform:uppercase;
+    color:var(--ink); margin:0 0 1mm 0;
+  }
+  .ttl span{ font-weight:400; text-transform:none; letter-spacing:0; color:var(--mute); }
+
+  .diagram{ padding:0; border:0; }
+  svg{ display:block; width:100%; height:auto; }
+
+  .path-note{
+    font-size:6.7pt; color:var(--mute); margin-top:.6mm; text-align:center;
+    border-top:.4pt dotted #bbb; padding-top:.8mm;
+  }
+  .path-note b{ color:var(--ink); }
+
+  .bottom{ display:grid; grid-template-columns:1.32fr 1fr; gap:3.2mm; flex:1 1 auto; }
+
+  ol.steps{ margin:0; padding:0; list-style:none; counter-reset:s; }
+  ol.steps li{
+    counter-increment:s; position:relative; padding:0 0 0 5.6mm; margin:0 0 1.05mm 0;
+    break-inside:avoid;
+  }
+  ol.steps li::before{
+    content:counter(s); position:absolute; left:0; top:.15mm;
+    width:3.9mm; height:3.9mm; border:.8pt solid var(--ink); border-radius:50%;
+    font-size:5.7pt; font-weight:700; text-align:center; line-height:3.5mm;
+  }
+  ol.steps b{ font-weight:650; }
+  .exp{ color:var(--mute); }
+  .exp::before{ content:" → "; color:#9a9a9a; }
+  .bad{ color:var(--red); font-weight:600; }
+  .stage{
+    font-size:6.5pt; font-weight:700; text-transform:uppercase; letter-spacing:.5pt;
+    color:var(--blue); margin:1.2mm 0 .9mm; padding-top:.9mm; border-top:.4pt solid #dde1e6;
+    counter-increment:none; padding-left:0;
+  }
+  ol.steps li.stage::before{ content:none; }
+  .stage:first-child{ border-top:0; padding-top:0; margin-top:0; }
+
+  table.cond{ font-size:6.7pt; margin-top:0; }
+  table.cond td{ border-bottom:.4pt solid #eceef1; padding:.45mm .8mm; }
+  table.cond td.c{ width:13mm; font-weight:650; font-family:ui-monospace,Consolas,monospace; font-size:6.5pt; }
+  .clean-ref{
+    font-size:6.4pt; color:var(--mute); margin:.9mm 0 0;
+    border-top:.4pt dotted #bbb; padding-top:.7mm;
+  }
+  .clean-ref b{ color:var(--ink); }
+
+  table{ width:100%; border-collapse:collapse; font-size:6.7pt; }
+  th,td{ text-align:left; padding:.75mm .8mm; border-bottom:.4pt solid #e2e4e8; vertical-align:top; }
+  th{ font-size:6.2pt; text-transform:uppercase; letter-spacing:.35pt; color:var(--mute); font-weight:600; }
+  td.q{ width:7mm; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.n{ width:5mm; }
+
+  .warn{
+    margin-top:2.4mm; border:.9pt solid var(--red); border-radius:1.6mm; padding:1.5mm 1.8mm;
+    background:#fdf4f3;
+  }
+  .warn .ttl{ color:var(--red); margin-bottom:.8mm; }
+  .warn ul{ margin:0; padding-left:3.2mm; }
+  .warn li{ margin-bottom:.7mm; }
+  .warn b{ font-weight:650; }
+
+  footer{
+    border-top:.5pt solid var(--rule); padding-top:1mm; margin-top:auto;
+    display:flex; justify-content:space-between; font-size:6.2pt; color:var(--mute);
+  }
+  @media print{ body{ background:#fff; } .sheet{ box-shadow:none; margin:0; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div>
+      <h1>Solar panel fault diagnostic — wiring &amp; bench checklist</h1>
+      <div class="sub">I-V curve tracer · ESP32 + INA219 + relay load bank · keep this sheet at the bench</div>
+    </div>
+    <div class="fields">
+      <b>Name</b> <u></u> &nbsp; <b>Partner</b> <u></u><br>
+      <b>Class</b> <u></u> &nbsp; <b>Date</b> <u></u>
+    </div>
+  </header>
+
+  <!-- =====================  DIAGRAM  ===================== -->
+  <section class="panel diagram">
+    <svg viewBox="0 0 1120 520" role="img" aria-label="Wiring diagram: solar panel through INA219 to relay bank and resistors to a common ground rail, with ESP32 and a separate 5 V supply">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1d4d8a"/>
+        </marker>
+        <style>
+          .bx{ fill:#fff; stroke:#2f2f2f; stroke-width:1.6; }
+          .bxsoft{ fill:#f3f4f6; stroke:#2f2f2f; stroke-width:1.6; }
+          .w{ stroke:#2f2f2f; stroke-width:2.2; fill:none; }
+          .wthick{ stroke:#2f2f2f; stroke-width:4; fill:none; }
+          .ctrl{ stroke:#1d4d8a; stroke-width:1.8; fill:none; stroke-dasharray:7 5; }
+          .red{ stroke:#a3231b; stroke-width:2.2; fill:none; }
+          .t{ font-family:"Segoe UI",Arial,sans-serif; font-size:13px; fill:#141414; }
+          .ts{ font-family:"Segoe UI",Arial,sans-serif; font-size:11px; fill:#4a4a4a; }
+          .tt{ font-family:"Segoe UI",Arial,sans-serif; font-size:13.5px; font-weight:700; fill:#141414; }
+          .dot{ fill:#2f2f2f; }
+          .rail{ stroke:#1f4e8c; stroke-width:5; fill:none; }
+        </style>
+      </defs>
+
+      <!-- ===== solar panel ===== -->
+      <rect class="bx" x="30" y="110" width="100" height="86" rx="4"/>
+      <text class="tt" x="80" y="140" text-anchor="middle">SOLAR</text>
+      <text class="tt" x="80" y="156" text-anchor="middle">PANEL</text>
+      <text class="ts" x="80" y="176" text-anchor="middle">6 V · 5 W</text>
+      <circle class="dot" cx="130" cy="133" r="4"/>
+      <text class="t" x="139" y="128">+</text>
+      <circle class="dot" cx="130" cy="173" r="4"/>
+      <text class="t" x="139" y="180">−</text>
+
+      <line class="w" x1="134" y1="133" x2="183" y2="133" marker-end="url(#arw)"/>
+      <path class="w" d="M134,173 H155 V442"/>
+
+      <!-- ===== INA219 ===== -->
+      <rect class="bxsoft" x="185" y="96" width="132" height="108" rx="4"/>
+      <text class="tt" x="251" y="124" text-anchor="middle">INA219</text>
+      <text class="ts" x="251" y="141" text-anchor="middle">0.1 Ω shunt</text>
+      <text class="ts" x="194" y="162">VIN+</text>
+      <text class="ts" x="308" y="162" text-anchor="end">VIN−</text>
+      <text class="ts" x="251" y="192" text-anchor="middle">GND</text>
+      <line class="w" x1="251" y1="96" x2="251" y2="78"/>
+      <text class="ts" x="251" y="71" text-anchor="middle">3V3 · GND · SDA 21 · SCL 22</text>
+
+      <line class="w" x1="317" y1="133" x2="348" y2="133"/>
+      <path class="w" d="M348,133 V373"/>
+      <path class="w" d="M251,204 V442"/>
+
+      <!-- ===== relay module ===== -->
+      <rect class="bx" x="368" y="58" width="152" height="330" rx="4"/>
+      <text class="tt" x="444" y="80" text-anchor="middle">6-CHANNEL RELAY</text>
+      <text class="ts" x="444" y="95" text-anchor="middle">MODULE · 5 V</text>
+      <!-- VCC stub -->
+      <line class="red" x1="444" y1="58" x2="444" y2="42"/>
+      <text class="ts" x="452" y="38" fill="#a3231b">VCC + GND from the separate 5 V adapter</text>
+
+      <!-- six rows -->
+      <g>
+        <line class="w" x1="348" y1="121" x2="368" y2="121"/><rect class="bx" x="378" y="110" width="52" height="22" rx="3"/><text class="ts" x="404" y="125" text-anchor="middle">K1</text><line class="w" x1="430" y1="121" x2="520" y2="121"/><circle class="dot" cx="520" cy="121" r="3.5"/>
+        <line class="w" x1="348" y1="171" x2="368" y2="171"/><rect class="bx" x="378" y="160" width="52" height="22" rx="3"/><text class="ts" x="404" y="175" text-anchor="middle">K2</text><line class="w" x1="430" y1="171" x2="520" y2="171"/><circle class="dot" cx="520" cy="171" r="3.5"/>
+        <line class="w" x1="348" y1="221" x2="368" y2="221"/><rect class="bx" x="378" y="210" width="52" height="22" rx="3"/><text class="ts" x="404" y="225" text-anchor="middle">K3</text><line class="w" x1="430" y1="221" x2="520" y2="221"/><circle class="dot" cx="520" cy="221" r="3.5"/>
+        <line class="w" x1="348" y1="271" x2="368" y2="271"/><rect class="bx" x="378" y="260" width="52" height="22" rx="3"/><text class="ts" x="404" y="275" text-anchor="middle">K4</text><line class="w" x1="430" y1="271" x2="520" y2="271"/><circle class="dot" cx="520" cy="271" r="3.5"/>
+        <line class="w" x1="348" y1="321" x2="368" y2="321"/><rect class="bx" x="378" y="310" width="52" height="22" rx="3"/><text class="ts" x="404" y="325" text-anchor="middle">K5</text><line class="w" x1="430" y1="321" x2="520" y2="321"/><circle class="dot" cx="520" cy="321" r="3.5"/>
+        <line class="w" x1="348" y1="371" x2="368" y2="371"/><rect class="bx" x="378" y="360" width="52" height="22" rx="3"/><text class="ts" x="404" y="375" text-anchor="middle">K6</text><line class="w" x1="430" y1="371" x2="520" y2="371"/><circle class="dot" cx="520" cy="371" r="3.5"/>
+      </g>
+
+      <!-- IN stub -->
+      <line class="ctrl" x1="404" y1="388" x2="404" y2="404"/>
+      <text class="ts" x="412" y="413" fill="#1d4d8a">IN1…IN6 → ESP32 GPIO</text>
+
+      <!-- ===== resistors ===== -->
+      <g>
+        <line class="w" x1="520" y1="121" x2="548" y2="121"/><rect class="bx" x="548" y="111" width="58" height="20" rx="2"/><text class="ts" x="577" y="106" text-anchor="middle">3.3 Ω</text><line class="w" x1="606" y1="121" x2="648" y2="121"/>
+        <line class="w" x1="520" y1="171" x2="548" y2="171"/><rect class="bx" x="548" y="161" width="58" height="20" rx="2"/><text class="ts" x="577" y="156" text-anchor="middle">4.7 Ω</text><line class="w" x1="606" y1="171" x2="648" y2="171"/>
+        <line class="w" x1="520" y1="221" x2="548" y2="221"/><rect class="bx" x="548" y="211" width="58" height="20" rx="2"/><text class="ts" x="577" y="206" text-anchor="middle">6.8 Ω</text><line class="w" x1="606" y1="221" x2="648" y2="221"/>
+        <line class="w" x1="520" y1="271" x2="548" y2="271"/><rect class="bx" x="548" y="261" width="58" height="20" rx="2"/><text class="ts" x="577" y="256" text-anchor="middle">10 Ω</text><line class="w" x1="606" y1="271" x2="648" y2="271"/>
+        <line class="w" x1="520" y1="321" x2="548" y2="321"/><rect class="bx" x="548" y="311" width="58" height="20" rx="2"/><text class="ts" x="577" y="306" text-anchor="middle">15 Ω</text><line class="w" x1="606" y1="321" x2="648" y2="321"/>
+        <line class="w" x1="520" y1="371" x2="548" y2="371"/><rect class="bx" x="548" y="361" width="58" height="20" rx="2"/><text class="ts" x="577" y="356" text-anchor="middle">22 Ω</text><line class="w" x1="606" y1="371" x2="648" y2="371"/>
+      </g>
+      <path class="w" d="M648,121 V371 M648,371 V442"/>
+
+      <!-- ===== ESP32 ===== -->
+      <rect class="bxsoft" x="700" y="58" width="212" height="186" rx="4"/>
+      <text class="tt" x="806" y="80" text-anchor="middle">ESP32 DevKit V1</text>
+      <text class="ts" x="712" y="101">3V3 → INA219 VCC</text>
+      <text class="ts" x="712" y="118">GND → common rail</text>
+      <text class="ts" x="712" y="135">GPIO21 → SDA</text>
+      <text class="ts" x="712" y="152">GPIO22 → SCL</text>
+      <text class="ts" x="712" y="169">GPIO4 → DS18B20</text>
+      <text class="ts" x="712" y="186">GPIO34 ← LDR</text>
+      <text class="ts" x="712" y="207">GPIO 13 14 25 26 27 32</text>
+      <text class="ts" x="712" y="222" fill="#1d4d8a">→ relay IN1 … IN6</text>
+      <!-- GND drop kept at the far right so it cannot cross the 5 V box -->
+      <line class="w" x1="890" y1="244" x2="890" y2="442"/>
+
+      <!-- sensors -->
+      <line class="w" x1="912" y1="96" x2="962" y2="96"/>
+      <rect class="bx" x="962" y="80" width="128" height="32" rx="3"/>
+      <text class="ts" x="1026" y="100" text-anchor="middle">DS18B20 + 4.7 kΩ</text>
+      <line class="w" x1="912" y1="152" x2="962" y2="152"/>
+      <rect class="bx" x="962" y="136" width="128" height="32" rx="3"/>
+      <text class="ts" x="1026" y="156" text-anchor="middle">LDR + 10 kΩ</text>
+
+      <!-- ===== 5 V adapter ===== -->
+      <rect class="bx" x="700" y="268" width="162" height="66" rx="4"/>
+      <text class="tt" x="781" y="292" text-anchor="middle">5 V · 2 A</text>
+      <text class="ts" x="781" y="309" text-anchor="middle">relay coils only</text>
+      <text class="ts" x="781" y="325" text-anchor="middle" fill="#a3231b">+ → relay VCC</text>
+      <line class="w" x1="781" y1="334" x2="781" y2="442"/>
+      <text class="ts" x="791" y="400">− → rail</text>
+
+      <!-- ===== ground rail ===== -->
+      <path class="rail" d="M40,442 H1010"/>
+      <g fill="#1f4e8c">
+        <circle cx="155" cy="442" r="4.5"/><circle cx="251" cy="442" r="4.5"/>
+        <circle cx="648" cy="442" r="4.5"/><circle cx="880" cy="442" r="4.5"/>
+        <circle cx="890" cy="442" r="4.5"/>
+      </g>
+      <text class="tt" x="524" y="470" text-anchor="middle" fill="#1f4e8c">COMMON GROUND — 0 V</text>
+      <text class="ts" x="524" y="487" text-anchor="middle">panel (−) · INA219 GND · ESP32 GND · relay GND · 5 V adapter (−) — one node, not five</text>
+    </svg>
+    <p class="path-note">
+      Current path: <b>panel + → INA219 VIN+ → shunt → VIN− → relay COM → NO → resistor → ground rail → panel −</b>.
+      The shunt sits in the positive leg, so the INA219 reads panel voltage and panel current at the same time.
+    </p>
+  </section>
+
+  <!-- =====================  CHECKLIST + PARTS  ===================== -->
+  <div class="bottom">
+
+    <section class="panel">
+      <p class="ttl">Bench checklist <span>— do these in order, do not skip ahead</span></p>
+      <ol class="steps">
+        <li class="stage">A · before any power</li>
+        <li><b>Wire it with the panel disconnected.</b> <span class="exp">multimeter continuity between panel + and ground must <i>not</i> beep</span></li>
+        <li><b>Check every relay output separately.</b> <span class="exp">each resistor reads its own value from NO to the rail</span></li>
+
+        <li class="stage">B · power up, no panel</li>
+        <li><b>USB only — no panel, no 5 V adapter.</b> <span class="exp">type <b>i</b>: must say <i>current sensor: INA219 OK</i> and list 6 loads</span></li>
+        <li><b>Test the light sensor.</b> <span class="exp">type <b>t</b>, cover the LDR, the number must fall sharply</span></li>
+        <li><b>Test the temperature probe.</b> <span class="exp">type <b>t</b>: room temperature, not −999</span></li>
+
+        <li class="stage">C · connect the panel</li>
+        <li><b>Panel on, relay board still unpowered.</b> <span class="exp">type <b>s</b>: Voc 6.4–7.2 V, every current ≈ 0</span> <span class="bad">all currents 0 here is correct</span></li>
+        <li><b>Now power the relay board from the 5 V adapter.</b> <span class="exp">type <b>s</b> again: current now differs at every load</span></li>
+        <li><b>Check polarity of the curve.</b> <span class="exp">3.3 Ω row = lowest volts, highest current; 22 Ω row = highest volts, lowest current</span></li>
+        <li><b>If all currents are still 0:</b> <span class="bad">relay logic is inverted — set <i>RELAY_ACTIVE_LOW 0</i> in config.h and re-flash</span></li>
+
+        <li class="stage">D · confidence before you record</li>
+        <li><b>Repeatability.</b> <span class="exp">type <b>a 5</b>: Voc must vary under 2 % between sweeps</span> <span class="bad">more means a loose contact — fix it, don’t average it</span></li>
+        <li><b>Heat path.</b> <span class="exp">hair dryer on the <i>back</i> for 10 s, <b>t</b> must rise</span></li>
+        <li><b>Mark the panel.</b> <span class="exp">tape its outline and tilt angle to the bench — every session identical</span></li>
+
+        <li class="stage">E · only now, record</li>
+        <li><b>Set the light reference.</b> <span class="exp">clear sun, clean panel, type <b>c</b> once — never again</span></li>
+        <li><b>Record one label at a time.</b> <span class="exp"><b>l clean</b> then <b>a 30</b>; repeat for dust, shade, heat, series</span></li>
+        <li><b>All five conditions inside one 30-minute window.</b> <span class="exp">save the CSV after each label, with the date in the filename</span></li>
+      </ol>
+
+      <p class="ttl" style="margin:2mm 0 .8mm">The five conditions <span>— same spot, same tilt, one session</span></p>
+      <table class="cond">
+        <tbody>
+          <tr><td class="c">clean</td><td>wipe with a dry lint-free cloth, wait a minute</td></tr>
+          <tr><td class="c">dust</td><td>weigh 4 g of talcum or cement dust, sieve it evenly, note g/m²</td></tr>
+          <tr><td class="c">shade</td><td>black tape over one complete column of cells</td></tr>
+          <tr><td class="c">heat</td><td>hair dryer on the <i>back</i> until the probe reads 70–75 °C</td></tr>
+          <tr><td class="c">series</td><td>clip a 2.2 Ω 5 W resistor in series with panel +</td></tr>
+        </tbody>
+      </table>
+      <p class="clean-ref">Clean panel, full sun: <b>Voc ≈ 7.0 V · Isc ≈ 0.85 A · Pmax ≈ 4.9 W · FF ≈ 0.72</b>. Far off means check the panel or the shunt before recording.</p>
+    </section>
+
+    <div style="display:flex; flex-direction:column; gap:2.6mm;">
+      <section class="panel">
+        <p class="ttl">What to buy <span>— show this at the shop</span></p>
+        <table>
+          <thead><tr><th class="q">Qty</th><th>Ask for exactly this</th></tr></thead>
+          <tbody>
+            <tr><td class="q">1</td><td>ESP32 DevKit V1, 30-pin</td></tr>
+            <tr><td class="q">1</td><td>INA219 module, GY-219 (0.1 Ω shunt)</td></tr>
+            <tr><td class="q">1</td><td>5 V relay module, <b>6-channel</b>, opto-isolated</td></tr>
+            <tr><td class="q">6</td><td>5 W wirewound resistors: 3.3, 4.7, 6.8, 10, 15, 22 Ω</td></tr>
+            <tr><td class="q">1</td><td>Solar panel 6 V / 5 W (check Voc on the label)</td></tr>
+            <tr><td class="q">1</td><td>DS18B20 waterproof probe</td></tr>
+            <tr><td class="q">1</td><td>LDR GL5528 + 10 kΩ + 4.7 kΩ resistors</td></tr>
+            <tr><td class="q">1</td><td>Breadboard 830-point + jumper wires</td></tr>
+            <tr><td class="q">1</td><td><b>5 V 2 A adapter</b> — for the relay coils</td></tr>
+            <tr><td class="q">—</td><td>Wire, small box, tape, 2 A fuse if available</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel warn">
+        <p class="ttl">Never do this</p>
+        <ul>
+          <li><b>Panel Voc must stay under 26 V.</b> A 6 V panel is ~7 V open-circuit. Never a 24 V panel.</li>
+          <li><b>Never reverse the panel into the INA219.</b> Check + and − twice before connecting.</li>
+          <li><b>Never power the relay coils from the ESP32’s 5 V pin.</b> Six coils draw ~400 mA; the board browns out and reboots on every click.</li>
+          <li><b>Disconnect the panel before changing or touching a resistor</b>, even with the relay off.</li>
+          <li><b>Keep water off the electronics.</b> Panel cleaning happens away from the breadboard.</li>
+          <li><b>One ground, one node.</b> If two grounds don’t meet at the rail, nothing reads correctly.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Solar panel fault diagnostic · ESP32 + INA219 · firmware v1.0</span>
+    <span>Print: A4 · 100 % scale · margins “none” · background graphics on</span>
+  </footer>
+
+</div>
+</body>
+</html>

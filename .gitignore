@@ -1,0 +1,61 @@
+# ---------- build / tool output ----------
+build/
+*.exe
+*.o
+*.obj
+*.bin
+*.elf
+*.map
+
+# arduino-cli build leftovers
+*.arduino.bin
+*.arduino.elf
+*.arduino.map
+
+# ---------- python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ---------- generated results ----------
+# These are produced by tools/*.py from whatever data you feed them.
+# They are NOT committed by default: every figure and report currently in
+# the folder comes from simulated data, and fake results do not belong in
+# a repo that also carries real ones.
+figures/
+reports/
+
+# synthetic sweeps: regenerate with tools/simulate_data.py
+data/*SIMULATED*
+data/*_verify.csv
+
+# Real measurements ARE worth committing (they are the evidence).
+# When you have them:   git add -f data/solar_data.csv
+
+# ---------- secrets: never commit, never even keep in this folder ----------
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+secrets*
+token*
+credentials*
+.netrc
+id_rsa*
+id_ed25519*
+
+# ---------- editor / OS ----------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- logs ----------
+*.log
