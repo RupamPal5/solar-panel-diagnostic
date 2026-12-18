@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya-Jal · Final Kit — start here | Navyug School, Peshwa Road</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffbf2;--ink:#14261b;--field:#14532d;--sun:#d97706;--sunsoft:#fef3c7;--sky:#e8f3fe;--line:#ddd3bd;--red:#b42318;--blue:#1d6fb8;--muted:#5b6b60}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#e9e4d6;background-image:radial-gradient(rgba(20,83,45,.14) 1px,transparent 1px);background-size:24px 24px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.page{max-width:980px;margin:16px auto 30px;background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:0 24px 60px rgba(20,38,27,.2);padding:34px 40px 26px;position:relative}
+.page:before{content:"";position:absolute;inset:10px;border:1.5px dashed #14532d33;border-radius:16px;pointer-events:none}
+.eyebrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--field);border-bottom:3px solid var(--ink);padding-bottom:9px}
+.eyebrow .dot{color:var(--sun)}
+.kicker{display:inline-flex;background:var(--sunsoft);border:2px solid var(--sun);color:#92400e;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;margin-top:18px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(38px,5.6vw,64px);line-height:1;margin:12px 0 8px;color:var(--field);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--sun)}
+.sub{font-size:18px;font-weight:600;margin:0 0 14px;max-width:66ch;color:#33413a}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.st{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:4px 4px 0 #14532d22}
+.st h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.st.ok h3{color:var(--field)}.st.todo h3{color:var(--red)}
+.st ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}
+.st li::marker{font-weight:900}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.card{display:block;text-decoration:none;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:5px 5px 0 #14532d22;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #14532d33}
+.card .tag{font-size:10.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--sun)}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:3px 0 4px;color:var(--field)}
+.card p{margin:0;font-size:14px;line-height:1.5;color:#33413a}
+.card .go{display:inline-block;margin-top:9px;font-weight:800;font-size:13px;color:var(--field);border-bottom:2px dotted var(--sun)}
+.pdfrow{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;margin-top:12px;line-height:1.55}
+.pdfrow a{color:var(--field)}
+.faults{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.f{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;line-height:1.35;background:#fff}
+.f b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.f.a{background:#dcfce7}.f.b{background:#fef3c7}.f.c{background:#e0e7ff}.f.d{background:#fee2e2}.f.e{background:#fce7f3}
+.note{background:var(--sunsoft);border:2px dashed var(--sun);border-radius:13px;padding:11px 14px;font-size:13.5px;line-height:1.55;margin-top:16px}
+.note code{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:#fff;border:1px solid #e6c98a;border-radius:5px;padding:0 5px}
+.howto{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:13.5px;line-height:1.6}
+.howto h3{margin:0 0 4px;font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--field)}
+.foot{margin-top:24px;padding-top:12px;border-top:3px solid var(--ink);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted)}
+.foot a{color:var(--field)}
+@media(max-width:760px){.page{padding:22px 16px}.status,.cards{grid-template-columns:1fr}.faults{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.page{box-shadow:none;border:none;border-radius:0;margin:0;max-width:none;padding:12mm}@page{size:A4 portrait;margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<main class="page">
+<div class="eyebrow"><span>Navyug School, Peshwa Road</span><span>CBSE Science Exhibition <span class="dot">●</span> 2026–27</span><span>Surya-Jal · final kit</span></div>
+<span class="kicker">Start here · one folder for the report, the viva and the table</span>
+<h1>Surya<em>–Jal</em> — the final kit</h1>
+<p class="sub">A solar waterer that also works out <b>why its own panel is weak</b>. One ESP32, four roof panels, one wiper — and this folder keeps everything we need for the fair in one place.</p>
+
+<div class="status">
+<div class="st ok"><h3>✓ Ready now · bench tested 18 Dec</h3>
+<ul>
+<li><b>Firmware v1.2 flashed</b> (83 % flash / 18 % RAM): INA219, six-relay load bank (3.3 / 4.7 / 5.6 / 10 / 15 / 22 Ω), SG90 wiper, soil/pump relay, charge-cut relay</li>
+<li><b>Phone web app works</b> from the ESP32's own hotspot <b>SuryaJal</b> → <code>http://192.168.4.1</code>: live tiles, <b>Sweep (I-V curve)</b> with I–V + P–V charts, <b>Wipe (servo)</b>, pump, relay dance, log</li>
+<li><b>WHAT'S WRONG?</b> self-check (10 checks with a fix each) · <b>Break it (SIMULATED)</b> fault buttons · <b>Temperature probe</b> slider (sim, auto-switches to a real DS18B20)</li>
+<li>Measured on the bench: boost <b>5.00 V</b>, INA219 OK, relay dance 1–8, servo wiper on USB, AP from battery</li>
+<li>Complete design and wiring: 2D map + offline 3D models (desktop + phone), report, speech (26 judge Q&amp;A + recovery lines), parts check, store checklist, bench plan</li>
+</ul></div>
+<div class="st todo"><h3>✎ Still to measure / fit</h3>
+<ul>
+<li>150 real sweeps on the school's 4-panel array (30 × 5 conditions) and real method accuracies — tables and Chart 3 stay blank</li>
+<li>Panel V<sub>oc</sub>/I<sub>sc</sub> in direct sun; meter check of each resistor; soil raw dry/wet; light reference in clear sun (currently 297 indoor)</li>
+<li>Wiper passes needed; P<sub>max</sub> clean → dusty</li>
+<li>Not fitted yet: DS18B20 probe, battery divider, soil probe, 1000 µF cap (servo on battery alone needs it)</li>
+<li>Name, section, guide teacher and date in the files</li>
+</ul></div>
+</div>
+<p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">The 3D model's fault scan is a <b>teaching simulation</b>, not a measurement. The <b>Break it</b> faults and the temperature slider are labelled <b>SIMULATED</b> on screen. The synthetic data figures in the report (§10.6) are labelled SIMULATED, and that synthetic model is deliberately not flashed (<code>model classes: 0</code>). Real numbers come only from the physical model.</p>
+
+<div class="cards">
+<a class="card" href="finish-guide.html"><span class="tag">Finish · keep open on the bench</span><h2>Finish guide — wire, flash, test</h2><p>Every remaining step in one page: relay power + 6 loads, servo wiper on D18, fake soil jumper on D35, the merged sketch, the exact compile/upload commands, the 5-condition capture, analyze.py and re-flash.</p><span class="go">Open finish guide →</span></a>
+<a class="card" href="your-parts.html"><span class="tag">First · 21 home photos (16 Dec) + 9 school-model photos (15 Dec)</span><h2>Your parts — named &amp; re-cooked</h2><p>The safe way to free the old panel and 18650, every item in the <code>items</code> photos named with its specs, and §5: the school model’s chips named (HW-373 4056 charger, FC-28 soil probe, pump, 4 roof panels) + how the home kit plugs in. SG90 = roof-panel <b>wiper</b>; the home “virtual pump” = relay ch 8 click + LED. Only ≈ ₹50 left to buy.</p><span class="go">Open your-parts →</span></a>
+<a class="card" href="documentation.html"><span class="tag">Submit · read first</span><h2>Project report</h2><p>Abstract, aim and hypothesis, the science behind the curve, method, bench checks measured on the real build (18 Dec), blank data sheets, SIMULATED pipeline figures, analysis plan, limitations, references and declaration. A4 print-ready.</p><span class="go">Open the report →</span></a>
+<a class="card" href="speech.html"><span class="tag">Speak · hold in hand</span><h2>Speech script + viva</h2><p>30-second opener, ~4½-minute speech with timings, 1-minute version, 8-step live phone demo, 26 judge questions (phone app, self-check, simulated faults, small panel) and an “if something goes wrong” section.</p><span class="go">Open speech →</span></a>
+<a class="card" href="blueprint-3d.html"><span class="tag">Show · on the laptop</span><h2>Interactive 3D model</h2><p>The real part shapes in 3D with wire layers, a Labels button, clickable info cards and a five-fault scan demo. Runs offline from this folder.</p><span class="go">Open 3D model →</span></a>
+<a class="card" href="blueprint.html"><span class="tag">Build · keep open while soldering</span><h2>2D wiring blueprint</h2><p>Chip-by-chip photo identification, the whole wiring map with layers, pin map, 9 upgrade steps, buy list and the combined sketch plan.</p><span class="go">Open blueprint →</span></a>
+<a class="card" href="shop-list.html"><span class="tag">Shop · show at the counter</span><h2>Store checklist with photos</h2><p>Core parts only (≈ ₹1,805): a reference photo, the exact spec to ask for and a tick box for each item, plus a do-not-rebuy list and no-borrow tips for meter and soldering iron. Works offline.</p><span class="go">Open store checklist →</span></a>
+<a class="card" href="BENCH_PLAN.md"><span class="tag">Tomorrow · items arrive</span><h2>Bench plan</h2><p>What to bring, the order to assemble, meter checks before power-up, how to flash the code, test order and what to try when something misbehaves.</p><span class="go">Open bench plan →</span></a>
+<a class="card" href="FILL_AFTER_TESTING.md"><span class="tag">Measure · tick as you go</span><h2>Fill-after-testing checklist</h2><p>One list of every blank: meter checks, sensor calibration, 150 sweeps, accuracy, demo numbers and the final honesty check.</p><span class="go">Open checklist →</span></a>
+</div>
+
+<div class="pdfrow">🖨 Print copies in this folder: <a href="documentation.pdf">documentation.pdf</a> (A4) · <a href="speech.pdf">speech.pdf</a> (A4) · <a href="blueprint.pdf">blueprint.pdf</a> (A3). Re-print after you fill the blanks.</div>
+
+<div class="note"><b>Opening the 3D model:</b> double-click <b>open-3d.bat</b> in this folder. It starts a tiny local server and opens <code>blueprint-3d.html</code> in the browser. A small console window opens — keep it open while the model is on screen, then close it when you finish. If you open the HTML file directly, Chrome blocks the <code>models/*.glb</code> files and the page falls back to simple shapes — still usable, but not the real parts. No internet is needed. <b>On a phone:</b> copy <code>blueprint-3d-phone.html</code> to the phone and open it in Chrome — one 11.5 MB file with all 7 part models inside, no server or internet needed.</div>
+
+<div class="faults">
+<div class="f a"><b>Clean</b>healthy curve → no action</div>
+<div class="f b"><b>Dust</b>current down → wiper ON, 2 passes</div>
+<div class="f c"><b>Shade</b>current down more, step → no wipe</div>
+<div class="f d"><b>Heat</b>voltage down → no wipe</div>
+<div class="f e"><b>Bad joint</b>knee sags → no wipe, check now</div>
+</div>
+
+<div class="howto">
+<h3>How to use this folder</h3>
+<b>Bench build:</b> wiring is done and firmware v1.2 is flashed; <b>finish-guide.html</b> and <b>blueprint.html</b> are the wiring reference. The firmware and the phone app live in <code>../firmware/solar_diagnostic/</code>; open <code>http://192.168.4.1</code> after joining Wi-Fi <b>SuryaJal</b>. Keep <b>DEMO_TEST.md</b> open for the bench checks and <b>FILL_AFTER_TESTING.md</b> after every test.<br>
+<b>Next at school:</b> connect the 4-panel array and real pump, then take the 150 real sweeps (30 × 5 conditions) and fill the blanks.<br>
+<b>Before printing:</b> fill your name, section, guide teacher and date in the report and speech, and put your measured numbers into the blanks. Then print fresh copies.<br>
+<b>On the day:</b> hold <b>speech.html</b> or the printed speech; keep <b>documentation.pdf</b> on the table; show the phone app live; if a laptop is allowed, open the 3D model with <b>open-3d.bat</b>.
+</div>
+
+<div class="note"><b>Folder map:</b> <code>models/</code> holds the 3D part files used by the 3D model (7 GLBs; <code>solar-panel.glb</code> is a spare). <code>figures/</code> holds the I–V / P–V curves and confusion matrices from the SIMULATED pipeline (report §10.6) plus one photo of the phone app (18 Dec). The real firmware lives in <code>../firmware/solar_diagnostic/</code>; join steps for the app are in <code>../WIFI.md</code>; the bench run sheet is <code>../DEMO_TEST.md</code>. Older paper charts (1–4) are still in <a href="../school-fare/">../school-fare/</a>; nothing from there is needed for this kit.</div>
+
+<div class="foot"><span>Surya-Jal · final-kit · Navyug School, Peshwa Road</span><span><a href="finish-guide.html">Finish guide</a> · <a href="your-parts.html">Your parts</a> · <a href="documentation.html">Report</a> · <a href="speech.html">Speech</a> · <a href="blueprint-3d.html">3D model</a> · <a href="blueprint.html">Blueprint</a> · <a href="shop-list.html">Store checklist</a> · <a href="BENCH_PLAN.md">Bench plan</a> · <a href="FILL_AFTER_TESTING.md">Checklist</a></span></div>
+</main>
+</body></html>

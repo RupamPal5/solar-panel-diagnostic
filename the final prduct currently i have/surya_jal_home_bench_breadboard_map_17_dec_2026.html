@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surya-Jal - Home Bench Breadboard Map (17 Dec 2026)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --ink: #1a2230;
+    --muted: #5a6577;
+    --border: #d7dee8;
+    --accent: #1d4ed8;
+    --accent-soft: #e8f0fe;
+    --pending: #d97706;
+    --pending-bg: #fef3c7;
+    --done: #15803d;
+    --done-bg: #dcfce7;
+    --board-bg: #fcfcfd;
+    --board-edge: #cbd5e1;
+    --hole: #cbd2dc;
+    --hole-ring: #9aa5b4;
+    --strip-hover: rgba(37, 99, 235, 0.22);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  button.chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  button.chip:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  button.chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  button.chip.pending-chip.active {
+    background: var(--pending);
+    border-color: var(--pending);
+    color: #fff;
+  }
+
+  button.chip.done-chip.active {
+    background: var(--done);
+    border-color: var(--done);
+    color: #fff;
+  }
+
+  .filter-bar {
+    background: #fafbfd;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
+  .filter-label {
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  main.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 16px;
+    padding: 16px 20px;
+    max-width: 1700px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .diagram-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    overflow-x: auto;
+  }
+
+  .diagram-hint {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding: 0 4px;
+  }
+
+  .status-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .pill-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+  }
+
+  .pill-line span.line-solid {
+    display: inline-block;
+    width: 22px;
+    height: 3px;
+    background: #334155;
+    border-radius: 2px;
+  }
+
+  .pill-line span.line-dashed {
+    display: inline-block;
+    width: 22px;
+    border-top: 3px dashed var(--pending);
+  }
+
+  #diagram {
+    width: 100%;
+    min-width: 900px;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  /* SVG interactive states */
+  .wire-group {
+    cursor: pointer;
+    transition: opacity 0.16s ease;
+  }
+
+  .wire-group .wire-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wire-group .wire-casing {
+    fill: none;
+    stroke: rgba(15, 23, 42, 0.25);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wire-group .wire-core {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke-width 0.14s ease, filter 0.14s ease;
+  }
+
+  .wire-group.dimmed {
+    opacity: 0.14;
+  }
+
+  .wire-group.hidden-wire {
+    display: none;
+  }
+
+  .wire-group.highlighted .wire-core {
+    stroke-width: 5.5px !important;
+    filter: drop-shadow(0 0 3px rgba(15, 23, 42, 0.45));
+  }
+
+  .wire-group.highlighted .wire-casing {
+    stroke: rgba(15, 23, 42, 0.65);
+    stroke-width: 7.5px !important;
+  }
+
+  .wire-label-group {
+    pointer-events: none;
+    transition: opacity 0.16s ease;
+  }
+
+  .labels-off .wire-label-group {
+    display: none;
+  }
+
+  .wire-group.highlighted .wire-label-group {
+    display: inline !important;
+    opacity: 1 !important;
+  }
+
+  .strip-hit {
+    fill: transparent;
+    cursor: pointer;
+    transition: fill 0.1s;
+  }
+
+  .strip-hit:hover,
+  .strip-hit.strip-active {
+    fill: var(--strip-hover);
+    stroke: rgba(37, 99, 235, 0.65);
+    stroke-width: 1;
+  }
+
+  /* Side panel */
+  aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .inspector-body {
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  .inspector-empty {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .badge-done { background: var(--done-bg); color: var(--done); }
+  .badge-pending { background: var(--pending-bg); color: #92400e; }
+  .badge-reserved { background: #e2e8f0; color: #334155; }
+
+  .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.3);
+    vertical-align: middle;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+
+  .legend-scroll {
+    overflow-y: auto;
+    max-height: calc(100vh - 260px);
+    padding-right: 2px;
+  }
+
+  .legend-group {
+    margin-bottom: 12px;
+  }
+
+  .legend-group-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .legend-item:hover {
+    background: #f8fafc;
+    border-color: var(--border);
+  }
+
+  .legend-item.selected {
+    background: var(--accent-soft);
+    border-color: #93c5fd;
+  }
+
+  .legend-item.hidden-item {
+    display: none;
+  }
+
+  .legend-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .legend-note {
+    color: var(--muted);
+    font-size: 0.71rem;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .reserved-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+
+  .reserved-list li {
+    margin-bottom: 3px;
+  }
+
+  footer {
+    max-width: 1700px;
+    margin: 0 auto 24px;
+    padding: 0 20px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .footer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.8rem;
+  }
+
+  .footer-card.warn {
+    border-left: 4px solid var(--pending);
+  }
+
+  .footer-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.86rem;
+  }
+
+  .footer-card ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .footer-card li {
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 1080px) {
+    main.layout {
+      grid-template-columns: 1fr;
+    }
+    aside.sidebar {
+      position: static;
+      max-height: none;
+    }
+    .legend-scroll {
+      max-height: 420px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    header, .filter-bar, main.layout, footer {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    #diagram {
+      min-width: 780px;
+    }
+  }
+
+  @media print {
+    body { background: #fff; }
+    header { border-bottom: 2px solid #000; padding: 8px 0; }
+    .toolbar, .filter-bar, .diagram-hint { display: none !important; }
+    main.layout {
+      display: block;
+      padding: 8px 0;
+    }
+    .diagram-card {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      overflow: visible;
+    }
+    #diagram {
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    aside.sidebar {
+      position: static;
+      max-height: none;
+      margin-top: 12px;
+      page-break-before: always;
+    }
+    .legend-scroll {
+      max-height: none;
+      overflow: visible;
+    }
+    .card, .footer-card {
+      box-shadow: none;
+      border-color: #999;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-block">
+    <h1>Surya-Jal - Home Bench Breadboard Map (17 Dec 2026)</h1>
+    <p>Verified wire-colour connections only (Groups A–J). No unverified or inferred connections added.</p>
+  </div>
+  <div class="toolbar">
+    <button type="button" class="chip active" id="btnLabels">Labels: ON</button>
+    <button type="button" class="chip" id="btnClear">Clear Selection</button>
+    <button type="button" class="chip" id="btnPrint">Print / PDF</button>
+  </div>
+</header>
+
+<div class="filter-bar" id="filterBar">
+  <span class="filter-label">Status:</span>
+  <button type="button" class="chip active" data-status="all">All</button>
+  <button type="button" class="chip done-chip" data-status="done">Done</button>
+  <button type="button" class="chip pending-chip" data-status="pending">Pending / Not Yet</button>
+  <span class="filter-label" style="margin-left:10px;">Group:</span>
+  <button type="button" class="chip active" data-group="ALL">All</button>
+  <button type="button" class="chip" data-group="A">A: INA219</button>
+  <button type="button" class="chip" data-group="B">B: Relay Sig</button>
+  <button type="button" class="chip" data-group="C">C: Relay Pwr</button>
+  <button type="button" class="chip" data-group="D">D: Boost</button>
+  <button type="button" class="chip" data-group="E">E: Servo</button>
+  <button type="button" class="chip" data-group="F">F: GND Bus</button>
+  <button type="button" class="chip" data-group="G">G: Solar</button>
+  <button type="button" class="chip" data-group="H">H: Test Bus+</button>
+  <button type="button" class="chip" data-group="I">I: Loads</button>
+</div>
+
+<main class="layout">
+  <section class="diagram-card">
+    <div class="diagram-hint">
+      <span>Hover or tap any <strong>wire</strong> to inspect its endpoints. Hover or tap any <strong>row (A–E / F–J)</strong> or <strong>rail strip (L1–L10 / R1–R10)</strong> to highlight connected holes.</span>
+      <span class="status-pills">
+        <span class="pill-line"><span class="line-solid"></span> Done / Attached</span>
+        <span class="pill-line"><span class="line-dashed"></span> Pending / Not Yet</span>
+      </span>
+    </div>
+    <svg id="diagram" viewBox="0 0 1240 1320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top-down Surya-Jal breadboard wiring diagram">
+      <defs>
+        <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.14"/>
+        </filter>
+      </defs>
+      <g id="layer-bg"></g>
+      <g id="layer-board"></g>
+      <g id="layer-strips"></g>
+      <g id="layer-components"></g>
+      <g id="layer-wires"></g>
+      <g id="layer-wire-labels"></g>
+    </svg>
+  </section>
+
+  <aside class="sidebar">
+    <div class="card">
+      <h2>
+        <span>Inspector</span>
+        <span id="inspectorBadge"></span>
+      </h2>
+      <div id="inspectorBody" class="inspector-body inspector-empty">
+        Hover or tap a wire, breadboard row, or rail group to see its exact endpoints and continuity details.
+      </div>
+    </div>
+
+    <div class="card" style="padding-bottom:8px;">
+      <h2>
+        <span>Wire Legend (A–J)</span>
+        <span style="font-size:0.72rem;font-weight:500;color:var(--muted);" id="legendCount"></span>
+      </h2>
+      <div class="legend-scroll" id="legendContainer"></div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-card warn">
+      <h3>Unverified / missing</h3>
+      <ul>
+        <li><strong>1N4007 diode band orientation (Group G):</strong> Silver band is drawn facing left toward INA219 Vin+, but physical orientation is <strong>not verified yet</strong> — check the actual band before powering.</li>
+        <li><strong>Right-rail wire near row ~57 (Group F):</strong> Photo 18:00 shows one grey/teal wire plugged in the right rail near row ~57. Which column (inner or outer) and where the other end goes are <strong>not confirmed</strong>.</li>
+        <li><strong>GND-bus jumper &amp; servo brown move (Group F):</strong> Not finished yet; servo brown is still on the ESP32 GND row beside VIN (row 21).</li>
+        <li><strong>Block A passing wires (Group G):</strong> Red, black, and brown wires passing toward the boost/servo area are labelled <em>passing, not connected</em> — not drawn as joined.</li>
+        <li><strong>Load resistors K2–K6 (Group I):</strong> 4.7 Ω, 5.6 Ω (5E6, bought instead of 6.8 Ω), 10 Ω, 15 Ω, and 22 Ω are <strong>not attached yet</strong>.</li>
+        <li><strong>K1 3.3 Ω (3E3) free leg (Group I):</strong> Resistor is attached to K1 NO; the other leg is currently free and will later join the GND bus.</li>
+        <li><strong>Physical row offsets:</strong> ESP32 rows 20–34, INA219 rows 42–50, and Block A/B positions represent logical breadboard placement matching the verified strip connectivity.</li>
+      </ul>
+    </div>
+    <div class="footer-card">
+      <h3>Off-board notes (K — not drawn as breadboard wires)</h3>
+      <ul>
+        <li><strong>18650 holder → MT3608 boost:</strong> Holder <code>B+</code> → MT3608 <code>IN+</code>; <code>B-</code> → <code>IN-</code>. Boost <code>OUT+</code> → ESP32 <code>VIN</code> (white); <code>OUT-</code> → <code>GND</code> (black). <strong>Cell is OUT.</strong></li>
+        <li><strong>No power switch</strong> exists on the home bench setup.</li>
+        <li><strong>No pump at home:</strong> Relay ch8 click + LED acts as the virtual pump; the real pump connects at school.</li>
+        <li><strong>Relay jumper:</strong> Yellow <code>VCC–JD-VCC</code> jumper is removed.</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const k in attrs) {
+        node.setAttribute(k, String(attrs[k]));
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  // Exact geometry constants
+  const BOARD_X = 330;
+  const BOARD_Y = 70;
+  const ROW_H = 19;
+  const COL_W = 24;
+  const NUM_ROWS = 60;
+
+  // Rail column x-centers (left: outer, inner | main A-E | channel | F-J | right: inner, outer)
+  const X_L_OUTER = BOARD_X + 26;
+  const X_L_INNER = X_L_OUTER + 24;
+  const X_MAIN_A  = BOARD_X + 104;
+  const MAIN_COLS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+  const CHANNEL_GAP = 42;
+
+  function colX(col) {
+    const idx = MAIN_COLS.indexOf(col);
+    if (idx < 5) return X_MAIN_A + idx * COL_W;
+    return X_MAIN_A + 5 * COL_W + CHANNEL_GAP + (idx - 5) * COL_W;
+  }
+
+  const X_R_INNER = colX("J") + 54;
+  const X_R_OUTER = X_R_INNER + 24;
+  const BOARD_W = (X_R_OUTER - BOARD_X) + 28; // ~500
+  const BOARD_H = 44 + NUM_ROWS * ROW_H + 22;
+
+  function rowY(r) {
+    // r is 1..60
+    return BOARD_Y + 34 + (r - 1) * ROW_H;
+  }
+
+  // Rail groups: 10 groups of 5 rows x 2 columns on each side.
+  // Each group starts at row 1, 7, 13, 19, 25, 31, 37, 43, 49, 55 (5 rows each + clear visual gap)
+  // Using visual group spacing while keeping R10 cleanly covering row 55-59 (row ~57!)
+  function railGroupRows(g) {
+    // g is 1..10
+    const start = 1 + (g - 1) * 6;
+    return [start, start + 1, start + 2, start + 3, start + 4];
+  }
+
+  // Actual visual Y inside a rail group with clear "4x4" gap feel inside each side rail track
+  // Note: row 57 is squarely inside R10 (55-59)
+  function railY(g, indexInGroup) {
+    const rows = railGroupRows(g);
+    return rowY(rows[indexInGroup]);
+  }
+
+  // Components placement
+  const ESP_TOP_ROW = 20;
+  const ESP_LEFT_PINS = ["3V3", "GND", "D15", "D2", "D4", "D16", "D17", "D5", "D18", "D19", "D21", "RX0", "TX0", "D22", "D23"];
+  const ESP_RIGHT_PINS = ["VIN", "GND", "D13", "D12", "D14", "D27", "D26", "D25", "D33", "D32", "D35", "D34", "VN", "VP", "EN"];
+
+  const ESP_ROW = {};
+  ESP_LEFT_PINS.forEach((p, i) => { ESP_ROW["L_" + p] = ESP_TOP_ROW + i; });
+  ESP_RIGHT_PINS.forEach((p, i) => { ESP_ROW["R_" + p] = ESP_TOP_ROW + i; });
+
+  // INA219 on left half below ESP32 (rows 42-50), 6-pin header in column B (rows 44-49)
+  const INA_PINS = [
+    { name: "Vcc", row: 44 },
+    { name: "Gnd", row: 45 },
+    { name: "Scl", row: 46 },
+    { name: "Sda", row: 47 },
+    { name: "Vin-", row: 48 },
+    { name: "Vin+", row: 49 }
+  ];
+  const INA_COL = "B";
+  const INA_ROW = {};
+  INA_PINS.forEach(p => { INA_ROW[p.name] = p.row; });
+
+  // Exact hole coordinates for green terminal screws of INA219 (at its top/right edge)
+  const INA_SCREW_VIN_MINUS = { x: colX("D") + 10, y: rowY(43) }; // UPPER screw = Vin-
+  const INA_SCREW_VIN_PLUS  = { x: colX("D") + 10, y: rowY(45) }; // LOWER screw = Vin+
+
+  // Block A (panel- green terminal near ESP32 right edge, pins in row 21 GND below VIN)
+  const BLOCK_A_Y = rowY(21);
+  const BLOCK_A_X = colX("I"); // spans I-J in row 21
+
+  // Block B (panel+ splice near INA219 / right side)
+  const BLOCK_B = { x: 895, y: rowY(49), w: 56, h: 36 };
+
+  // Off-board boxes
+  const RELAY_BOX = { x: 118, y: 155, w: 152, h: 520 };
+  const RELAY_CTRL = {
+    GND:    RELAY_BOX.y + 42,
+    VCC:    RELAY_BOX.y + 66,
+    JDVCC:  RELAY_BOX.y + 90,
+    IN1:    RELAY_BOX.y + 138,
+    IN2:    RELAY_BOX.y + 178,
+    IN3:    RELAY_BOX.y + 218,
+    IN4:    RELAY_BOX.y + 258,
+    IN5:    RELAY_BOX.y + 298,
+    IN6:    RELAY_BOX.y + 338,
+    IN7:    RELAY_BOX.y + 378,
+    IN8:    RELAY_BOX.y + 418
+  };
+  const RELAY_K = [
+    { k: "K1", y: 745, load: "3.3 Ω 5W (3E3)", status: "done" },
+    { k: "K2", y: 792, load: "4.7 Ω", status: "pending" },
+    { k: "K3", y: 839, load: "5.6 Ω (5E6, bought instead of 6.8)", status: "pending" },
+    { k: "K4", y: 886, load: "10 Ω", status: "pending" },
+    { k: "K5", y: 933, load: "15 Ω", status: "pending" },
+    { k: "K6", y: 980, load: "22 Ω", status: "pending" },
+    { k: "K7", y: 1027, load: "empty", status: "empty" },
+    { k: "K8", y: 1074, load: "empty", status: "empty" }
+  ];
+  const K_BOX = { x: 118, y: 710, w: 152, h: 396 };
+  const K_LEFT_NC  = K_BOX.x + 18;
+  const K_MID_COM  = K_BOX.x + 56;
+  const K_RIGHT_NO = K_BOX.x + 94;
+
+  const SPLICE_RELAY = { x: 56, y: 862 }; // black-taped splice left of relay board
+  const BLACK_CONN   = { x: 292, y: 1025 }; // black connector between brown and blue TEST BUS+
+
+  const BOOST_BOX = { x: 965, y: 155, w: 235, h: 120 };
+  const SERVO_BOX = { x: 965, y: 315, w: 235, h: 110 };
+  const BATT_BOX  = { x: 965, y: 465, w: 235, h: 92 };
+  const SOLAR_BOX = { x: 965, y: 690, w: 235, h: 116 };
+  const DIODE_POS = { x1: 715, x2: 785, y: rowY(46) }; // left = cathode toward INA219, right = anode from Block B
+
+  const layerBg = document.getElementById("layer-bg");
+  const layerBoard = document.getElementById("layer-board");
+  const layerStrips = document.getElementById("layer-strips");
+  const layerComp = document.getElementById("layer-components");
+  const layerWires = document.getElementById("layer-wires");
+  const layerLabels = document.getElementById("layer-wire-labels");
+
+  // Subtle bench background
+  el("rect", { x: 0, y: 0, width: 1240, height: 1320, fill: "#f4f6f9" }, layerBg);
+
+  // --- Draw Main Breadboard ---
+  el("rect", {
+    x: BOARD_X, y: BOARD_Y, width: BOARD_W, height: BOARD_H,
+    rx: 10, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2,
+    filter: "url(#softShadow)"
+  }, layerBoard);
+
+  // Centre channel groove
+  const channelX = colX("E") + COL_W * 0.5 + 4;
+  const channelW = CHANNEL_GAP - 8;
+  el("rect", {
+    x: channelX, y: BOARD_Y + 14, width: channelW, height: BOARD_H - 28,
+    rx: 4, fill: "#f1f5f9", stroke: "#e2e8f0", "stroke-width": 1
+  }, layerBoard);
+
+  // Rail track backgrounds
+  el("rect", { x: X_L_OUTER - 12, y: BOARD_Y + 14, width: 48, height: BOARD_H - 28, rx: 4, fill: "#fafbfd", stroke: "#e2e8f0" }, layerBoard);
+  el("rect", { x: X_R_INNER - 12, y: BOARD_Y + 14, width: 48, height: BOARD_H - 28, rx: 4, fill: "#fafbfd", stroke: "#e2e8f0" }, layerBoard);
+
+  // Column letters A-J
+  MAIN_COLS.forEach(c => {
+    const t = el("text", {
+      x: colX(c), y: BOARD_Y + 16, "text-anchor": "middle",
+      "font-size": 11, "font-weight": 700, fill: "#334155", "font-family": "var(--mono)"
+    }, layerBoard);
+    t.textContent = c;
+  });
+
+  // Rail column labels (outer / inner)
+  [
+    { x: X_L_OUTER, txt: "outer" },
+    { x: X_L_INNER, txt: "inner" },
+    { x: X_R_INNER, txt: "inner" },
+    { x: X_R_OUTER, txt: "outer" }
+  ].forEach(lbl => {
+    const t = el("text", {
+      x: lbl.x, y: BOARD_Y + 13, "text-anchor": "middle",
+      "font-size": 8.2, "font-weight": 700, fill: "#64748b"
+    }, layerBoard);
+    t.textContent = lbl.txt;
+  });
+
+  // Highlighted GND bus candidate strip (R10 outer: rows 55-59)
+  const gndBusY1 = railY(10, 0) - 9;
+  const gndBusY2 = railY(10, 4) + 9;
+  el("rect", {
+    x: X_R_OUTER - 9, y: gndBusY1, width: 18, height: gndBusY2 - gndBusY1,
+    rx: 4, fill: "#fef3c7", stroke: "#d97706", "stroke-width": 1.6, "stroke-dasharray": "4,3"
+  }, layerBoard);
+
+  const gndBusLbl = el("text", {
+    x: X_R_OUTER + 16, y: (gndBusY1 + gndBusY2) / 2 - 4,
+    "font-size": 8.5, "font-weight": 700, fill: "#92400e"
+  }, layerBoard);
+  gndBusLbl.textContent = "GND bus";
+  const gndBusLbl2 = el("text", {
+    x: X_R_OUTER + 16, y: (gndBusY1 + gndBusY2) / 2 + 7,
+    "font-size": 7.5, "font-weight": 700, fill: "#b45309"
+  }, layerBoard);
+  gndBusLbl2.textContent = "(PENDING)";
+
+  // Row numbers every 5 rows + main grid holes (60 x 10)
+  for (let r = 1; r <= NUM_ROWS; r++) {
+    const y = rowY(r);
+    if (r === 1 || r % 5 === 0) {
+      const tl = el("text", {
+        x: colX("A") - 15, y: y + 3.5, "text-anchor": "end",
+        "font-size": 9, "font-weight": 700, fill: "#64748b", "font-family": "var(--mono)"
+      }, layerBoard);
+      tl.textContent = String(r);
+
+      const tr = el("text", {
+        x: colX("J") + 15, y: y + 3.5, "text-anchor": "start",
+        "font-size": 9, "font-weight": 700, fill: "#64748b", "font-family": "var(--mono)"
+      }, layerBoard);
+      tr.textContent = String(r);
+    }
+
+    MAIN_COLS.forEach(c => {
+      el("rect", {
+        x: colX(c) - 4.2, y: y - 4.2, width: 8.4, height: 8.4, rx: 1.5,
+        fill: "#d3d9e2", stroke: "#aeb8c6", "stroke-width": 0.7
+      }, layerBoard);
+    });
+  }
+
+  // Interactive strip hitboxes for A-E and F-J rows
+  const inspectorBody = document.getElementById("inspectorBody");
+  const inspectorBadge = document.getElementById("inspectorBadge");
+
+  function getRowSummary(side, r) {
+    const notes = [];
+    if (side === "L") {
+      if (r >= 20 && r <= 34) notes.push("ESP32 left pin: " + ESP_LEFT_PINS[r - 20]);
+      if (r === 20) notes.push("Wires: INA219 Vcc (red), Relay VCC (blue)");
+      if (r === 21) notes.push("Wires: INA219 Gnd (teal), Relay GND (grey)");
+      if (r === 24) notes.push("Reserved: D4 = DS18B20");
+      if (r === 25) notes.push("Wire: Relay IN8 (blue) — reserved pump");
+      if (r === 26) notes.push("Wire: Relay IN7 (black) — reserved charge-cut");
+      if (r === 28) notes.push("Wire: Servo signal (orange) — wiper");
+      if (r === 30) notes.push("Wire: INA219 Sda (orange)");
+      if (r === 33) notes.push("Wire: INA219 Scl (yellow)");
+      if (r >= 44 && r <= 49) notes.push("INA219 header pin: " + INA_PINS[r - 44].name);
+    } else {
+      if (r >= 20 && r <= 34) notes.push("ESP32 right pin: " + ESP_RIGHT_PINS[r - 20]);
+      if (r === 20) notes.push("Wires: Relay JD-VCC (purple), Boost OUT+ (white), Servo + (red)");
+      if (r === 21) notes.push("Wires: Boost OUT- (black), Servo brown (pending move), Block A (panel-)");
+      if (r === 22) notes.push("Wire: Relay IN1 (white)");
+      if (r === 24) notes.push("Wire: Relay IN2 (orange)");
+      if (r === 25) notes.push("Wire: Relay IN5 (brown)");
+      if (r === 26) notes.push("Wire: Relay IN4 (yellow)");
+      if (r === 27) notes.push("Wire: Relay IN3 (teal)");
+      if (r === 29) notes.push("Wire: Relay IN6 (red)");
+      if (r === 30) notes.push("Reserved: D35 = soil / fake-soil jumper");
+      if (r === 31) notes.push("Reserved: D34 = LDR");
+      if (r === 32) notes.push("Reserved: VN (D39) = battery divider");
+    }
+    return notes;
+  }
+
+  function showStripInfo(title, detailLines, badgeText, badgeClass) {
+    inspectorBadge.innerHTML = badgeText ? `<span class="badge ${badgeClass}">${badgeText}</span>` : "";
+    let html = `<div><strong>${title}</strong></div>`;
+    if (detailLines.length) {
+      html += `<ul style="margin:6px 0 0;padding-left:16px;font-size:0.77rem;">`;
+      detailLines.forEach(line => { html += `<li>${line}</li>`; });
+      html += `</ul>`;
+    } else {
+      html += `<div style="color:var(--muted);margin-top:4px;font-size:0.77rem;">No wires assigned in verified notes (empty strip).</div>`;
+    }
+    inspectorBody.className = "inspector-body";
+    inspectorBody.innerHTML = html;
+  }
+
+  let activeStrip = null;
+  function clearStripSelection() {
+    if (activeStrip) {
+      activeStrip.classList.remove("strip-active");
+      activeStrip = null;
+    }
+  }
+
+  for (let r = 1; r <= NUM_ROWS; r++) {
+    const y = rowY(r);
+    const leftRect = el("rect", {
+      x: colX("A") - 8, y: y - 7.5, width: 4 * COL_W + 16, height: 15, rx: 3,
+      class: "strip-hit"
+    }, layerStrips);
+    leftRect.addEventListener("mouseenter", () => {
+      if (selectedWireId) return;
+      showStripInfo(`Row ${r} · Left (A–E)`, ["5-hole connected strip (isolated from F–J)"].concat(getRowSummary("L", r)), "STRIP", "badge-reserved");
+    });
+    leftRect.addEventListener("click", () => {
+      clearWireSelection();
+      clearStripSelection();
+      leftRect.classList.add("strip-active");
+      activeStrip = leftRect;
+      showStripInfo(`Row ${r} · Left (A–E)`, ["5-hole connected strip (isolated from F–J)"].concat(getRowSummary("L", r)), "STRIP", "badge-reserved");
+    });
+
+    const rightRect = el("rect", {
+      x: colX("F") - 8, y: y - 7.5, width: 4 * COL_W + 16, height: 15, rx: 3,
+      class: "strip-hit"
+    }, layerStrips);
+    rightRect.addEventListener("mouseenter", () => {
+      if (selectedWireId) return;
+      showStripInfo(`Row ${r} · Right (F–J)`, ["5-hole connected strip (isolated from A–E)"].concat(getRowSummary("R", r)), "STRIP", "badge-reserved");
+    });
+    rightRect.addEventListener("click", () => {
+      clearWireSelection();
+      clearStripSelection();
+      rightRect.classList.add("strip-active");
+      activeStrip = rightRect;
+      showStripInfo(`Row ${r} · Right (F–J)`, ["5-hole connected strip (isolated from A–E)"].concat(getRowSummary("R", r)), "STRIP", "badge-reserved");
+    });
+  }
+
+  // Draw power rail groups L1-L10 and R1-R10 (5x2 x 10 on each side)
+  for (let g = 1; g <= 10; g++) {
+    const rows = railGroupRows(g);
+    const topY = railY(g, 0);
+    const botY = railY(g, 4);
+
+    // Group labels
+    const lblL = el("text", {
+      x: X_L_OUTER - 16, y: (topY + botY) / 2 + 3, "text-anchor": "end",
+      "font-size": 8.5, "font-weight": 700, fill: "#475569", "font-family": "var(--mono)"
+    }, layerBoard);
+    lblL.textContent = "L" + g;
+
+    const lblR = el("text", {
+      x: X_R_OUTER + 16, y: (topY + botY) / 2 + 3, "text-anchor": "start",
+      "font-size": 8.5, "font-weight": 700, fill: g === 10 ? "#92400e" : "#475569", "font-family": "var(--mono)"
+    }, layerBoard);
+    lblR.textContent = g === 10 ? "" : "R" + g;
+
+    if (g === 10) {
+      const r10lbl = el("text", {
+        x: X_R_OUTER + 16, y: topY + 2, "font-size": 8.5, "font-weight": 700, fill: "#92400e", "font-family": "var(--mono)"
+      }, layerBoard);
+      r10lbl.textContent = "R10";
+    }
+
+    // Subtle divider between rail groups (representing 4x4 gap isolation)
+    if (g < 10) {
+      const gapY = botY + 10;
+      el("line", { x1: X_L_OUTER - 11, y1: gapY, x2: X_L_INNER + 11, y2: gapY, stroke: "#cbd5e1", "stroke-width": 1.2 }, layerBoard);
+      el("line", { x1: X_R_INNER - 11, y1: gapY, x2: X_R_OUTER + 11, y2: gapY, stroke: "#cbd5e1", "stroke-width": 1.2 }, layerBoard);
+    }
+
+    // Holes for both sides
+    for (let i = 0; i < 5; i++) {
+      const y = railY(g, i);
+      [X_L_OUTER, X_L_INNER, X_R_INNER, X_R_OUTER].forEach(x => {
+        el("rect", {
+          x: x - 4, y: y - 4, width: 8, height: 8, rx: 1.5,
+          fill: "#d3d9e2", stroke: "#aeb8c6", "stroke-width": 0.7
+        }, layerBoard);
+      });
+    }
+
+    // Interactive strip hitboxes for each 5-hole vertical column
+    const cols = [
+      { id: `L${g} outer`, x: X_L_OUTER, note: "5-hole vertical strip (isolated from inner column & other groups)" },
+      { id: `L${g} inner`, x: X_L_INNER, note: "5-hole vertical strip (isolated from outer column & other groups)" },
+      { id: `R${g} inner`, x: X_R_INNER, note: g === 10 ? "5-hole strip (rows 55–59). Photo 18:00 shows grey/teal wire near row ~57 (column unconfirmed)." : "5-hole vertical strip (isolated from outer column & other groups)" },
+      { id: `R${g} outer`, x: X_R_OUTER, note: g === 10 ? "GND BUS (PENDING) — rows 55–59. Jumper from ESP32 GND row 21 + servo brown move + future resistor free legs." : "5-hole vertical strip (isolated from inner column & other groups)" }
+    ];
+    cols.forEach(c => {
+      const hr = el("rect", {
+        x: c.x - 8, y: topY - 7, width: 16, height: (botY - topY) + 14, rx: 3,
+        class: "strip-hit"
+      }, layerStrips);
+      hr.addEventListener("mouseenter", () => {
+        if (selectedWireId) return;
+        showStripInfo(`Rail ${c.id} (rows ${rows[0]}–${rows[4]})`, [c.note], g === 10 && c.id.includes("outer") ? "PENDING" : "RAIL", g === 10 && c.id.includes("outer") ? "badge-pending" : "badge-reserved");
+      });
+      hr.addEventListener("click", () => {
+        clearWireSelection();
+        clearStripSelection();
+        hr.classList.add("strip-active");
+        activeStrip = hr;
+        showStripInfo(`Rail ${c.id} (rows ${rows[0]}–${rows[4]})`, [c.note], g === 10 && c.id.includes("outer") ? "PENDING" : "RAIL", g === 10 && c.id.includes("outer") ? "badge-pending" : "badge-reserved");
+      });
+    });
+  }
+
+  // --- Components on Breadboard ---
+  // 1. ESP32 DevKit V1 (30-pin) straddling centre channel, E (left) & F (right), rows 20-34
+  const espX = colX("E") - 10;
+  const espW = (colX("F") - colX("E")) + 20;
+  const espY = rowY(20) - 22;
+  const espH = 14 * ROW_H + 40;
+
+  el("rect", {
+    x: espX, y: espY, width: espW, height: espH, rx: 6,
+    fill: "#1e293b", stroke: "#0f172a", "stroke-width": 1.6,
+    filter: "url(#softShadow)"
+  }, layerComp);
+  // USB-C port at top
+  el("rect", {
+    x: espX + espW / 2 - 14, y: espY - 5, width: 28, height: 14, rx: 2,
+    fill: "#cbd5e1", stroke: "#475569", "stroke-width": 1
+  }, layerComp);
+  // RF shield
+  el("rect", {
+    x: espX + espW / 2 - 19, y: espY + 115, width: 38, height: 74, rx: 3,
+    fill: "#94a3b8", stroke: "#64748b", "stroke-width": 1
+  }, layerComp);
+  const espTitle = el("text", {
+    x: espX + espW / 2, y: espY + 150, "text-anchor": "middle",
+    "font-size": 8.5, "font-weight": 800, fill: "#0f172a"
+  }, layerComp);
+  espTitle.textContent = "ESP32";
+  const espSub = el("text", {
+    x: espX + espW / 2, y: espY + 162, "text-anchor": "middle",
+    "font-size": 6.8, "font-weight": 600, fill: "#1e293b"
+  }, layerComp);
+  espSub.textContent = "DevKit V1";
+
+  // Pins & labels inside ESP32
+  ESP_LEFT_PINS.forEach((pin, i) => {
+    const r = ESP_TOP_ROW + i;
+    const y = rowY(r);
+    el("circle", { cx: colX("E"), cy: y, r: 3.1, fill: "#facc15", stroke: "#713f12", "stroke-width": 0.7 }, layerComp);
+    const t = el("text", {
+      x: colX("E") + 7, y: y + 2.8, "font-size": 6.7, "font-weight": 700,
+      fill: (pin === "D4") ? "#fde047" : "#f8fafc", "font-family": "var(--mono)"
+    }, layerComp);
+    t.textContent = pin;
+  });
+
+  ESP_RIGHT_PINS.forEach((pin, i) => {
+    const r = ESP_TOP_ROW + i;
+    const y = rowY(r);
+    el("circle", { cx: colX("F"), cy: y, r: 3.1, fill: "#facc15", stroke: "#713f12", "stroke-width": 0.7 }, layerComp);
+    const t = el("text", {
+      x: colX("F") - 7, y: y + 2.8, "text-anchor": "end", "font-size": 6.7, "font-weight": 700,
+      fill: (pin === "D34" || pin === "D35" || pin === "VN") ? "#fde047" : "#f8fafc", "font-family": "var(--mono)"
+    }, layerComp);
+    t.textContent = pin;
+  });
+
+  // Reserved pin small tags right on board edges
+  const reservedTags = [
+    { x: colX("A") - 22, y: rowY(24) + 3, anchor: "end", txt: "D4: DS18B20 (res.)" },
+    { x: colX("F") + 118, y: rowY(30) + 3, anchor: "start", txt: "D35: soil (res.)" },
+    { x: colX("F") + 118, y: rowY(31) + 3, anchor: "start", txt: "D34: LDR (res.)" },
+    { x: colX("F") + 118, y: rowY(32) + 3, anchor: "start", txt: "D39/VN: batt (res.)" }
+  ];
+  reservedTags.forEach(rt => {
+    const t = el("text", {
+      x: rt.x, y: rt.y, "text-anchor": rt.anchor,
+      "font-size": 7.5, "font-weight": 700, fill: "#475569", "font-family": "var(--mono)"
+    }, layerComp);
+    t.textContent = rt.txt;
+  });
+
+  // 2. INA219 module (left half below ESP32, rows 42-50)
+  const inaX = colX("B") - 10;
+  const inaY = rowY(42) - 8;
+  const inaW = 90;
+  const inaH = 8 * ROW_H + 14;
+
+  el("rect", {
+    x: inaX, y: inaY, width: inaW, height: inaH, rx: 5,
+    fill: "#1d4ed8", stroke: "#1e3a8a", "stroke-width": 1.6,
+    filter: "url(#softShadow)"
+  }, layerComp);
+  const inaLbl = el("text", {
+    x: inaX + inaW / 2, y: inaY + 13, "text-anchor": "middle",
+    "font-size": 8.5, "font-weight": 800, fill: "#ffffff"
+  }, layerComp);
+  inaLbl.textContent = "INA219";
+
+  // Green 2-screw terminal on INA219 top-right
+  el("rect", {
+    x: INA_SCREW_VIN_MINUS.x - 10, y: INA_SCREW_VIN_MINUS.y - 12,
+    width: 24, height: 64, rx: 2, fill: "#16a34a", stroke: "#14532d", "stroke-width": 1.2
+  }, layerComp);
+  [INA_SCREW_VIN_MINUS, INA_SCREW_VIN_PLUS].forEach((sc, idx) => {
+    el("circle", { cx: sc.x + 2, cy: sc.y, r: 7, fill: "#cbd5e1", stroke: "#334155", "stroke-width": 1 }, layerComp);
+    el("line", { x1: sc.x - 3, y1: sc.y - 3, x2: sc.x + 7, y2: sc.y + 3, stroke: "#334155", "stroke-width": 1.4 }, layerComp);
+    const st = el("text", {
+      x: sc.x - 14, y: sc.y + 2.5, "text-anchor": "end",
+      "font-size": 6.4, "font-weight": 700, fill: "#e0f2fe", "font-family": "var(--mono)"
+    }, layerComp);
+    st.textContent = idx === 0 ? "Vin-" : "Vin+";
+  });
+
+  // Shunt resistor R100 visual
+  el("rect", { x: inaX + 46, y: inaY + 95, width: 22, height: 14, rx: 2, fill: "#1e293b", stroke: "#94a3b8", "stroke-width": 0.7 }, layerComp);
+  const r100 = el("text", { x: inaX + 57, y: inaY + 105, "text-anchor": "middle", "font-size": 6.2, "font-weight": 700, fill: "#f8fafc" }, layerComp);
+  r100.textContent = "R100";
+
+  // 6-pin header in column B (rows 44-49)
+  INA_PINS.forEach(p => {
+    const y = rowY(p.row);
+    el("circle", { cx: colX(INA_COL), cy: y, r: 3.1, fill: "#facc15", stroke: "#713f12", "stroke-width": 0.7 }, layerComp);
+    const t = el("text", {
+      x: colX(INA_COL) + 8, y: y + 2.8, "font-size": 6.9, "font-weight": 700,
+      fill: "#ffffff", "font-family": "var(--mono)"
+    }, layerComp);
+    t.textContent = p.name;
+  });
+
+  // 3. Block A (green 2-screw terminal, pins in ESP32 GND row 21 right edge I-J)
+  el("rect", {
+    x: BLOCK_A_X - 10, y: BLOCK_A_Y - 12, width: 44, height: 24, rx: 3,
+    fill: "#16a34a", stroke: "#14532d", "stroke-width": 1.3
+  }, layerComp);
+  [colX("I"), colX("J")].forEach(cx => {
+    el("circle", { cx: cx, cy: BLOCK_A_Y, r: 6.2, fill: "#cbd5e1", stroke: "#334155", "stroke-width": 0.9 }, layerComp);
+    el("line", { x1: cx - 3.5, y1: BLOCK_A_Y - 2, x2: cx + 3.5, y2: BLOCK_A_Y + 2, stroke: "#334155", "stroke-width": 1.2 }, layerComp);
+  });
+  const blkALbl = el("text", {
+    x: BLOCK_A_X + 12, y: BLOCK_A_Y - 16, "text-anchor": "middle",
+    "font-size": 7.5, "font-weight": 800, fill: "#14532d"
+  }, layerComp);
+  blkALbl.textContent = "Block A (panel-)";
+  const blkAPass = el("text", {
+    x: BLOCK_A_X + 12, y: BLOCK_A_Y + 23, "text-anchor": "middle",
+    "font-size": 6.6, "font-weight": 700, fill: "#64748b"
+  }, layerComp);
+  blkAPass.textContent = "red/blk/brn: passing, not connected";
+
+  // 4. Block B (green 2-screw terminal, panel+ splice near INA219/right side)
+  el("rect", {
+    x: BLOCK_B.x, y: BLOCK_B.y - BLOCK_B.h / 2, width: BLOCK_B.w, height: BLOCK_B.h, rx: 3,
+    fill: "#16a34a", stroke: "#14532d", "stroke-width": 1.3, filter: "url(#softShadow)"
+  }, layerComp);
+  [BLOCK_B.x + 17, BLOCK_B.x + 39].forEach(cx => {
+    el("circle", { cx: cx, cy: BLOCK_B.y, r: 6.5, fill: "#cbd5e1", stroke: "#334155", "stroke-width": 0.9 }, layerComp);
+    el("line", { x1: cx - 3.5, y1: BLOCK_B.y - 2, x2: cx + 3.5, y2: BLOCK_B.y + 2, stroke: "#334155", "stroke-width": 1.2 }, layerComp);
+  });
+  const blkBLbl = el("text", {
+    x: BLOCK_B.x + BLOCK_B.w / 2, y: BLOCK_B.y - 24, "text-anchor": "middle",
+    "font-size": 8.5, "font-weight": 800, fill: "#14532d"
+  }, layerComp);
+  blkBLbl.textContent = "Block B (panel+ splice)";
+
+  // --- Off-board Boxes ---
+  function drawOffboardBox(box, title, subtitle, bg, stroke) {
+    el("rect", {
+      x: box.x, y: box.y, width: box.w, height: box.h, rx: 8,
+      fill: bg || "#ffffff", stroke: stroke || "#64748b", "stroke-width": 1.8,
+      filter: "url(#softShadow)"
+    }, layerComp);
+    const t = el("text", {
+      x: box.x + 10, y: box.y + 18, "font-size": 10.5, "font-weight": 800, fill: "#0f172a"
+    }, layerComp);
+    t.textContent = title;
+    if (subtitle) {
+      const s = el("text", {
+        x: box.x + 10, y: box.y + 31, "font-size": 7.6, "font-weight": 600, fill: "#475569"
+      }, layerComp);
+      s.textContent = subtitle;
+    }
+  }
+
+  // Relay control header box (left)
+  drawOffboardBox(RELAY_BOX, "8-Ch Relay (HW-281)", "OFF-BOARD · control header", "#eff6ff", "#1d4ed8");
+  const jNote = el("text", { x: RELAY_BOX.x + 10, y: RELAY_BOX.y + 110, "font-size": 6.8, "font-weight": 700, fill: "#b45309" }, layerComp);
+  jNote.textContent = "yellow VCC–JD-VCC jumper REMOVED";
+
+  Object.keys(RELAY_CTRL).forEach(pin => {
+    const y = RELAY_CTRL[pin];
+    el("circle", { cx: RELAY_BOX.x + RELAY_BOX.w - 10, cy: y, r: 4, fill: "#facc15", stroke: "#713f12", "stroke-width": 0.9 }, layerComp);
+    const pt = el("text", {
+      x: RELAY_BOX.x + RELAY_BOX.w - 20, y: y + 3, "text-anchor": "end",
+      "font-size": 8.2, "font-weight": 700, fill: "#1e293b", "font-family": "var(--mono)"
+    }, layerComp);
+    pt.textContent = pin;
+  });
+
+  // Extra reservation tags inside relay box
+  const r7note = el("text", { x: RELAY_BOX.x + 12, y: RELAY_CTRL.IN7 + 3, "font-size": 6.6, fill: "#475569" }, layerComp);
+  r7note.textContent = "charge-cut (res.)";
+  const r8note = el("text", { x: RELAY_BOX.x + 12, y: RELAY_CTRL.IN8 + 3, "font-size": 6.6, fill: "#475569" }, layerComp);
+  r8note.textContent = "pump/LED (res.)";
+
+  // Relay screw terminal block K1-K8 (left lower)
+  drawOffboardBox(K_BOX, "Relay Screws K1–K8", "L=NC (unused) · M=COM · R=NO", "#eff6ff", "#1d4ed8");
+  RELAY_K.forEach(rk => {
+    const lbl = el("text", { x: K_BOX.x + 10, y: rk.y - 11, "font-size": 8, "font-weight": 800, fill: rk.status === "empty" ? "#94a3b8" : "#0f172a", "font-family": "var(--mono)" }, layerComp);
+    lbl.textContent = rk.k + (rk.status === "empty" ? " (empty)" : "");
+
+    // NC (left), COM (mid), NO (right)
+    [
+      { x: K_LEFT_NC, label: "NC" },
+      { x: K_MID_COM, label: "COM" },
+      { x: K_RIGHT_NO, label: "NO" }
+    ].forEach(s => {
+      el("circle", { cx: s.x, cy: rk.y, r: 5.5, fill: s.label === "NC" ? "#e2e8f0" : "#cbd5e1", stroke: "#334155", "stroke-width": 0.9 }, layerComp);
+      const sl = el("text", { x: s.x, y: rk.y + 13, "text-anchor": "middle", "font-size": 5.8, "font-weight": 700, fill: "#64748b" }, layerComp);
+      sl.textContent = s.label;
+    });
+  });
+
+  // Black-taped splice (left of relay K1-K8)
+  el("rect", { x: SPLICE_RELAY.x - 16, y: SPLICE_RELAY.y - 26, width: 32, height: 52, rx: 5, fill: "#111827", stroke: "#374151", "stroke-width": 1.4 }, layerComp);
+  const spLbl = el("text", { x: SPLICE_RELAY.x, y: SPLICE_RELAY.y + 39, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#1f2937" }, layerComp);
+  spLbl.textContent = "black-taped";
+  const spLbl2 = el("text", { x: SPLICE_RELAY.x, y: SPLICE_RELAY.y + 49, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#1f2937" }, layerComp);
+  spLbl2.textContent = "splice";
+
+  // Black connector (TEST BUS+ brown -> blue)
+  el("rect", { x: BLACK_CONN.x - 11, y: BLACK_CONN.y - 10, width: 22, height: 20, rx: 3, fill: "#111827", stroke: "#475569", "stroke-width": 1.2 }, layerComp);
+  const bcLbl = el("text", { x: BLACK_CONN.x, y: BLACK_CONN.y + 21, "text-anchor": "middle", "font-size": 6.6, "font-weight": 700, fill: "#334155" }, layerComp);
+  bcLbl.textContent = "black conn.";
+
+  // Boost converter (MT3608)
+  drawOffboardBox(BOOST_BOX, "MT3608 Boost", "OFF-BOARD · no power switch", "#fefce8", "#ca8a04");
+  const boostPorts = [
+    { label: "OUT+ (5V)", y: BOOST_BOX.y + 58 },
+    { label: "OUT-", y: BOOST_BOX.y + 84 }
+  ];
+  boostPorts.forEach(p => {
+    el("circle", { cx: BOOST_BOX.x + 8, cy: p.y, r: 4, fill: "#facc15", stroke: "#713f12", "stroke-width": 0.9 }, layerComp);
+    const t = el("text", { x: BOOST_BOX.x + 17, y: p.y + 3, "font-size": 8, "font-weight": 700, fill: "#1e293b", "font-family": "var(--mono)" }, layerComp);
+    t.textContent = p.label;
+  });
+  const boostInNote = el("text", { x: BOOST_BOX.x + 125, y: BOOST_BOX.y + 66, "font-size": 7.2, fill: "#475569" }, layerComp);
+  boostInNote.textContent = "IN+ ← 18650 B+";
+  const boostInNote2 = el("text", { x: BOOST_BOX.x + 125, y: BOOST_BOX.y + 81, "font-size": 7.2, fill: "#475569" }, layerComp);
+  boostInNote2.textContent = "IN- ← 18650 B-";
+
+  // Servo SG90
+  drawOffboardBox(SERVO_BOX, "Servo SG90 (Wiper)", "OFF-BOARD · sig via black clip", "#eff6ff", "#2563eb");
+  [
+    { label: "signal (D18)", y: SERVO_BOX.y + 50 },
+    { label: "+ (5V VIN)", y: SERVO_BOX.y + 72 },
+    { label: "GND", y: SERVO_BOX.y + 94 }
+  ].forEach(p => {
+    el("circle", { cx: SERVO_BOX.x + 8, cy: p.y, r: 4, fill: "#facc15", stroke: "#713f12", "stroke-width": 0.9 }, layerComp);
+    const t = el("text", { x: SERVO_BOX.x + 17, y: p.y + 3, "font-size": 7.8, "font-weight": 700, fill: "#1e293b", "font-family": "var(--mono)" }, layerComp);
+    t.textContent = p.label;
+  });
+
+  // 18650 holder note box (no breadboard wires drawn)
+  drawOffboardBox(BATT_BOX, "18650 Battery Holder", "OFF-BOARD (Section K) · CELL IS OUT", "#f8fafc", "#94a3b8");
+  const battNote = el("text", { x: BATT_BOX.x + 12, y: BATT_BOX.y + 54, "font-size": 7.3, fill: "#475569" }, layerComp);
+  battNote.textContent = "B+ → MT3608 IN+   |   B- → MT3608 IN-";
+  const battNote2 = el("text", { x: BATT_BOX.x + 12, y: BATT_BOX.y + 72, "font-size": 7.2, fill: "#64748b" }, layerComp);
+  battNote2.textContent = "Not drawn as breadboard connections.";
+
+  // Solar panel box
+  drawOffboardBox(SOLAR_BOX, "Solar Panel", "old SOLAR MOBILE CHARGER panel", "#ecfdf5", "#059669");
+  [
+    { label: "black (-)", y: SOLAR_BOX.y + 58 },
+    { label: "red (+)", y: SOLAR_BOX.y + 90 }
+  ].forEach(p => {
+    el("circle", { cx: SOLAR_BOX.x + 8, cy: p.y, r: 4, fill: "#facc15", stroke: "#713f12", "stroke-width": 0.9 }, layerComp);
+    const t = el("text", { x: SOLAR_BOX.x + 17, y: p.y + 3, "font-size": 8.2, "font-weight": 700, fill: "#1e293b", "font-family": "var(--mono)" }, layerComp);
+    t.textContent = p.label;
+  });
+
+  // 1N4007 Diode symbol between Block B splice and INA219 Vin+
+  el("rect", {
+    x: DIODE_POS.x1, y: DIODE_POS.y - 11, width: DIODE_POS.x2 - DIODE_POS.x1, height: 22, rx: 4,
+    fill: "#1e293b", stroke: "#0f172a", "stroke-width": 1.4
+  }, layerComp);
+  // Silver band (cathode) on LEFT lead toward INA219
+  el("rect", {
+    x: DIODE_POS.x1 + 7, y: DIODE_POS.y - 11, width: 9, height: 22,
+    fill: "#e2e8f0"
+  }, layerComp);
+  const diodeLbl = el("text", {
+    x: (DIODE_POS.x1 + DIODE_POS.x2) / 2, y: DIODE_POS.y - 17, "text-anchor": "middle",
+    "font-size": 8, "font-weight": 800, fill: "#0f172a"
+  }, layerComp);
+  diodeLbl.textContent = "1N4007 diode";
+  const diodeWarn = el("text", {
+    x: (DIODE_POS.x1 + DIODE_POS.x2) / 2, y: DIODE_POS.y + 24, "text-anchor": "middle",
+    "font-size": 7.4, "font-weight": 800, fill: "#b45309"
+  }, layerComp);
+  diodeWarn.textContent = "⚠ verify band (left → INA219)";
+
+  // --- Wire definitions (STRICTLY from user prompt Sections A–I) ---
+  const COLOR_HEX = {
+    red: "#dc2626",
+    teal: "#0d9488",
+    yellow: "#eab308",
+    orange: "#ea580c",
+    white: "#f1f5f9",
+    brown: "#7c2d12",
+    black: "#111827",
+    blue: "#2563eb",
+    grey: "#64748b",
+    purple: "#7c3aed",
+    silver: "#94a3b8"
+  };
+
+  const GROUP_TITLES = {
+    A: "A. INA219 header to ESP32 (done)",
+    B: "B. Relay signal wires to ESP32 (done)",
+    C: "C. Relay power (done; jumper removed)",
+    D: "D. Boost (done)",
+    E: "E. Servo SG90 wiper (done / 1 pending)",
+    F: "F. GND bus (IN PROGRESS — PENDING)",
+    G: "G. Solar panel path",
+    H: "H. TEST BUS+ path (done)",
+    I: "I. Load bank (in progress)"
+  };
+
+  const wires = [
+    // A. INA219 header to ESP32
+    {
+      id: "A1", group: "A", color: "red", status: "done",
+      label: "red: INA219 Vcc -> ESP32 3V3",
+      from: "INA219 Vcc (row 44, col B)", to: "ESP32 3V3 row (row 20, left A–E)",
+      note: "Powers INA219 logic at 3.3 V.",
+      path: `M ${colX("B")} ${rowY(44)} L ${colX("A") - 4} ${rowY(44)} C ${colX("A") - 58} ${rowY(44)}, ${colX("A") - 58} ${rowY(20)}, ${colX("A")} ${rowY(20)}`,
+      lx: colX("A") - 46, ly: rowY(31)
+    },
+    {
+      id: "A2", group: "A", color: "teal", status: "done",
+      label: "teal: INA219 Gnd -> GND",
+      from: "INA219 Gnd (row 45, col B)", to: "ESP32 GND row beside 3V3 (row 21, left A–E)",
+      note: "Top-left GND strip.",
+      path: `M ${colX("B")} ${rowY(45)} L ${colX("A") - 2} ${rowY(45)} C ${colX("A") - 46} ${rowY(45)}, ${colX("A") - 46} ${rowY(21)}, ${colX("A")} ${rowY(21)}`,
+      lx: colX("A") - 36, ly: rowY(36)
+    },
+    {
+      id: "A3", group: "A", color: "yellow", status: "done",
+      label: "yellow: INA219 Scl -> D22",
+      from: "INA219 Scl (row 46, col B)", to: "ESP32 D22 (row 33, left A–E)",
+      note: "I2C clock.",
+      path: `M ${colX("B")} ${rowY(46)} L ${colX("A")} ${rowY(46)} C ${colX("A") - 32} ${rowY(46)}, ${colX("A") - 32} ${rowY(33)}, ${colX("B")} ${rowY(33)}`,
+      lx: colX("A") - 20, ly: rowY(40)
+    },
+    {
+      id: "A4", group: "A", color: "orange", status: "done",
+      label: "orange: INA219 Sda -> D21",
+      from: "INA219 Sda (row 47, col B)", to: "ESP32 D21 (row 30, left A–E)",
+      note: "I2C data.",
+      path: `M ${colX("B")} ${rowY(47)} L ${colX("A")} ${rowY(47)} C ${colX("A") - 22} ${rowY(47)}, ${colX("A") - 22} ${rowY(30)}, ${colX("B")} ${rowY(30)}`,
+      lx: colX("A") + 6, ly: rowY(39)
+    },
+
+    // B. Relay signal wires to ESP32
+    {
+      id: "B1", group: "B", color: "white", status: "done",
+      label: "white: IN1 -> D13",
+      from: "Relay IN1", to: "ESP32 D13 (row 22, right F–J)",
+      note: "Load channel 1 (3.3 Ω).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN1} C 360 ${RELAY_CTRL.IN1}, 600 ${rowY(11)}, ${colX("G")} ${rowY(22)}`,
+      lx: 555, ly: rowY(11) - 6
+    },
+    {
+      id: "B2", group: "B", color: "orange", status: "done",
+      label: "orange: IN2 -> D14",
+      from: "Relay IN2", to: "ESP32 D14 (row 24, right F–J)",
+      note: "Load channel 2 (4.7 Ω not yet).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN2} C 350 ${RELAY_CTRL.IN2}, 625 ${rowY(12)}, ${colX("G")} ${rowY(24)}`,
+      lx: 565, ly: rowY(12) + 8
+    },
+    {
+      id: "B3", group: "B", color: "teal", status: "done",
+      label: "teal: IN3 -> D25",
+      from: "Relay IN3", to: "ESP32 D25 (row 27, right F–J)",
+      note: "Load channel 3 (5.6 Ω not yet).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN3} C 340 ${RELAY_CTRL.IN3}, 650 ${rowY(14)}, ${colX("G")} ${rowY(27)}`,
+      lx: 585, ly: rowY(14) - 6
+    },
+    {
+      id: "B4", group: "B", color: "yellow", status: "done",
+      label: "yellow: IN4 -> D26",
+      from: "Relay IN4", to: "ESP32 D26 (row 26, right F–J)",
+      note: "Load channel 4 (10 Ω not yet).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN4} C 330 ${RELAY_CTRL.IN4}, 660 ${rowY(15)}, ${colX("H")} ${rowY(26)}`,
+      lx: 605, ly: rowY(15) + 8
+    },
+    {
+      id: "B5", group: "B", color: "brown", status: "done",
+      label: "brown: IN5 -> D27",
+      from: "Relay IN5", to: "ESP32 D27 (row 25, right F–J)",
+      note: "Load channel 5 (15 Ω not yet).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN5} C 320 ${RELAY_CTRL.IN5}, 675 ${rowY(16)}, ${colX("H")} ${rowY(25)}`,
+      lx: 625, ly: rowY(16) - 6
+    },
+    {
+      id: "B6", group: "B", color: "red", status: "done",
+      label: "red: IN6 -> D32",
+      from: "Relay IN6", to: "ESP32 D32 (row 29, right F–J)",
+      note: "Load channel 6 (22 Ω not yet).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN6} C 315 ${RELAY_CTRL.IN6}, 690 ${rowY(17)}, ${colX("H")} ${rowY(29)}`,
+      lx: 645, ly: rowY(17) + 9
+    },
+    {
+      id: "B7", group: "B", color: "black", status: "done",
+      label: "black: IN7 -> D17 (charge-cut)",
+      from: "Relay IN7", to: "ESP32 D17 (row 26, left A–E)",
+      note: "Reserved charge-cut relay (ch7).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN7} C 310 ${RELAY_CTRL.IN7}, 360 ${rowY(26)}, ${colX("C")} ${rowY(26)}`,
+      lx: 318, ly: rowY(26) - 7
+    },
+    {
+      id: "B8", group: "B", color: "blue", status: "done",
+      label: "blue: IN8 -> D16 (pump)",
+      from: "Relay IN8", to: "ESP32 D16 (row 25, left A–E)",
+      note: "Reserved pump relay (ch8).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.IN8} C 310 ${RELAY_CTRL.IN8}, 355 ${rowY(25)}, ${colX("C")} ${rowY(25)}`,
+      lx: 318, ly: rowY(25) + 12
+    },
+
+    // C. Relay power
+    {
+      id: "C1", group: "C", color: "grey", status: "done",
+      label: "grey: relay GND -> GND",
+      from: "Relay GND", to: "ESP32 GND row beside 3V3 (row 21, left A–E)",
+      note: "Shared logic ground.",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.GND} C 310 ${RELAY_CTRL.GND}, 345 ${rowY(21)}, ${colX("B")} ${rowY(21)}`,
+      lx: 318, ly: rowY(14)
+    },
+    {
+      id: "C2", group: "C", color: "blue", status: "done",
+      label: "blue: relay VCC -> 3V3",
+      from: "Relay VCC", to: "ESP32 3V3 row (row 20, left A–E)",
+      note: "Opto logic supply (yellow jumper removed).",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.VCC} C 325 ${RELAY_CTRL.VCC}, 365 ${rowY(20)}, ${colX("B")} ${rowY(20)}`,
+      lx: 318, ly: rowY(16)
+    },
+    {
+      id: "C3", group: "C", color: "purple", status: "done",
+      label: "purple: relay JD-VCC -> VIN (5 V)",
+      from: "Relay JD-VCC", to: "ESP32 VIN row (row 20, right F–J)",
+      note: "Relay coil supply (5 V). Yellow jumper removed.",
+      path: `M ${RELAY_BOX.x + RELAY_BOX.w - 10} ${RELAY_CTRL.JDVCC} C 380 ${RELAY_CTRL.JDVCC}, 560 ${rowY(7)}, ${colX("G")} ${rowY(20)}`,
+      lx: 515, ly: rowY(7) - 6
+    },
+
+    // D. Boost
+    {
+      id: "D1", group: "D", color: "white", status: "done",
+      label: "white: boost OUT+ -> VIN (5 V)",
+      from: "MT3608 Boost OUT+", to: "ESP32 VIN row (row 20, right F–J)",
+      note: "Main 5 V rail into ESP32 VIN.",
+      path: `M ${BOOST_BOX.x + 8} ${BOOST_BOX.y + 58} C 890 ${BOOST_BOX.y + 58}, 835 ${rowY(20)}, ${colX("H")} ${rowY(20)}`,
+      lx: 878, ly: BOOST_BOX.y + 52
+    },
+    {
+      id: "D2", group: "D", color: "black", status: "done",
+      label: "black: boost OUT- -> GND",
+      from: "MT3608 Boost OUT-", to: "ESP32 GND row beside VIN (row 21, right F–J)",
+      note: "Return ground from boost.",
+      path: `M ${BOOST_BOX.x + 8} ${BOOST_BOX.y + 84} C 885 ${BOOST_BOX.y + 84}, 840 ${rowY(21)}, ${colX("H")} ${rowY(21)}`,
+      lx: 878, ly: BOOST_BOX.y + 82
+    },
+
+    // E. Servo SG90
+    {
+      id: "E1", group: "E", color: "orange", status: "done",
+      label: "orange: servo signal -> D18",
+      from: "Servo SG90 signal", to: "ESP32 D18 (row 28, left A–E)",
+      note: "In the real build, routed via a black alligator clip.",
+      path: `M ${SERVO_BOX.x + 8} ${SERVO_BOX.y + 50} C 880 355, 860 95, 530 95 C 335 95, 310 ${rowY(28)}, ${colX("C")} ${rowY(28)}`,
+      lx: 680, ly: 88
+    },
+    {
+      id: "E2", group: "E", color: "red", status: "done",
+      label: "red: servo + -> VIN (5 V)",
+      from: "Servo SG90 +", to: "ESP32 VIN row (row 20, right F–J)",
+      note: "5 V supply.",
+      path: `M ${SERVO_BOX.x + 8} ${SERVO_BOX.y + 72} C 905 387, 890 ${rowY(20)}, ${colX("I")} ${rowY(20)}`,
+      lx: 895, ly: 374
+    },
+    {
+      id: "E3", group: "E", color: "brown", status: "pending",
+      label: "brown: servo GND -> GND (pending move)",
+      from: "Servo SG90 GND", to: "ESP32 GND row beside VIN (row 21, right F–J)",
+      note: "Currently on ESP32 GND row 21 — PENDING MOVE to R10 outer GND bus (see F).",
+      path: `M ${SERVO_BOX.x + 8} ${SERVO_BOX.y + 94} C 895 409, 880 ${rowY(21)}, ${colX("G")} ${rowY(21)}`,
+      lx: 895, ly: 403
+    },
+
+    // F. GND bus (IN PROGRESS — dashed, badge PENDING)
+    {
+      id: "F1", group: "F", color: "black", status: "pending",
+      label: "PENDING: GND-bus jumper -> R10 outer",
+      from: "ESP32 GND row beside VIN (freed hole after servo move)", to: "Right rail R10 outer (rows 55–59, GND bus)",
+      note: "Pending: will jump GND from row 21 to the beeping 5-hole strip.",
+      path: `M ${colX("G")} ${rowY(21)} C 845 ${rowY(21)}, 865 ${railY(10, 0)}, ${X_R_OUTER} ${railY(10, 0)}`,
+      lx: 860, ly: rowY(43)
+    },
+    {
+      id: "F2", group: "F", color: "brown", status: "pending",
+      label: "PENDING: servo brown -> R10 outer",
+      from: "Servo SG90 GND", to: "Right rail R10 outer (row 56, GND bus)",
+      note: "Planned destination after moving off ESP32 GND row 21.",
+      path: `M ${SERVO_BOX.x + 8} ${SERVO_BOX.y + 94} C 930 430, 915 ${railY(10, 1)}, ${X_R_OUTER} ${railY(10, 1)}`,
+      lx: 905, ly: rowY(53)
+    },
+    {
+      id: "F3", group: "F", color: "teal", status: "pending",
+      label: "UNCONFIRMED: photo 18:00 rail wire (~row 57)",
+      from: "Right rail near row ~57 (inner/outer unconfirmed)", to: "Other end unconfirmed",
+      note: "Pending verification from photo 18:00.",
+      path: `M ${X_R_INNER} ${railY(10, 2)} L ${X_R_OUTER + 75} ${railY(10, 2)}`,
+      lx: X_R_OUTER + 78, ly: railY(10, 2) + 3
+    },
+
+    // G. Solar panel path
+    {
+      id: "G1", group: "G", color: "yellow", status: "done",
+      label: "yellow (lower): panel red+ -> Block B",
+      from: "Solar panel red (+)", to: "Block B (panel+ green terminal)",
+      note: "Lower yellow wire.",
+      path: `M ${SOLAR_BOX.x + 8} ${SOLAR_BOX.y + 90} C 930 ${SOLAR_BOX.y + 90}, 955 ${BLOCK_B.y}, ${BLOCK_B.x + 39} ${BLOCK_B.y}`,
+      lx: 950, ly: SOLAR_BOX.y + 106
+    },
+    {
+      id: "G2", group: "G", color: "blue", status: "done",
+      label: "blue: Block B -> 1N4007 right lead",
+      from: "Block B (panel+ splice)", to: "1N4007 diode right lead (via black heat-shrink splice)",
+      note: "Carries panel+ through splice into diode.",
+      path: `M ${BLOCK_B.x + 17} ${BLOCK_B.y} C 835 ${BLOCK_B.y}, 815 ${DIODE_POS.y}, ${DIODE_POS.x2} ${DIODE_POS.y}`,
+      lx: 825, ly: rowY(48) + 12
+    },
+    {
+      id: "G3", group: "G", color: "silver", status: "pending",
+      label: "1N4007 left -> INA219 Vin+ (verify band)",
+      from: "1N4007 diode left lead (silver band?)", to: "INA219 LOWER screw (Vin+)",
+      note: "Orientation NOT verified yet — verify silver band faces left toward INA219.",
+      path: `M ${DIODE_POS.x1} ${DIODE_POS.y} L ${INA_SCREW_VIN_PLUS.x + 2} ${INA_SCREW_VIN_PLUS.y}`,
+      lx: 650, ly: DIODE_POS.y + 14
+    },
+    {
+      id: "G4", group: "G", color: "yellow", status: "done",
+      label: "yellow (upper): panel black- -> Block A",
+      from: "Solar panel black (-)", to: "Block A (panel- terminal, row 21 GND)",
+      note: "Upper yellow wire connects panel- to ESP32 GND row 21.",
+      path: `M ${SOLAR_BOX.x + 8} ${SOLAR_BOX.y + 58} C 880 ${SOLAR_BOX.y + 58}, 905 ${BLOCK_A_Y}, ${colX("J")} ${BLOCK_A_Y}`,
+      lx: 938, ly: rowY(37)
+    },
+
+    // H. TEST BUS+ path (done)
+    {
+      id: "H1", group: "H", color: "brown", status: "done",
+      label: "brown: INA219 Vin- -> black conn.",
+      from: "INA219 UPPER screw (Vin-)", to: "Black connector (TEST BUS+)",
+      note: "Loops under ESP32, runs left across the board.",
+      path: `M ${INA_SCREW_VIN_MINUS.x + 2} ${INA_SCREW_VIN_MINUS.y} C 615 ${INA_SCREW_VIN_MINUS.y}, 605 1035, ${BLACK_CONN.x} ${BLACK_CONN.y}`,
+      lx: 495, ly: 1035
+    },
+    {
+      id: "H2", group: "H", color: "blue", status: "done",
+      label: "blue: black conn. -> relay splice",
+      from: "Black connector", to: "Black-taped splice (left of relay board)",
+      note: "Feeds relay COM fan-out.",
+      path: `M ${BLACK_CONN.x - 11} ${BLACK_CONN.y} C 180 ${BLACK_CONN.y}, 110 1135, ${SPLICE_RELAY.x} ${SPLICE_RELAY.y + 26}`,
+      lx: 185, ly: 1126
+    },
+    {
+      id: "H3", group: "H", color: "black", status: "done",
+      label: "black: splice -> K1 COM",
+      from: "Black-taped splice", to: "Relay K1 COM (middle screw)",
+      note: "Short black wire.",
+      path: `M ${SPLICE_RELAY.x} ${SPLICE_RELAY.y - 16} C 75 745, 130 745, ${K_MID_COM} ${RELAY_K[0].y}`,
+      lx: 96, ly: 740
+    },
+    {
+      id: "H4", group: "H", color: "grey", status: "done",
+      label: "grey: splice -> K2 COM",
+      from: "Black-taped splice", to: "Relay K2 COM (middle screw)",
+      note: "",
+      path: `M ${SPLICE_RELAY.x + 8} ${SPLICE_RELAY.y - 12} C 82 792, 130 792, ${K_MID_COM} ${RELAY_K[1].y}`,
+      lx: 96, ly: 787
+    },
+    {
+      id: "H5", group: "H", color: "teal", status: "done",
+      label: "teal: splice -> K3 COM",
+      from: "Black-taped splice", to: "Relay K3 COM (middle screw)",
+      note: "",
+      path: `M ${SPLICE_RELAY.x + 12} ${SPLICE_RELAY.y - 6} C 88 839, 130 839, ${K_MID_COM} ${RELAY_K[2].y}`,
+      lx: 96, ly: 834
+    },
+    {
+      id: "H6", group: "H", color: "teal", status: "done",
+      label: "teal: splice -> K4 COM",
+      from: "Black-taped splice", to: "Relay K4 COM (middle screw)",
+      note: "",
+      path: `M ${SPLICE_RELAY.x + 12} ${SPLICE_RELAY.y + 4} C 88 886, 130 886, ${K_MID_COM} ${RELAY_K[3].y}`,
+      lx: 96, ly: 881
+    },
+    {
+      id: "H7", group: "H", color: "red", status: "done",
+      label: "red: splice -> K5 COM",
+      from: "Black-taped splice", to: "Relay K5 COM (middle screw)",
+      note: "",
+      path: `M ${SPLICE_RELAY.x + 10} ${SPLICE_RELAY.y + 12} C 82 933, 130 933, ${K_MID_COM} ${RELAY_K[4].y}`,
+      lx: 96, ly: 928
+    },
+    {
+      id: "H8", group: "H", color: "orange", status: "done",
+      label: "orange: splice -> K6 COM",
+      from: "Black-taped splice", to: "Relay K6 COM (middle screw)",
+      note: "K7 and K8 are empty (no wires).",
+      path: `M ${SPLICE_RELAY.x + 6} ${SPLICE_RELAY.y + 20} C 75 980, 130 980, ${K_MID_COM} ${RELAY_K[5].y}`,
+      lx: 96, ly: 975
+    },
+
+    // I. Load bank (in progress)
+    {
+      id: "I1", group: "I", color: "black", status: "done",
+      label: "K1 NO -> 3.3 Ω (3E3) -> FREE",
+      from: "Relay K1 NO (right outer screw)", to: "3.3 Ω 5 W resistor (other leg FREE, will go to GND bus)",
+      note: "Attached.",
+      path: `M ${K_RIGHT_NO} ${RELAY_K[0].y} L ${K_RIGHT_NO + 88} ${RELAY_K[0].y}`,
+      lx: K_RIGHT_NO + 58, ly: RELAY_K[0].y - 10, resistor: "3.3 Ω 3E3"
+    },
+    {
+      id: "I2", group: "I", color: "grey", status: "pending",
+      label: "K2 NO -> 4.7 Ω (not yet)",
+      from: "Relay K2 NO", to: "4.7 Ω resistor (not attached yet)",
+      note: "Not yet attached — free leg will join GND bus.",
+      path: `M ${K_RIGHT_NO} ${RELAY_K[1].y} L ${K_RIGHT_NO + 88} ${RELAY_K[1].y}`,
+      lx: K_RIGHT_NO + 58, ly: RELAY_K[1].y - 10, resistor: "4.7 Ω"
+    },
+    {
+      id: "I3", group: "I", color: "grey", status: "pending",
+      label: "K3 NO -> 5.6 Ω (5E6, not yet)",
+      from: "Relay K3 NO", to: "5.6 Ω resistor (bought instead of 6.8 Ω; not attached yet)",
+      note: "Not yet attached — free leg will join GND bus.",
+      path: `M ${K_RIGHT_NO} ${RELAY_K[2].y} L ${K_RIGHT_NO + 88} ${RELAY_K[2].y}`,
+      lx: K_RIGHT_NO + 58, ly: RELAY_K[2].y - 10, resistor: "5.6 Ω 5E6"
+    },
+    {
+      id: "I4", group: "I", color: "grey", status: "pending",
+      label: "K4 NO -> 10 Ω (not yet)",
+      from: "Relay K4 NO", to: "10 Ω resistor (not attached yet)",
+      note: "Not yet attached — free leg will join GND bus.",
+      path: `M ${K_RIGHT_NO} ${RELAY_K[3].y} L ${K_RIGHT_NO + 88} ${RELAY_K[3].y}`,
+      lx: K_RIGHT_NO + 58, ly: RELAY_K[3].y - 10, resistor: "10 Ω"
+    },
+    {
+      id: "I5", group: "I", color: "grey", status: "pending",
+      label: "K5 NO -> 15 Ω (not yet)",
+      from: "Relay K5 NO", to: "15 Ω resistor (not attached yet)",
+      note: "Not yet attached — free leg will join GND bus.",
+      path: `M ${K_RIGHT_NO} ${RELAY_K[4].y} L ${K_RIGHT_NO + 88} ${RELAY_K[4].y}`,
+      lx: K_RIGHT_NO + 58, ly: RELAY_K[4].y - 10, resistor: "15 Ω"
+    },
+    {
+      id: "I6", group: "I", color: "grey", status: "pending",
+      label: "K6 NO -> 22 Ω (not yet)",
+      from: "Relay K6 NO", to: "22 Ω resistor (not attached yet)",
+      note: "Not yet attached — free leg will join GND bus.",
+      path: `M ${K_RIGHT_NO} ${RELAY_K[5].y} L ${K_RIGHT_NO + 88} ${RELAY_K[5].y}`,
+      lx: K_RIGHT_NO + 58, ly: RELAY_K[5].y - 10, resistor: "22 Ω"
+    }
+  ];
+
+  // Draw wires
+  const wireEls = {};
+  wires.forEach(w => {
+    const g = el("g", { class: "wire-group", "data-id": w.id, "data-group": w.group, "data-status": w.status }, layerWires);
+    const stroke = COLOR_HEX[w.color] || "#475569";
+    const dash = w.status === "pending" ? "6,4" : null;
+
+    el("path", { d: w.path, class: "wire-hit" }, g);
+    const casingAttrs = { d: w.path, class: "wire-casing", "stroke-width": w.color === "white" ? 5.2 : 4.4 };
+    if (dash) casingAttrs["stroke-dasharray"] = dash;
+    el("path", casingAttrs, g);
+
+    const coreAttrs = { d: w.path, class: "wire-core", stroke: stroke, "stroke-width": 2.9 };
+    if (dash) coreAttrs["stroke-dasharray"] = dash;
+    el("path", coreAttrs, g);
+
+    // Resistor body visual for group I
+    if (w.resistor) {
+      const rx = K_RIGHT_NO + 26;
+      const ry = parseFloat(w.path.split(" ")[2]);
+      el("rect", {
+        x: rx, y: ry - 7, width: 42, height: 14, rx: 2,
+        fill: w.status === "done" ? "#fefce8" : "#f8fafc",
+        stroke: w.status === "done" ? "#854d0e" : "#94a3b8",
+        "stroke-width": 1.2,
+        "stroke-dasharray": w.status === "pending" ? "3,2" : ""
+      }, g);
+      const rt = el("text", {
+        x: rx + 21, y: ry + 2.5, "text-anchor": "middle",
+        "font-size": 6.2, "font-weight": 800, fill: w.status === "done" ? "#1e293b" : "#64748b"
+      }, g);
+      rt.textContent = w.resistor;
+      // FREE end circle
+      el("circle", {
+        cx: K_RIGHT_NO + 88, cy: ry, r: 3,
+        fill: w.status === "done" ? "#fde047" : "#fff",
+        stroke: w.status === "done" ? "#854d0e" : "#94a3b8",
+        "stroke-width": 1
+      }, g);
+    }
+
+    // Small inline label pill
+    const lg = el("g", { class: "wire-label-group" }, layerLabels);
+    const txtLen = Math.min(200, w.label.length * 4.5 + 8);
+    el("rect", {
+      x: w.lx - txtLen / 2, y: w.ly - 7, width: txtLen, height: 13, rx: 3,
+      fill: w.status === "pending" ? "rgba(254,243,199,0.94)" : "rgba(255,255,255,0.92)",
+      stroke: w.status === "pending" ? "#d97706" : "#cbd5e1",
+      "stroke-width": 0.7
+    }, lg);
+    const lt = el("text", {
+      x: w.lx, y: w.ly + 2.2, "text-anchor": "middle",
+      "font-size": 6.6, "font-weight": 700,
+      fill: w.status === "pending" ? "#92400e" : "#1e293b"
+    }, lg);
+    lt.textContent = w.label;
+
+    g.addEventListener("mouseenter", () => { if (!selectedWireId) previewWire(w.id); });
+    g.addEventListener("mouseleave", () => { if (!selectedWireId) clearPreview(); });
+    g.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectWire(w.id);
+    });
+
+    wireEls[w.id] = { g, lg, data: w };
+  });
+
+  // --- Legend Panel (A-J) ---
+  const legendContainer = document.getElementById("legendContainer");
+  const legendItems = {};
+  const groupsOrder = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+
+  groupsOrder.forEach(gKey => {
+    const gDiv = elHtml("div", { class: "legend-group", "data-group": gKey }, legendContainer);
+    const titleDiv = elHtml("div", { class: "legend-group-title" }, gDiv);
+    titleDiv.innerHTML = `<span>${GROUP_TITLES[gKey]}</span>`;
+    wires.filter(w => w.group === gKey).forEach(w => {
+      const item = elHtml("div", { class: "legend-item", "data-id": w.id, "data-group": w.group, "data-status": w.status }, gDiv);
+      const badge = w.status === "pending"
+        ? `<span class="badge badge-pending">pending</span>`
+        : `<span class="badge badge-done">done</span>`;
+      item.innerHTML = `
+        <span class="swatch" style="background:${COLOR_HEX[w.color]};${w.status === "pending" ? "border-style:dashed;" : ""}"></span>
+        <div class="legend-text">
+          <strong>${w.color}</strong>: ${w.from} &rarr; ${w.to} ${badge}
+          ${w.note ? `<span class="legend-note">${w.note}</span>` : ""}
+        </div>`;
+      item.addEventListener("mouseenter", () => { if (!selectedWireId) previewWire(w.id); });
+      item.addEventListener("mouseleave", () => { if (!selectedWireId) clearPreview(); });
+      item.addEventListener("click", () => selectWire(w.id));
+      legendItems[w.id] = item;
+    });
+  });
+
+  // Group J reserved pins card inside legend
+  const jDiv = elHtml("div", { class: "legend-group", "data-group": "J" }, legendContainer);
+  const jTitle = elHtml("div", { class: "legend-group-title" }, jDiv);
+  jTitle.textContent = "J. Reserved pins (no wires yet — label only)";
+  const jUl = elHtml("ul", { class: "reserved-list" }, jDiv);
+  [
+    "D4 = DS18B20",
+    "D34 = LDR",
+    "D35 = soil / fake-soil jumper",
+    "D39 (VN) = battery divider",
+    "D17 = charge-cut relay (ch7 / IN7)",
+    "D16 = pump relay (ch8 / IN8)",
+    "D18 = servo wiper"
+  ].forEach(txt => {
+    const li = elHtml("li", {}, jUl);
+    li.textContent = txt;
+  });
+
+  function elHtml(tag, attrs, parent) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const k in attrs) node.setAttribute(k, attrs[k]);
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  // --- Interaction State ---
+  let selectedWireId = null;
+  let filterStatus = "all";
+  let filterGroup = "ALL";
+  let labelsVisible = true;
+
+  function renderInspectorForWire(w) {
+    const isPending = w.status === "pending";
+    inspectorBadge.innerHTML = `<span class="badge ${isPending ? "badge-pending" : "badge-done"}">${isPending ? "PENDING / NOT YET" : "DONE"}</span>`;
+    inspectorBody.className = "inspector-body";
+    inspectorBody.innerHTML = `
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+        <span class="swatch" style="background:${COLOR_HEX[w.color]};width:14px;height:14px;"></span>
+        <strong>${w.label}</strong>
+      </div>
+      <div style="font-size:0.78rem;margin-bottom:4px;"><strong>From:</strong> ${w.from}</div>
+      <div style="font-size:0.78rem;margin-bottom:4px;"><strong>To:</strong> ${w.to}</div>
+      <div style="font-size:0.76rem;color:var(--muted);"><strong>Group:</strong> ${GROUP_TITLES[w.group]}</div>
+      ${w.note ? `<div style="margin-top:6px;padding:6px 8px;background:#f8fafc;border-radius:6px;font-size:0.76rem;border:1px solid var(--border);">${w.note}</div>` : ""}
+    `;
+  }
+
+  function previewWire(id) {
+    Object.keys(wireEls).forEach(k => {
+      wireEls[k].g.classList.toggle("highlighted", k === id);
+      wireEls[k].g.classList.toggle("dimmed", k !== id);
+      wireEls[k].lg.style.opacity = k === id ? "1" : "0.15";
+    });
+    renderInspectorForWire(wireEls[id].data);
+  }
+
+  function clearPreview() {
+    Object.keys(wireEls).forEach(k => {
+      wireEls[k].g.classList.remove("highlighted", "dimmed");
+      wireEls[k].lg.style.opacity = "";
+    });
+  }
+
+  function selectWire(id) {
+    clearStripSelection();
+    if (selectedWireId === id) {
+      clearWireSelection();
+      return;
+    }
+    selectedWireId = id;
+    Object.keys(legendItems).forEach(k => {
+      legendItems[k].classList.toggle("selected", k === id);
+    });
+    previewWire(id);
+    if (legendItems[id]) {
+      legendItems[id].scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  function clearWireSelection() {
+    selectedWireId = null;
+    clearPreview();
+    Object.keys(legendItems).forEach(k => legendItems[k].classList.remove("selected"));
+    inspectorBadge.innerHTML = "";
+    inspectorBody.className = "inspector-body inspector-empty";
+    inspectorBody.textContent = "Hover or tap a wire, breadboard row, or rail group to see its exact endpoints and continuity details.";
+  }
+
+  function applyFilters() {
+    let visibleCount = 0;
+    wires.forEach(w => {
+      const matchStatus = filterStatus === "all" || w.status === filterStatus;
+      const matchGroup = filterGroup === "ALL" || w.group === filterGroup;
+      const show = matchStatus && matchGroup;
+      wireEls[w.id].g.classList.toggle("hidden-wire", !show);
+      wireEls[w.id].lg.style.display = show ? "" : "none";
+      legendItems[w.id].classList.toggle("hidden-item", !show);
+      if (show) visibleCount++;
+    });
+    // Hide empty legend group headers
+    legendContainer.querySelectorAll(".legend-group").forEach(gd => {
+      const gk = gd.getAttribute("data-group");
+      if (gk === "J") {
+        gd.style.display = (filterGroup === "ALL" && filterStatus === "all") ? "" : "none";
+      } else {
+        const hasVisible = gd.querySelectorAll(".legend-item:not(.hidden-item)").length > 0;
+        gd.style.display = hasVisible ? "" : "none";
+      }
+    });
+    document.getElementById("legendCount").textContent = `${visibleCount} / ${wires.length} shown`;
+  }
+
+  // Click background clears selection
+  document.getElementById("diagram").addEventListener("click", (e) => {
+    if (e.target === e.currentTarget || e.target.parentNode === layerBg || e.target.parentNode === layerBoard) {
+      clearWireSelection();
+      clearStripSelection();
+    }
+  });
+
+  // Toolbar controls
+  const btnLabels = document.getElementById("btnLabels");
+  btnLabels.addEventListener("click", () => {
+    labelsVisible = !labelsVisible;
+    document.getElementById("diagram").classList.toggle("labels-off", !labelsVisible);
+    btnLabels.textContent = labelsVisible ? "Labels: ON" : "Labels: OFF";
+    btnLabels.classList.toggle("active", labelsVisible);
+  });
+
+  document.getElementById("btnClear").addEventListener("click", () => {
+    clearWireSelection();
+    clearStripSelection();
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+  // Filter buttons
+  document.querySelectorAll("[data-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterStatus = btn.getAttribute("data-status");
+      document.querySelectorAll("[data-status]").forEach(b => b.classList.toggle("active", b === btn));
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll("[data-group]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterGroup = btn.getAttribute("data-group");
+      document.querySelectorAll("[data-group]").forEach(b => b.classList.toggle("active", b === btn));
+      applyFilters();
+    });
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>

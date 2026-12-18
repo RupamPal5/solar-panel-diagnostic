@@ -24,8 +24,12 @@ venv/
 # They are NOT committed by default: every figure and report currently in
 # the folder comes from simulated data, and fake results do not belong in
 # a repo that also carries real ones.
-figures/
-reports/
+/figures/
+/reports/
+
+# graphify + Playwright working output
+graphify-out/
+.playwright-mcp/
 
 # synthetic sweeps: regenerate with tools/simulate_data.py
 data/*SIMULATED*

@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Blueprint — Surya-Jal | Navyug School, Peshwa Road · CBSE Science Exhibition 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffbf2;--ink:#14261b;--field:#14532d;--leaf:#16803c;--sun:#d97706;--sunsoft:#fef3c7;--sky:#e8f3fe;--line:#ddd3bd;--red:#b42318;--blue:#1d6fb8;--muted:#5b6b60;--radius:18px;--shadow:0 1px 2px rgba(20,38,27,.06),0 12px 32px rgba(20,38,27,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#e9e4d6;background-image:radial-gradient(rgba(20,83,45,.14) 1px,transparent 1px);background-size:24px 24px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.toolbar{max-width:1240px;margin:16px auto 0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar .t{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--field)}
+.toolbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ink);display:inline-block}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.primary{background:var(--field);color:#fff}
+.sheet{max-width:1240px;margin:14px auto 28px;background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:0 24px 60px rgba(20,38,27,.22);padding:30px 34px 26px;position:relative;overflow:hidden}
+.sheet:before{content:"";position:absolute;inset:10px;border:1.5px dashed #14532d33;border-radius:18px;pointer-events:none}
+.eyebrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--field);border-bottom:3px solid var(--ink);padding-bottom:10px}
+.eyebrow .dot{color:var(--sun)}
+.hero{padding:22px 0 6px}
+.kicker{display:inline-flex;background:var(--sunsoft);border:2px solid var(--sun);color:#92400e;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(36px,5vw,60px);line-height:1.02;margin:12px 0 8px;color:var(--field);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--sun)}
+.lede{font-size:19px;line-height:1.5;font-weight:600;margin:0;max-width:66ch}
+.lede b{color:var(--field)}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.ans{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:4px 4px 0 #14532d22}
+.ans .q{font-size:11.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--sun)}
+.ans p{margin:6px 0 0;font-size:15px;line-height:1.45;font-weight:700}
+.sec{margin-top:30px}
+.sechead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{width:42px;height:42px;flex:none;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--sun)}
+.sechead h2{font-family:Fraunces,Georgia,serif;font-size:27px;margin:0;color:var(--field)}
+.sechead .rule{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--field) 0 14px,transparent 14px 20px);opacity:.55}
+.sechead .hint{font-size:12px;font-weight:700;color:var(--muted)}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);padding:18px 19px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.07em}
+.card p,.card li{font-size:14.5px;line-height:1.55}
+.callout{background:var(--sunsoft);border:2px dashed var(--sun);border-radius:14px;padding:12px 15px;font-size:14px;line-height:1.55}
+.callout b{color:#92400e}
+.warn{background:#fff1f0;border:2px dashed var(--red);border-radius:14px;padding:12px 15px;font-size:14px;line-height:1.55}
+.warn b{color:var(--red)}
+/* chip cards */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chipc{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)}
+.chipc .top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.chipc .tagx{font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--sunsoft);border:1.5px solid var(--sun);border-radius:999px;padding:2px 8px;color:#92400e;white-space:nowrap}
+.chipc h3{margin:0;font-size:15.5px;line-height:1.25}
+.chipc .mark{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:var(--field);margin:4px 0 8px}
+.chipc ul{margin:0;padding-left:17px}
+.chipc li{font-size:13px;line-height:1.5;margin:4px 0}
+.chipc .fate{margin-top:9px;padding-top:8px;border-top:1.5px dashed var(--line);font-size:12.5px;line-height:1.45;color:#3f3a34}
+.chipc .fate b{color:var(--field)}
+.callrow{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}
+/* map */
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.pillbtn{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:999px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.pillbtn[aria-pressed="true"]{background:var(--field);color:#fff}
+.pillbtn:hover{transform:translate(-1px,-1px)}
+.mapcap{font-size:13.5px;font-weight:700;color:var(--field);margin:0 0 10px;min-height:20px}
+.mapcard{background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:12.3px;font-weight:700;color:#3f3a34}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lgline{width:30px;height:5px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.pinfocard{margin-top:12px;background:var(--sky);border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;min-height:96px}
+.pinfocard .lab{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1e40af}
+.pinfocard h3{margin:3px 0 2px;font-family:Fraunces,serif;font-size:22px;color:var(--field)}
+.pinfocard .chipname{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:#92400e;margin-bottom:6px}
+.pinfocard p{margin:4px 0;font-size:14px;line-height:1.5}
+.pinfocard .note{font-size:13px;color:#33526b}
+/* wiring map v2 extras */
+.mapscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:10px}
+.mapswipe{display:none;margin:2px 0 8px;font-size:12.5px;font-weight:800;color:#92400e;background:var(--sunsoft);border:1.5px dashed var(--sun);border-radius:10px;padding:7px 10px}
+.mapread{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mr-card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:11px 13px}
+.mr-card .k{display:block;font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.mr-card p{margin:5px 0 0;font-size:13px;line-height:1.5}
+.mr-card b{color:var(--field)}
+@media(max-width:980px){.mapread{grid-template-columns:1fr}.mapscroll svg.wiring{min-width:1060px}.mapswipe{display:block}}
+/* sim */
+.simgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.ctrlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ctrlrow .lbl{font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.step-line{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;background:#0f2417;color:#d1fae5;border-radius:12px;padding:10px 13px;min-height:44px;line-height:1.45;margin:6px 0 10px}
+table.meas{width:100%;border-collapse:collapse;font-size:13px}
+table.meas th{background:var(--field);color:#fff;text-align:left;padding:8px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+table.meas td{padding:7px 10px;border-top:1.5px solid #dfe8dd;font-family:"JetBrains Mono",monospace;font-size:12.2px}
+table.meas td:first-child{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:12.5px}
+table.meas tr.hot td{background:#fef3c7}
+.verdict{font-family:Fraunces,serif;font-weight:900;font-size:30px;border:3px solid var(--ink);border-radius:14px;display:inline-block;padding:4px 18px;margin:2px 0 8px;background:#fff}
+.verdict.ok{background:#dcfce7;color:#14532d}.verdict.dust{background:#fef3c7;color:#92400e}.verdict.shade{background:#e0e7ff;color:#3730a3}.verdict.heat{background:#fee2e2;color:#991b1b}.verdict.series{background:#fce7f3;color:#9d174d}.verdict.idle{background:#f1f5f9;color:#475569;font-size:22px}
+.why{font-size:15px;line-height:1.55;margin:6px 0}
+.act{font-size:14.5px;font-weight:800;line-height:1.5;border-left:5px solid var(--sun);padding:4px 0 4px 12px;margin-top:10px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats3 div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700}
+.stats3 span{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tiny{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+/* tables */
+.twrap{overflow:auto;border:2.5px solid var(--ink);border-radius:16px;background:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:13.8px;min-width:640px}
+table.t th{background:var(--field);color:#fff;text-align:left;padding:10px 12px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+table.t td{padding:9px 12px;border-top:1.5px solid #dfe8dd;line-height:1.45;vertical-align:top}
+table.t tr:nth-child(even) td{background:#f4faf3}
+table.t td.cost,table.t th.cost{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+table.t tr.total td{background:var(--sunsoft)!important;font-weight:800;border-top:3px solid var(--ink)}
+.pin{display:inline-block;background:#14261b;color:#fde68a;border-radius:6px;padding:1px 7px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px;white-space:nowrap}
+.found{display:inline-block;font-size:10.5px;font-weight:900;border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.found.old{background:var(--sunsoft)}.found.new{background:#dcfce7}.found.re{background:#e0e7ff}
+/* steps */
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{font-size:14.2px;line-height:1.55;margin:8px 0}
+ol.steps li::marker{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--field)}
+ol.steps b{color:var(--field)}
+/* svg map */
+svg.wiring{width:100%;height:auto;display:block;background:#fffdf8;border-radius:12px}
+svg.wiring text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.part{cursor:pointer;transition:opacity .2s,filter .2s}
+.part:hover{filter:drop-shadow(0 0 4px rgba(217,119,6,.85))}
+.part.sel{filter:drop-shadow(0 0 3px #d97706) drop-shadow(0 0 9px #f59e0b)}
+.part.glow{filter:drop-shadow(0 0 4px #d97706) drop-shadow(0 0 10px #fbbf24)}
+.wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.w-pos{stroke:#dc2626;stroke-width:5}.w-gnd{stroke:#16233a;stroke-width:4}.w-sig{stroke:#d97706;stroke-width:3.2}
+.w-load{stroke:#7c3aed;stroke-width:3.6}.w-chg{stroke:#16803c;stroke-width:4.5}.w-i2c{stroke:#1d6fb8;stroke-width:3.2}
+.junc{fill:#16233a}
+.lrow.active .rbox,.lrow.active .res{fill:#fde68a;stroke:#b45309}
+.lrow.active text{fill:#7c2d12}
+svg.wiring.f-power .part:not(.t-power):not(.t-keep),svg.wiring.f-scan .part:not(.t-scan):not(.t-keep),svg.wiring.f-water .part:not(.t-water):not(.t-keep),svg.wiring.f-wipe .part:not(.t-wipe):not(.t-keep){opacity:.13}
+#wiperArm{transition:transform .45s ease}
+svg.wiring.wiping #wiperArm{animation:wipe .85s ease-in-out 2}
+@keyframes wipe{0%,100%{transform:translateY(0)}50%{transform:translateY(-58px)}}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:3px solid var(--ink);font-size:12.5px;font-weight:700;color:var(--muted)}
+.foot a{color:var(--field)}
+pre.code{background:#0f2417;color:#d1fae5;border-radius:14px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:11.8px;line-height:1.62;overflow:auto;margin:0}
+pre.code b{color:#fcd34d;font-weight:700}
+pre.code i{color:#86efac;font-style:normal}
+.blank{display:inline-block;min-width:56px;border-bottom:2.5px dotted var(--sun);color:transparent;vertical-align:baseline}
+.filltable{width:100%;border-collapse:collapse;font-size:13.5px}
+.filltable td{padding:8px 6px;border-top:1.5px dashed var(--line);vertical-align:bottom;line-height:1.4}
+.filltable td:last-child{width:44%;font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right;white-space:nowrap}
+.badge-todo{display:inline-block;background:#fee2e2;border:1.5px solid var(--red);color:#7f1d1d;border-radius:999px;font-size:10px;font-weight:900;padding:2px 8px;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle}
+@media(max-width:980px){.answers,.chips,.simgrid,.grid2,.callrow{grid-template-columns:1fr}.sheet{padding:22px 18px}.sechead h2{font-size:23px}}
+@media(max-width:640px){.sheet{margin:10px 0 20px;border-radius:20px;padding:18px 14px 20px}.toolbar{display:none}.legend{font-size:11.5px}}
+@media print{body{background:#fff}.toolbar,.no-print{display:none!important}.mapscroll{overflow:visible}.mapscroll svg.wiring{min-width:0!important}.mapread{grid-template-columns:repeat(3,1fr)!important}.sheet{box-shadow:none;border:none;border-radius:0;margin:0;max-width:none;padding:8mm}.sheet:before{display:none}.card,.chipc,.mapcard{box-shadow:none;break-inside:avoid}#wiperArm{animation:none!important}@page{size:A3 portrait;margin:6mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}svg.wiring.wiping #wiperArm{animation:none}}
+</style></head><body>
+<div class="toolbar no-print"><span class="t">Build Blueprint · keep this open while you solder</span><span class="acts"><a class="btn" href="index.html">← Folder index</a><a class="btn" href="documentation.html">Documentation</a><a class="btn" href="speech.html">Speech</a><a class="btn" href="blueprint-3d.html">3D model</a><a class="btn primary" onclick="window.print()">Print A3</a></span></div>
+<main class="sheet">
+<div class="eyebrow"><span>Navyug School, Peshwa Road</span><span>CBSE Science Exhibition 2026–27 · Surya-Jal + Solar Panel Diagnosis</span><span>Build Blueprint · final</span></div>
+<header class="hero">
+<span class="kicker">Read this before you touch the model</span>
+<h1>Inside the model: <em>what is on the table, and what we add</em></h1>
+<p class="lede">Our model already works as a <b>solar waterer</b>. This page identifies every chip in the model photos, then shows the wiring change that puts an <b>ESP32</b> in charge of both jobs: <b>watering</b> and <b>solar fault diagnosis</b> — plus a wiper that moves only when the panel is dusty. The interactive 3D version of the same circuit is in <a href="blueprint-3d.html"><b>blueprint-3d.html</b></a> (open it with <code>open-3d.bat</code>).</p>
+<div class="answers">
+<div class="ans"><span class="q">Brain right now</span><p>None. The moisture board's <b>LM393 comparator</b> switches the relay by itself.</p></div>
+<div class="ans"><span class="q">Brain after</span><p>One <b>ESP32</b> (same one as the solar code) runs two loops: soil and panel.</p></div>
+<div class="ans"><span class="q">New moving part</span><p>A light <b>servo wiper</b> on the roof — it wipes only after the sweep says <b>DUST</b>.</p></div>
+</div>
+</header>
+<!-- 01 -->
+<section class="sec" id="found">
+<div class="sechead"><span class="num">01</span><h2>What your photos show — chip by chip</h2><span class="rule"></span><span class="hint">Six things on the table today</span></div>
+<div class="chips">
+<article class="chipc">
+<div class="top"><span class="tagx">Photo 3 · keep it</span></div>
+<h3>TP4056 charger board</h3>
+<div class="mark">HW-373 V1.2.1 · USB-C</div>
+<ul>
+<li><b>TP4056</b> — 1 A linear Li-ion charger. Takes 4.5–8 V in (our array is 6–7 V), gives 4.2 V out. The TE pin is for a temperature sense; we leave it unwired.</li>
+<li><b>DW01A</b> — protection chip: stops over-charge, over-discharge and short circuit.</li>
+<li><b>FS8205A</b> — dual MOSFET that cuts the cell's − line when protection trips.</li>
+</ul>
+<div class="fate"><b>In the new build:</b> keep it. Change one wire — IN+ now comes from the <b>charge-cut relay (NC contact)</b>, not straight from the panel.</div>
+</article>
+<article class="chipc">
+<div class="top"><span class="tagx">Photo 2 · reuse</span></div>
+<h3>Relay module</h3>
+<div class="mark">SONGLE SRD-05VDC-SL-C · 1 channel</div>
+<ul>
+<li>Coil: <b>5 V</b>. Contacts: 10 A at 250 V AC / 10 A at 30 V DC.</li>
+<li>Has a transistor driver + flyback diode on board. Blue screw terminal for COM / NO / NC.</li>
+<li>Wrapped in clear tape — that is insulation, keep it away from the trimpot next door.</li>
+</ul>
+<div class="fate"><b>In the new build:</b> becomes the <b>pump relay</b>. Its IN wire moves from the moisture board's DO pin to <b>ESP32 IO16</b>.</div>
+</article>
+<article class="chipc">
+<div class="top"><span class="tagx">Photos 2 &amp; 4 · reuse as sensor</span></div>
+<h3>Soil moisture module</h3>
+<div class="mark">LM393 comparator + 3362 trimpot + 2-prong probe</div>
+<ul>
+<li><b>LM393</b> compares the probe voltage with the blue trimpot setting.</li>
+<li>Two LEDs (“power”, “trigger”) and two outputs: <b>DO</b> (digital) and <b>AO</b> (analog).</li>
+<li>Probe is resistive: wet soil conducts more → AO voltage changes.</li>
+</ul>
+<div class="fate"><b>In the new build:</b> the DO → relay wire is removed. Use <b>AO → IO35</b> only, and power the module from <b>3V3</b>. The ESP32 decides now, not the LM393.</div>
+</article>
+<article class="chipc">
+<div class="top"><span class="tagx">Photo 2 · keep it</span></div>
+<h3>18650 Li-ion cell</h3>
+<div class="mark">3.7 V nominal · 4.2 V full · single holder</div>
+<ul>
+<li>Stores the day's sunlight for the pump, ESP32 and servo.</li>
+<li>Holder + slide switch already fitted. Cell markings are faded — assume 2000–3000 mAh.</li>
+</ul>
+<div class="fate"><b>In the new build:</b> keep it. Add a <b>20 kΩ / 10 kΩ divider → IO39</b> so the ESP32 can watch the battery, and a <b>5 V boost</b> after the switch.</div>
+</article>
+<article class="chipc">
+<div class="top"><span class="tagx">Photos 1 &amp; 5 · check first</span></div>
+<h3>Roof solar array</h3>
+<div class="mark">4 mini panels · twisted pair wires</div>
+<ul>
+<li>Mounted on the house roof (2 × 2). Each looks like a <b>6 V, 0.5–1 W</b> mini panel.</li>
+<li>They currently feed the TP4056 board through the push/slide switch wiring.</li>
+</ul>
+<div class="fate"><b>In the new build:</b> measure with a multimeter. All four must be in <b>parallel (≈ 6–7 V)</b>; if you read ~12 V, rewire parallel. Fit one <b>SS14 diode</b> per panel (band → array +).</div>
+</article>
+<article class="chipc">
+<div class="top"><span class="tagx">Photos 1 &amp; 3 · keep</span></div>
+<h3>Pump + house LED</h3>
+<div class="mark">White mini submersible pump · LED bulb in holder</div>
+<ul>
+<li>Pump: small DC submersible (3–6 V class), lifts water from the glass jar to the drip tray.</li>
+<li>House LED + holder on the twisted blue/white pair — works already.</li>
+</ul>
+<div class="fate"><b>In the new build:</b> pump COM → <b>5 V rail</b>, NO → pump +, pump − → GND (add a 1N4007 across the pump if you have one). LED stays on the battery side, after the switch.</div>
+</article>
+</div>
+<div class="callrow">
+<div class="callout"><b>There is no brain yet.</b> In your photos the moisture board's <b>LM393 comparator</b> switches the relay directly (dry soil → DO changes → relay clicks → pump runs). That is clever, but it can only do one thing. When we add the ESP32, the comparator stops deciding — it only reports a number — and the ESP32 runs both: <b>soil loop</b> and <b>panel loop</b>.</div>
+<div class="card" style="padding:13px 15px"><h3 style="font-size:12px;color:var(--sun)">The other photo</h3><p style="margin:0;font-size:13px">One photo shows a <b>“SOLAR MOBILE CHARGER”</b> board (one panel + TP4056 USB-A board + 18650 + push button). That is a <b>separate model</b>. It is not part of the irrigation rig and is not wired in this blueprint. Its 18650 can be a spare cell.</p></div>
+</div>
+</section>
+<!-- 02 -->
+<section class="sec" id="map">
+<div class="sechead"><span class="num">02</span><h2>The whole wiring map</h2><span class="rule"></span><span class="hint">Tap any part · switch layers</span></div>
+<div class="mapbar no-print" role="group" aria-label="Highlight one layer">
+<span style="font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Show:</span>
+<button class="pillbtn" data-layer="all" aria-pressed="true">Whole map</button>
+<button class="pillbtn" data-layer="power" aria-pressed="false">Power path</button>
+<button class="pillbtn" data-layer="scan" aria-pressed="false">Solar scan</button>
+<button class="pillbtn" data-layer="water" aria-pressed="false">Water loop</button>
+<button class="pillbtn" data-layer="wipe" aria-pressed="false">Wiper</button>
+</div>
+<p class="mapcap" id="mapcap">Every part, every wire. Tap a box to see the chip and its pins. The numbered panel on the left explains one scan.</p>
+<div class="mapcard">
+<p class="mapswipe no-print">↔ Swipe the map sideways to see every part. Tap a box for its details.</p>
+<div class="mapscroll">
+<svg class="wiring" id="wiring" viewBox="0 0 1400 1160" role="img" fill="#14261b" aria-label="Wiring map: sun and 4 roof panels feed INA219; panel plus splits to the charging path (charge-cut relay, TP4056 charger, 18650 cell, switch, 5 V boost) and to the 6-relay load bank with resistors 3.3 to 22 ohm; the ESP32 in the centre runs two loops with soil, light, temperature and battery sensors on the left and the wiper servo, pump relay and LCD on the right; a guide panel on the left lists the seven steps of one scan">
+<defs>
+<marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#dc2626"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#16803c"/></marker>
+<marker id="mp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#7c3aed"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#d97706"/></marker>
+</defs>
+
+<!-- ============ GUIDE PANEL (not a part) ============ -->
+<g id="guide">
+<rect x="24" y="272" width="408" height="496" rx="14" fill="#ffffff" stroke="#14261b" stroke-width="2.6"/>
+<text x="42" y="299" font-size="15.5" font-weight="900" fill="#14532d">WHAT HAPPENS IN ONE SCAN</text>
+<text x="414" y="299" text-anchor="end" font-size="13" font-weight="900" fill="#d97706">≈ 5 s</text>
+<path d="M42 311 H414" stroke="#14261b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<!-- step 1 -->
+<circle cx="49" cy="335" r="11" fill="#d97706"/><text x="49" y="339.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">1</text>
+<text x="68" y="339" font-size="12.4"><tspan font-weight="900">Cut the charger:</tspan> IO17 opens the relay.</text>
+<text x="68" y="356" font-size="12" fill="#5b6b60">For 5 s only — the charger cannot steal test current.</text>
+<!-- step 2 -->
+<circle cx="49" cy="393" r="11" fill="#7c3aed"/><text x="49" y="397.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">2</text>
+<text x="68" y="397" font-size="12.4"><tspan font-weight="900">Open circuit:</tspan> all 6 relays OFF → INA219</text>
+<text x="68" y="414" font-size="12" fill="#5b6b60">reads Voc (highest volts) and 0 A. Point 1 of 7.</text>
+<!-- step 3 -->
+<circle cx="49" cy="451" r="11" fill="#7c3aed"/><text x="49" y="455.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">3</text>
+<text x="68" y="455" font-size="12.4"><tspan font-weight="900">Load sweep:</tspan> close ONE relay → one resistor</text>
+<text x="68" y="472" font-size="12" fill="#5b6b60">across the panel: 3.3, 4.7, 5.6, 10, 15, 22 Ω.</text>
+<!-- step 4 -->
+<circle cx="49" cy="509" r="11" fill="#7c3aed"/><text x="49" y="513.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">4</text>
+<text x="68" y="513" font-size="12.4"><tspan font-weight="900">Read each point:</tspan> INA219 gives V and I.</text>
+<text x="68" y="530" font-size="12" fill="#5b6b60">1 open circuit + 6 loads = 7 points = I–V curve.</text>
+<!-- step 5 -->
+<circle cx="49" cy="567" r="11" fill="#16803c"/><text x="49" y="571.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">5</text>
+<text x="68" y="571" font-size="12.4"><tspan font-weight="900">Reconnect charger:</tspan> relay rests → NC closes →</text>
+<text x="68" y="588" font-size="12" fill="#5b6b60">TP4056 charges the 18650 cell again.</text>
+<!-- step 6 -->
+<circle cx="49" cy="625" r="11" fill="#14532d"/><text x="49" y="629.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">6</text>
+<text x="68" y="629" font-size="12.4"><tspan font-weight="900">Name the fault:</tspan> 9 features → tree model →</text>
+<text x="68" y="646" font-size="12" fill="#5b6b60">CLEAN · DUST · SHADE · HEAT · BAD JOINT.</text>
+<!-- step 7 -->
+<circle cx="49" cy="683" r="11" fill="#14532d"/><text x="49" y="687.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">7</text>
+<text x="68" y="687" font-size="12.4"><tspan font-weight="900">Act:</tspan> DUST → wiper 2 passes, then parks.</text>
+<text x="68" y="704" font-size="12" fill="#5b6b60">Other faults → advice only, no wipe. Pump resumes.</text>
+<path d="M42 718 H414" stroke="#14261b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="42" y="737" font-size="12" font-weight="800" fill="#5b21b6">Purple = test loads, only while scanning (relays close).</text>
+<text x="42" y="754" font-size="12" font-weight="700" fill="#5b6b60">Green = charging path. Red = + power · amber = signal.</text>
+</g>
+
+<!-- ============ WIRES ============ -->
+<g id="wires">
+<!-- panel + to meter -->
+<path class="wire w-pos" d="M445 110 H496" marker-end="url(#mr)"/>
+<!-- meter to split node, then green to charge-cut relay -->
+<path class="wire w-pos" d="M672 110 H706"/>
+<path class="wire w-chg" d="M706 110 H738" marker-end="url(#mg)"/>
+<!-- split node down to load bank (purple test path) -->
+<path class="wire w-load" d="M706 110 V226 H486 V250" marker-end="url(#mp)"/>
+<!-- charge-cut relay to TP4056, TP4056 to 18650 -->
+<path class="wire w-chg" d="M940 110 H978" marker-end="url(#mg)"/>
+<path class="wire w-chg" d="M1170 110 H1204" marker-end="url(#mg)"/>
+<!-- 18650 down to switch, switch to boost -->
+<path class="wire w-pos" d="M1299 196 V236" marker-end="url(#mr)"/>
+<path class="wire w-pos" d="M1299 306 V334" marker-end="url(#mr)"/>
+<!-- boost down and 5 V rail -->
+<path class="wire w-pos" d="M1299 470 V612 H850 V782" marker-end="url(#mr)"/>
+<path class="wire w-pos" d="M1045 612 V782" marker-end="url(#mr)"/>
+<path class="wire w-pos" d="M1185 612 V1062 H1172" marker-end="url(#mr)"/>
+<path class="wire w-pos" d="M990 612 V566" marker-end="url(#mr)"/>
+<!-- relay drive: ESP32 up to load bank -->
+<path class="wire w-sig" d="M480 784 V566" marker-end="url(#ma)"/>
+<!-- sensor signals into ESP32 -->
+<path class="wire w-sig" d="M328 818 H376" marker-end="url(#ma)"/>
+<path class="wire w-sig" d="M328 894 H376" marker-end="url(#ma)"/>
+<path class="wire w-sig" d="M328 970 H376" marker-end="url(#ma)"/>
+<path class="wire w-sig" d="M328 1046 H376" marker-end="url(#ma)"/>
+<!-- ESP32 to servo and pump relay -->
+<path class="wire w-sig" d="M866 852 H918" marker-end="url(#ma)"/>
+<path class="wire w-sig" d="M866 990 H918" marker-end="url(#ma)"/>
+<!-- panel minus ground -->
+<path class="wire w-gnd" d="M285 208 V222 M273 222 H297 M277 228 H293 M281 234 H289" stroke-width="3"/>
+<!-- junction dots -->
+<circle class="junc" cx="706" cy="110" r="5"/>
+<circle class="junc" cx="990" cy="612" r="5"/>
+<circle class="junc" cx="1045" cy="612" r="5"/>
+<circle class="junc" cx="1185" cy="612" r="5"/>
+</g>
+
+<!-- ============ wire labels + pin tags (not clickable parts) ============ -->
+<g id="wirelabels">
+<text x="470" y="100" text-anchor="middle" font-size="12" font-weight="900" fill="#b42318">+ 6 V</text>
+<text x="1187" y="98" text-anchor="middle" font-size="11.5" font-weight="900" fill="#16803c">B+</text>
+<text x="600" y="217" text-anchor="middle" font-size="12.2" font-weight="900" fill="#5b21b6">purple = test load path — only during a scan</text>
+<text x="285" y="250" text-anchor="middle" font-size="12.6" font-weight="900" fill="#16233a">PANEL − = SYSTEM GND</text>
+<text x="285" y="265" text-anchor="middle" font-size="11.6" font-weight="600" fill="#5b6b60">every GND pin joins this one point</text>
+<!-- 5 V rail call-outs -->
+<text x="1280" y="512" text-anchor="end" font-size="14" font-weight="900" fill="#b42318">5 V RAIL</text>
+<text x="1280" y="530" text-anchor="end" font-size="12.2" font-weight="700" fill="#b42318">from boost · set 5.00 V</text>
+<text x="1280" y="546" text-anchor="end" font-size="12.2" font-weight="700" fill="#b42318">1000 µF across 5 V + GND</text>
+<text x="982" y="596" text-anchor="end" font-size="12" font-weight="900" fill="#b42318">5 V → relay coils</text>
+<text x="840" y="638" text-anchor="end" font-size="12.2" font-weight="900" fill="#b42318">5 V → ESP32 VIN (never 12 V)</text>
+<text x="1056" y="638" font-size="12.2" font-weight="900" fill="#b42318">5 V → servo</text>
+<text x="1195" y="638" font-size="12.2" font-weight="900" fill="#b42318">5 V → pump</text>
+<!-- relay drive call-out -->
+<text x="494" y="676" font-size="12.8" font-weight="900" fill="#92400e">RELAY DRIVE from ESP32</text>
+<text x="494" y="694" font-size="12.2" font-weight="700" fill="#92400e">IO13 · IO14 · IO25 · IO26 · IO27 · IO32</text>
+<text x="494" y="712" font-size="11.8" font-weight="600" fill="#5b6b60">one pin per relay — only one relay closes at a time</text>
+<!-- pin tags -->
+<g font-family="'JetBrains Mono',monospace" font-size="11.6" font-weight="700" fill="#fde68a">
+<rect x="374" y="807" width="52" height="22" rx="11" fill="#14261b"/><text x="400" y="822.5" text-anchor="middle">IO35</text>
+<rect x="374" y="883" width="52" height="22" rx="11" fill="#14261b"/><text x="400" y="898.5" text-anchor="middle">IO34</text>
+<rect x="374" y="959" width="52" height="22" rx="11" fill="#14261b"/><text x="400" y="974.5" text-anchor="middle">IO4</text>
+<rect x="374" y="1035" width="52" height="22" rx="11" fill="#14261b"/><text x="400" y="1050.5" text-anchor="middle">IO39</text>
+</g>
+<text x="892" y="841" text-anchor="middle" font-size="11.8" font-weight="900" fill="#92400e">IO18</text>
+<text x="892" y="979" text-anchor="middle" font-size="11.8" font-weight="900" fill="#92400e">IO16</text>
+</g>
+
+<!-- ============ SUN ============ -->
+<g class="part t-power" id="p-sun" data-id="sun" tabindex="0" role="button" aria-label="Desk lamp, the sun">
+<circle cx="58" cy="104" r="26" fill="#fbbf24" stroke="#14261b" stroke-width="3"/>
+<path d="M58 64 V50 M58 158 V144 M18 104 H4 M112 104 H98 M30 76 L20 66 M96 134 L86 124 M86 76 L96 66 M30 134 L20 144" stroke="#d97706" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+<text x="58" y="180" text-anchor="middle" font-size="12.6" font-weight="900">DESK LAMP = SUN</text>
+<text x="58" y="196" text-anchor="middle" font-size="11.2" font-weight="600" fill="#5b6b60">same spot every test</text>
+</g>
+
+<!-- ============ ROOF ARRAY ============ -->
+<g class="part t-power t-scan t-wipe" id="p-array" data-id="array" tabindex="0" role="button" aria-label="Roof solar array, four mini panels with wiper arm">
+<rect x="125" y="28" width="320" height="180" rx="14" fill="#eff6ff" stroke="#14261b" stroke-width="3"/>
+<text x="285" y="52" text-anchor="middle" font-size="15.5" font-weight="900">ROOF ARRAY · 4 MINI PANELS</text>
+<g fill="#1e3a8a" stroke="#0f172a" stroke-width="2"><rect x="137" y="62" width="62" height="52" rx="3"/><rect x="215" y="62" width="62" height="52" rx="3"/><rect x="293" y="62" width="62" height="52" rx="3"/><rect x="371" y="62" width="62" height="52" rx="3"/></g>
+<path d="M158 62 V114 M178 62 V114 M236 62 V114 M256 62 V114 M314 62 V114 M334 62 V114 M392 62 V114 M412 62 V114 M137 79 H199 M215 79 H277 M293 79 H355 M371 79 H433 M137 96 H199 M215 96 H277 M293 96 H355 M371 96 H433" stroke="#93c5fd" stroke-width="1.3" fill="none" opacity=".9"/>
+<g id="wiperArm"><rect x="132" y="120" width="304" height="9" rx="4.5" fill="#f59e0b" stroke="#14261b" stroke-width="1.5"/><rect x="132" y="128" width="304" height="4" rx="2" fill="#fde68a" stroke="#14261b" stroke-width="1"/><circle cx="436" cy="124" r="10" fill="#fff" stroke="#14261b" stroke-width="2.6"/></g>
+<text x="285" y="158" text-anchor="middle" font-size="13" font-weight="900">4 × 6 V in PARALLEL ≈ 6 V · 5 W</text>
+<text x="285" y="175" text-anchor="middle" font-size="12" font-weight="600" fill="#33526b">1 SS14 diode under each panel (band → +)</text>
+<text x="285" y="192" text-anchor="middle" font-size="12" font-weight="600" fill="#33526b">LDR + DS18B20 sit here · arm parks off glass</text>
+</g>
+
+<!-- ============ INA219 ============ -->
+<g class="part t-power t-scan" id="p-ina" data-id="ina" tabindex="0" role="button" aria-label="INA219 voltage and current meter">
+<rect x="498" y="56" width="174" height="118" rx="12" fill="#e0f2fe" stroke="#14261b" stroke-width="2.8"/>
+<text x="585" y="82" text-anchor="middle" font-size="16.5" font-weight="900">INA219</text>
+<text x="585" y="100" text-anchor="middle" font-size="12.8" font-weight="800">volts + amps meter (new)</text>
+<text x="585" y="117" text-anchor="middle" font-size="12" fill="#33526b">0.1 Ω shunt · 26 V max</text>
+<text x="585" y="133" text-anchor="middle" font-size="12" fill="#33526b">sees ALL current leaving panel</text>
+<rect x="506" y="142" width="158" height="24" rx="9" fill="#e8f3fe" stroke="#1d6fb8" stroke-width="1.6"/>
+<text x="585" y="158" text-anchor="middle" font-size="11.4" font-weight="800" fill="#1e40af">SDA 21 · SCL 22 · 3V3 · GND</text>
+</g>
+
+<!-- ============ CHARGE-CUT RELAY ============ -->
+<g class="part t-power t-scan" id="p-crelay" data-id="crelay" tabindex="0" role="button" aria-label="Charge-cut relay">
+<rect x="742" y="30" width="198" height="170" rx="12" fill="#fef3c7" stroke="#14261b" stroke-width="2.8"/>
+<text x="841" y="55" text-anchor="middle" font-size="14.8" font-weight="900">CHARGE-CUT RELAY</text>
+<text x="841" y="73" text-anchor="middle" font-size="12.2" font-weight="800">new 1-channel · COM → NC</text>
+<text x="841" y="92" text-anchor="middle" font-size="12.2" fill="#5b4a1f">rests = charger CONNECTED</text>
+<text x="841" y="108" text-anchor="middle" font-size="12.2" fill="#5b4a1f">coil ON = charger CUT (5 s)</text>
+<rect x="748" y="118" width="186" height="72" rx="10" fill="#fff" stroke="#14261b" stroke-width="1.5"/>
+<text x="841" y="136" text-anchor="middle" font-size="12" font-weight="800">coil: 5 V rail + GND</text>
+<text x="841" y="153" text-anchor="middle" font-size="12" font-weight="800">IN ← IO17 (amber flag)</text>
+<text x="841" y="172" text-anchor="middle" font-size="11.6" fill="#5b4a1f">NC = fail-safe: charger stays ON</text>
+<text x="841" y="186" text-anchor="middle" font-size="11.6" fill="#5b4a1f">even when the ESP32 is off</text>
+</g>
+
+<!-- ============ TP4056 ============ -->
+<g class="part t-power" id="p-tp4056" data-id="tp4056" tabindex="0" role="button" aria-label="TP4056 charger board">
+<rect x="980" y="30" width="190" height="170" rx="12" fill="#dcfce7" stroke="#14261b" stroke-width="2.8"/>
+<text x="1075" y="55" text-anchor="middle" font-size="14.8" font-weight="900">TP4056 CHARGER</text>
+<text x="1075" y="73" text-anchor="middle" font-size="12.2" font-weight="800">your HW-373 board · 1 A</text>
+<text x="992" y="95" font-size="12.2" fill="#14532d">TP4056 = charger chip</text>
+<text x="992" y="112" font-size="12.2" fill="#14532d">DW01A + 8205A = protection</text>
+<text x="992" y="132" font-size="12.2" fill="#14532d">IN 4.5–8 V · B+ → cell +</text>
+<text x="992" y="149" font-size="12.2" fill="#14532d">IN− / OUT− → GND · B− → cell −</text>
+<text x="992" y="168" font-size="12.2" font-weight="800" fill="#14532d">IN+ comes from relay NC</text>
+<text x="992" y="185" font-size="12.2" font-weight="800" fill="#14532d">on-board LED = charging</text>
+</g>
+
+<!-- ============ 18650 ============ -->
+<g class="part t-power" id="p-bat" data-id="bat" tabindex="0" role="button" aria-label="18650 battery cell">
+<rect x="1206" y="30" width="186" height="166" rx="12" fill="#fce7f3" stroke="#14261b" stroke-width="2.8"/>
+<text x="1299" y="54" text-anchor="middle" font-size="14.6" font-weight="900">18650 Li-ion CELL</text>
+<text x="1299" y="71" text-anchor="middle" font-size="12" font-weight="700">3.7 V · 4.2 V when full</text>
+<g><rect x="1277" y="84" width="44" height="62" rx="6" fill="#e9d5ff" stroke="#14261b" stroke-width="2.6"/><rect x="1291" y="77" width="16" height="8" rx="2" fill="#14261b"/><path d="M1303 92 L1289 113 H1299 L1293 132" stroke="#7e22ce" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1299" y="167" text-anchor="middle" font-size="12.2" font-weight="800">B+ / B− → TP4056</text>
+<text x="1299" y="184" text-anchor="middle" font-size="11.8" fill="#7e22ce">charges at up to 1 A</text>
+</g>
+
+<!-- ============ SWITCH ============ -->
+<g class="part t-power" id="p-sw" data-id="sw" tabindex="0" role="button" aria-label="On off switch">
+<rect x="1206" y="238" width="186" height="68" rx="10" fill="#fff" stroke="#14261b" stroke-width="2.6"/>
+<text x="1299" y="264" text-anchor="middle" font-size="14" font-weight="900">ON / OFF SWITCH</text>
+<text x="1299" y="283" text-anchor="middle" font-size="12" fill="#5b6b60">battery → boost (house LED too)</text>
+<text x="1299" y="298" text-anchor="middle" font-size="11.6" font-weight="700" fill="#5b6b60">NOT between charger and cell</text>
+</g>
+
+<!-- ============ BOOST ============ -->
+<g class="part t-power" id="p-boost" data-id="boost" tabindex="0" role="button" aria-label="5 volt boost converter">
+<rect x="1206" y="336" width="186" height="134" rx="12" fill="#fee2e2" stroke="#14261b" stroke-width="2.8"/>
+<text x="1299" y="362" text-anchor="middle" font-size="14.6" font-weight="900">5 V BOOST (new)</text>
+<text x="1299" y="380" text-anchor="middle" font-size="12.2" font-weight="800">3.7 V → 5.0 V · 2 A</text>
+<text x="1299" y="400" text-anchor="middle" font-size="12.2" fill="#7f1d1d">set 5.00 V FIRST (meter)</text>
+<text x="1299" y="417" text-anchor="middle" font-size="12" fill="#7f1d1d">1000 µF across 5 V + GND</text>
+<text x="1299" y="434" text-anchor="middle" font-size="12" fill="#7f1d1d">feeds ESP32 + servo + pump</text>
+<text x="1299" y="451" text-anchor="middle" font-size="12" fill="#7f1d1d">+ relay coils on the 5 V rail</text>
+</g>
+
+<!-- ============ 6-RELAY LOAD BANK ============ -->
+<g class="part t-scan" id="p-loadbank" data-id="loadbank" tabindex="0" role="button" aria-label="Six relay load bank">
+<rect x="452" y="250" width="640" height="312" rx="13" fill="#f5f3ff" stroke="#14261b" stroke-width="2.8"/>
+<text x="772" y="280" text-anchor="middle" font-size="17" font-weight="900">6-RELAY LOAD BANK — the I–V sweep (test load)</text>
+<text x="772" y="300" text-anchor="middle" font-size="12.6" font-weight="600" fill="#4c1d95">Close ONE relay at a time → one resistor across the panel. 7 points = open circuit + K1…K6.</text>
+<text x="500" y="322" font-size="11.8" font-weight="800" fill="#5b21b6">relay: close ONE at a time</text>
+<text x="700" y="322" font-size="11.8" font-weight="800" fill="#5b21b6">5 W resistor</text>
+<text x="1078" y="322" text-anchor="end" font-size="11.8" font-weight="800" fill="#5b21b6">to panel − (GND)</text>
+<path class="wire w-load" d="M486 250 V528 M1062 348 V536"/>
+<g class="w-gnd" fill="none" stroke="#16233a"><path d="M1048 540 H1076 M1053 546 H1071 M1058 552 H1066"/></g>
+<!-- rows -->
+<g class="lrow" id="lrow0"><path class="wire w-load" d="M486 348 H500 M668 348 H700 M750 348 H1062"/><rect class="rbox" x="500" y="335" width="168" height="26" rx="7" fill="#fff" stroke="#14261b" stroke-width="1.6"/><text x="584" y="352.5" text-anchor="middle" font-size="13.6" font-weight="800">K1 · IO13</text><rect class="res" x="700" y="341" width="50" height="14" rx="4" fill="#ede9fe" stroke="#14261b" stroke-width="1.6"/><text x="760" y="343.5" font-size="13.2" font-weight="800">3.3 Ω · 5 W</text></g>
+<g class="lrow" id="lrow1"><path class="wire w-load" d="M486 384 H500 M668 384 H700 M750 384 H1062"/><rect class="rbox" x="500" y="371" width="168" height="26" rx="7" fill="#fff" stroke="#14261b" stroke-width="1.6"/><text x="584" y="388.5" text-anchor="middle" font-size="13.6" font-weight="800">K2 · IO14</text><rect class="res" x="700" y="377" width="50" height="14" rx="4" fill="#ede9fe" stroke="#14261b" stroke-width="1.6"/><text x="760" y="379.5" font-size="13.2" font-weight="800">4.7 Ω · 5 W</text></g>
+<g class="lrow" id="lrow2"><path class="wire w-load" d="M486 420 H500 M668 420 H700 M750 420 H1062"/><rect class="rbox" x="500" y="407" width="168" height="26" rx="7" fill="#fff" stroke="#14261b" stroke-width="1.6"/><text x="584" y="424.5" text-anchor="middle" font-size="13.6" font-weight="800">K3 · IO25</text><rect class="res" x="700" y="413" width="50" height="14" rx="4" fill="#ede9fe" stroke="#14261b" stroke-width="1.6"/><text x="760" y="415.5" font-size="13.2" font-weight="800">5.6 Ω · 5 W</text></g>
+<g class="lrow" id="lrow3"><path class="wire w-load" d="M486 456 H500 M668 456 H700 M750 456 H1062"/><rect class="rbox" x="500" y="443" width="168" height="26" rx="7" fill="#fff" stroke="#14261b" stroke-width="1.6"/><text x="584" y="460.5" text-anchor="middle" font-size="13.6" font-weight="800">K4 · IO26</text><rect class="res" x="700" y="449" width="50" height="14" rx="4" fill="#ede9fe" stroke="#14261b" stroke-width="1.6"/><text x="760" y="451.5" font-size="13.2" font-weight="800">10 Ω · 5 W</text></g>
+<g class="lrow" id="lrow4"><path class="wire w-load" d="M486 492 H500 M668 492 H700 M750 492 H1062"/><rect class="rbox" x="500" y="479" width="168" height="26" rx="7" fill="#fff" stroke="#14261b" stroke-width="1.6"/><text x="584" y="496.5" text-anchor="middle" font-size="13.6" font-weight="800">K5 · IO27</text><rect class="res" x="700" y="485" width="50" height="14" rx="4" fill="#ede9fe" stroke="#14261b" stroke-width="1.6"/><text x="760" y="487.5" font-size="13.2" font-weight="800">15 Ω · 5 W</text></g>
+<g class="lrow" id="lrow5"><path class="wire w-load" d="M486 528 H500 M668 528 H700 M750 528 H1062"/><rect class="rbox" x="500" y="515" width="168" height="26" rx="7" fill="#fff" stroke="#14261b" stroke-width="1.6"/><text x="584" y="532.5" text-anchor="middle" font-size="13.6" font-weight="800">K6 · IO32</text><rect class="res" x="700" y="521" width="50" height="14" rx="4" fill="#ede9fe" stroke="#14261b" stroke-width="1.6"/><text x="760" y="523.5" font-size="13.2" font-weight="800">22 Ω · 5 W</text></g>
+<text x="500" y="554" font-size="11.6" font-weight="600" fill="#5b21b6">Relay coils: 5 V rail + GND · contacts switch the resistor · ESP32 IO pins drive each relay</text>
+</g>
+
+<!-- ============ ESP32 ============ -->
+<g class="part t-keep" id="p-esp" data-id="esp" tabindex="0" role="button" aria-label="ESP32 DevKit, the one brain">
+<rect x="372" y="784" width="494" height="320" rx="16" fill="#ccfbf1" stroke="#14261b" stroke-width="3.2"/>
+<text x="619" y="816" text-anchor="middle" font-size="17.5" font-weight="900">ESP32 DEVKIT V1 — THE ONE BRAIN</text>
+<text x="619" y="837" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">one Arduino sketch · two loops</text>
+<rect x="434" y="850" width="418" height="52" rx="9" fill="#fff" stroke="#14261b" stroke-width="1.6"/>
+<text x="643" y="871" text-anchor="middle" font-size="13.6" font-weight="800">LOOP A · every 5 s — soil moisture</text>
+<text x="643" y="890" text-anchor="middle" font-size="12.4">dry (&lt; 35 %) → pump ON · wet (&gt; 65 %) → pump OFF (hysteresis)</text>
+<rect x="434" y="912" width="418" height="96" rx="9" fill="#fff" stroke="#14261b" stroke-width="1.6"/>
+<text x="643" y="933" text-anchor="middle" font-size="13.6" font-weight="800">LOOP B · every 10 min — panel health check</text>
+<text x="643" y="951" text-anchor="middle" font-size="12.1">1 pause pump · 2 cut charger · 3 sweep 7 points · 4 reconnect</text>
+<text x="643" y="968" text-anchor="middle" font-size="12.1">5 compute 9 features → model names the fault</text>
+<text x="643" y="985" text-anchor="middle" font-size="12.1">6 act: wipe ONLY for DUST · other faults = advice</text>
+<text x="643" y="1001" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">scan runs only if the light (LDR) is steady — a fair test</text>
+<text x="440" y="1030" font-size="11.8" font-weight="700" fill="#115e59">I²C 21/22: INA219 0x40 + LCD 0x27 · serial: h i s l NAME a N c t</text>
+<text x="440" y="1048" font-size="11.8" font-weight="700" fill="#115e59">other pins: IO17 charge-cut · IO18 wiper · IO16 pump · IO19 buzzer</text>
+<text x="440" y="1066" font-size="11.8" font-weight="700" fill="#115e59">power: 3V3 → sensors only · 5 V → VIN from boost (never 12 V)</text>
+<text x="440" y="1084" font-size="11.8" font-weight="700" fill="#115e59">ground: every GND pin joins one bus · pause pump during the 5 s scan</text>
+</g>
+
+<!-- ============ SENSORS (left) ============ -->
+<g class="part t-water" id="p-soil" data-id="soil" tabindex="0" role="button" aria-label="Soil moisture module">
+<rect x="16" y="784" width="312" height="68" rx="11" fill="#dcfce7" stroke="#14261b" stroke-width="2.6"/>
+<text x="30" y="807" font-size="13.8" font-weight="900">SOIL MOISTURE · LM393 + probe</text>
+<text x="30" y="825" font-size="12.2" fill="#14532d">AO → IO35 · module VCC on 3V3 (never 5 V)</text>
+<text x="30" y="842" font-size="12.2" fill="#14532d">DO wire removed — the ESP32 decides now</text>
+</g>
+<g class="part t-scan" id="p-ldr" data-id="ldr" tabindex="0" role="button" aria-label="LDR light sensor">
+<rect x="16" y="860" width="312" height="68" rx="11" fill="#fff7ed" stroke="#14261b" stroke-width="2.6"/>
+<text x="30" y="883" font-size="13.8" font-weight="900">LIGHT · LDR (on the roof)</text>
+<text x="30" y="901" font-size="12.2" fill="#7c2d12">3V3 → LDR → node → 10 kΩ → GND · node → IO34</text>
+<text x="30" y="918" font-size="12.2" fill="#7c2d12">fair-test check: did the light stay steady?</text>
+</g>
+<g class="part t-scan" id="p-ds" data-id="ds" tabindex="0" role="button" aria-label="DS18B20 temperature probe">
+<rect x="16" y="936" width="312" height="68" rx="11" fill="#eff6ff" stroke="#14261b" stroke-width="2.6"/>
+<text x="30" y="959" font-size="13.8" font-weight="900">PANEL TEMP · DS18B20</text>
+<text x="30" y="977" font-size="12.2" fill="#1e3a8a">DATA → IO4 · 4.7 kΩ pull-up to 3V3 · VCC 3V3</text>
+<text x="30" y="994" font-size="12.2" fill="#1e3a8a">probe taped to the back of the panel (heat fault)</text>
+</g>
+<g class="part t-power" id="p-div" data-id="div" tabindex="0" role="button" aria-label="Battery voltage divider">
+<rect x="16" y="1012" width="312" height="68" rx="11" fill="#fef2f2" stroke="#14261b" stroke-width="2.6"/>
+<text x="30" y="1035" font-size="13.8" font-weight="900">BATTERY SENSE · 20k / 10k</text>
+<text x="30" y="1053" font-size="12.2" fill="#7f1d1d">18650 + → 20 kΩ → IO39 → 10 kΩ → GND</text>
+<text x="30" y="1070" font-size="12.2" fill="#7f1d1d">4.2 V becomes 1.4 V at the pin (safe for ADC)</text>
+</g>
+
+<!-- ============ ACTUATORS (right) ============ -->
+<g class="part t-wipe" id="p-servo" data-id="servo" tabindex="0" role="button" aria-label="Wiper servo">
+<rect x="920" y="784" width="250" height="148" rx="12" fill="#fef3c7" stroke="#14261b" stroke-width="2.8"/>
+<text x="1045" y="808" text-anchor="middle" font-size="13.8" font-weight="900">WIPER SERVO · SG90 / MG90S</text>
+<text x="932" y="828" font-size="12.2" font-weight="800" fill="#5b4a1f">new micro servo + foam strip</text>
+<text x="932" y="851" font-size="12.4">signal ← IO18 (amber wire)</text>
+<text x="932" y="868" font-size="12.4">power: 5 V rail + GND (1000 µF)</text>
+<text x="932" y="885" font-size="12.4">foam strip lies on the roof ridge</text>
+<text x="932" y="902" font-size="12.4">parks off glass (≈ 140° tuned, no shade)</text>
+<text x="932" y="920" font-size="12.4" font-weight="900" fill="#7c2d12">2 passes ONLY when result = DUST</text>
+</g>
+<g class="part t-water" id="p-pump" data-id="pump" tabindex="0" role="button" aria-label="Pump relay and pump">
+<rect x="920" y="942" width="250" height="150" rx="12" fill="#e0f2fe" stroke="#14261b" stroke-width="2.8"/>
+<text x="1045" y="966" text-anchor="middle" font-size="14.2" font-weight="900">PUMP RELAY + PUMP</text>
+<text x="1045" y="984" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">old Songle relay — new control pin</text>
+<text x="932" y="1006" font-size="12.4">signal ← IO16 (was LM393 DO)</text>
+<text x="932" y="1023" font-size="12.4">COM → 5 V rail · NO → pump +</text>
+<text x="932" y="1040" font-size="12.4">pump − → GND · 1N4007 across pump</text>
+<text x="932" y="1057" font-size="12.4">old DO → relay wire is removed</text>
+<circle cx="940" cy="1076" r="6" id="pumpLed" fill="#cbd5e1" stroke="#14261b" stroke-width="1.6"/>
+<text x="953" y="1080.5" id="pumpState" font-size="12.4" font-weight="800">pump: OFF — soil is wet</text>
+</g>
+<g class="part" id="p-lcd" data-id="lcd" tabindex="0" role="button" aria-label="Optional LCD and buzzer">
+<rect x="1200" y="784" width="192" height="162" rx="12" fill="#fff" stroke="#14261b" stroke-width="2.6"/>
+<text x="1296" y="808" text-anchor="middle" font-size="14.2" font-weight="900">LCD 16×2 I²C</text>
+<text x="1214" y="826" font-size="11.8" font-weight="700" fill="#5b6b60">optional · address 0x27</text>
+<text x="1214" y="849" font-size="12.2">VCC 3V3 · GND</text>
+<text x="1214" y="866" font-size="12.2" fill="#1e40af">SDA 21 · SCL 22</text>
+<text x="1214" y="883" font-size="12.2" fill="#1e40af">same bus as INA219</text>
+<text x="1214" y="900" font-size="12.2">shows: soil %, batt V,</text>
+<text x="1214" y="917" font-size="12.2">last fault, actions</text>
+<text x="1214" y="934" font-size="12.2" fill="#1e40af">buzzer (opt.) → IO19</text>
+</g>
+</svg>
+</div>
+<div class="legend">
+<span><i class="lgline" style="background:#dc2626"></i> red = + power (5 V rail after boost)</span>
+<span><i class="lgline" style="background:#16233a"></i> black = ground symbol (panel − = system ground)</span>
+<span><i class="lgline" style="background:#16803c"></i> green = charging path</span>
+<span><i class="lgline" style="background:#7c3aed"></i> purple = test load (only during a scan)</span>
+<span><i class="lgline" style="background:#d97706"></i> amber = signal / control (IO pins)</span>
+<span>● dot = wires joined · crossing without a dot = not joined · “flag” = same wire, named inside another box</span>
+</div>
+<div class="mapread">
+<div class="mr-card"><span class="k" style="color:#16803c">Green path · charging</span><p>Most of the time the charge-cut relay rests and the <b>NC contact is closed</b>: sun → array → INA219 → relay → TP4056 → 18650 → switch → boost → <b>5 V rail</b>. No software needed for this path.</p></div>
+<div class="mr-card"><span class="k" style="color:#5b21b6">Purple path · testing (≈ 5 s)</span><p>Once every 10 min the ESP32 pulls <b>IO17</b>: the relay coil turns ON, the charger wire opens, and the ESP32 closes <b>K1…K6 one by one</b>. INA219 reads V and I at each step → 7 points.</p></div>
+<div class="mr-card"><span class="k" style="color:#92400e">Amber path · deciding</span><p>The ESP32 reads soil (IO35), light (IO34) and panel heat (IO4). It drives the load relays (IO13–IO32), the pump (IO16) and the wiper (IO18). The wiper moves <b>only for DUST</b>. Every blue I²C label shares SDA 21 / SCL 22.</p></div>
+</div>
+</div>
+<div class="pinfocard" id="partInfo" aria-live="polite">
+<span class="lab">Tap a part on the map</span>
+<h3>Every box tells you what it does</h3>
+<p class="note">Click any component to see its chip name, its pins, and whether it is already on your model or new. Use the buttons above the map to light up one path at a time: power, scan, water or wiper.</p>
+</div>
+</section>
+
+<!-- 03 -->
+<section class="sec" id="sim">
+<div class="sechead"><span class="num">03</span><h2>Run it yourself — measure, then decide</h2><span class="rule"></span><span class="hint">Pick a fault · press scan</span></div>
+<div class="simgrid">
+<div class="card">
+<div class="ctrlrow no-print">
+<span class="lbl">Fault on panel:</span>
+<button class="pillbtn" data-fault="clean" aria-pressed="true">Clean</button>
+<button class="pillbtn" data-fault="dust" aria-pressed="false">Dust</button>
+<button class="pillbtn" data-fault="shade" aria-pressed="false">Shade</button>
+<button class="pillbtn" data-fault="heat" aria-pressed="false">Heat</button>
+<button class="pillbtn" data-fault="series" aria-pressed="false">Bad joint</button>
+</div>
+<div class="ctrlrow no-print">
+<span class="lbl">Soil:</span>
+<button class="pillbtn" data-soil="dry" aria-pressed="true">Dry — pump ON</button>
+<button class="pillbtn" data-soil="wet" aria-pressed="false">Wet — pump OFF</button>
+<button class="pillbtn" id="scanBtn" style="background:var(--sun)">▶ Run one scan</button>
+</div>
+<div class="step-line" id="stepLine" aria-live="polite">Idle. Pick a fault, then press “Run one scan”.</div>
+<div class="twrap" style="border-width:2px"><table class="meas" id="measTable">
+<thead><tr><th>Step</th><th>Load R</th><th>V (V)</th><th>I (A)</th><th>P (W)</th></tr></thead>
+<tbody>
+<tr id="m0"><td>All relays OFF (open circuit)</td><td>∞</td><td>—</td><td>—</td><td>—</td></tr>
+<tr id="m1"><td>K1 · IO13</td><td>3.3 Ω</td><td>—</td><td>—</td><td>—</td></tr>
+<tr id="m2"><td>K2 · IO14</td><td>4.7 Ω</td><td>—</td><td>—</td><td>—</td></tr>
+<tr id="m3"><td>K3 · IO25</td><td>5.6 Ω</td><td>—</td><td>—</td><td>—</td></tr>
+<tr id="m4"><td>K4 · IO26</td><td>10 Ω</td><td>—</td><td>—</td><td>—</td></tr>
+<tr id="m5"><td>K5 · IO27</td><td>15 Ω</td><td>—</td><td>—</td><td>—</td></tr>
+<tr id="m6"><td>K6 · IO32</td><td>22 Ω</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody>
+</table></div>
+<p class="tiny">These numbers come from a simple panel model inside this page (Voc ≈ 6.8 V, Isc ≈ 0.78 A). They show the <b>shape</b> — your real numbers come from your 150 real sweeps (solar project).</p>
+</div>
+<div class="card">
+<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1e40af">ESP32 decision</span><br>
+<div class="verdict idle" id="verdict">READY</div>
+<p class="why" id="why">Pick a fault on the left and press <b>Run one scan</b>. The ESP32 cuts the charger, steps through the 7 points, then names the fault.</p>
+<p class="act" id="act">Action will appear here — remember: the wiper only moves for DUST.</p>
+<div class="stats3">
+<div><span>Voc</span><b id="sVoc">—</b></div>
+<div><span>Isc</span><b id="sIsc">—</b></div>
+<div><span>Pmax (7 pts)</span><b id="sPmax">—</b></div>
+</div>
+<p class="tiny" id="confLine">Confidence and actions are fixed teaching values for this demo.</p>
+</div>
+</div>
+</section>
+
+<!-- 04 -->
+<section class="sec" id="pins">
+<div class="sechead"><span class="num">04</span><h2>Pin map — every wire that meets the ESP32</h2><span class="rule"></span><span class="hint">One brain, both jobs</span></div>
+<div class="twrap"><table class="t">
+<tr><th style="width:150px">ESP32 pin</th><th>Goes to</th><th>Wire</th><th>Careful about</th><th style="width:100px">Status</th></tr>
+<tr><td><span class="pin">21</span> SDA · <span class="pin">22</span> SCL</td><td><b>INA219</b> (0x40) + <b>LCD</b> 16×2 (0x27, optional) — shared I²C bus</td><td>blue</td><td>Both boards powered from <b>3V3</b></td><td><span class="found old">solar code</span></td></tr>
+<tr><td><span class="pin">4</span></td><td><b>DS18B20</b> DATA — temperature probe on the panel back</td><td>amber</td><td>4.7 kΩ from DATA to 3V3 (pull-up)</td><td><span class="found old">solar code</span></td></tr>
+<tr><td><span class="pin">34</span></td><td><b>LDR</b> divider midpoint — light level</td><td>amber</td><td>3V3 – LDR – pin – 10 kΩ – GND · input-only pin</td><td><span class="found old">solar code</span></td></tr>
+<tr><td><span class="pin">35</span></td><td><b>Soil moisture</b> module AO</td><td>amber</td><td>Module VCC on <b>3V3</b>; DO is left unconnected</td><td><span class="found new">new</span></td></tr>
+<tr><td><span class="pin">39</span></td><td><b>Battery sense</b> — 20 kΩ / 10 kΩ divider from 18650 +</td><td>amber</td><td>4.2 V → 1.4 V max at the pin; input-only</td><td><span class="found new">new</span></td></tr>
+<tr><td><span class="pin">13</span> <span class="pin">14</span> <span class="pin">25</span> <span class="pin">26</span> <span class="pin">27</span> <span class="pin">32</span></td><td><b>6-relay load bank</b>, in this order: 3.3 Ω · 4.7 Ω · 5.6 Ω · 10 Ω · 15 Ω · 22 Ω</td><td>amber</td><td>Only ONE relay ON at a time · active LOW · coils on 5 V rail</td><td><span class="found old">solar code</span></td></tr>
+<tr><td><span class="pin">17</span></td><td><b>Charge-cut relay</b> IN (COM → NC)</td><td>amber</td><td>ON only during a scan; OFF = charger connected</td><td><span class="found new">new</span></td></tr>
+<tr><td><span class="pin">16</span></td><td><b>Pump relay</b> IN — your old Songle relay</td><td>amber</td><td>Old DO → relay wire is removed</td><td><span class="found re">moved</span></td></tr>
+<tr><td><span class="pin">18</span></td><td><b>Wiper servo</b> signal (SG90 / MG90S)</td><td>amber</td><td>Servo 5 V from the boost, never from the ESP32 3V3 pin</td><td><span class="found new">new</span></td></tr>
+<tr><td><span class="pin">19</span></td><td><b>Buzzer</b> + (optional alert)</td><td>amber</td><td>Piezo buzzer through 100 Ω, if you add one</td><td><span class="found new">optional</span></td></tr>
+<tr><td><span class="pin">3V3</span> · <span class="pin">GND</span></td><td>INA219, DS18B20, LDR, moisture module, LCD, divider</td><td>red/black</td><td>Small sensors only — <b>not</b> relays, servo or pump</td><td></td></tr>
+<tr><td><span class="pin">VIN</span> · <span class="pin">GND</span></td><td><b>5 V rail</b> from the boost</td><td>red/black</td><td>5.0 V exactly; all grounds join one bus</td><td></td></tr>
+</table></div>
+<p class="tiny"><b>Keep free:</b> 0, 2, 5, 12, 15 are boot pins — do not use them for relays or the servo. <b>36</b> is free if you add a second soil probe. Relay boards are usually active LOW (a LOW signal turns the relay ON) — the solar code already knows this.</p>
+</section>
+<!-- 05 -->
+<section class="sec" id="upgrade">
+<div class="sechead"><span class="num">05</span><h2>Upgrade steps — what changes on the model</h2><span class="rule"></span><span class="hint">Do them in this order</span></div>
+<div class="grid2">
+<div class="card">
+<h3 style="color:var(--field)">Nine changes, in order</h3>
+<ol class="steps">
+<li><b>Check the roof array.</b> Measure each panel and the whole array: open-circuit ≈ 6–7 V. Wire all four in <b>parallel</b> (never 12 V into the TP4056) and fit one SS14 diode per panel, band toward the array +. Unhook the old panel wires from the TP4056.</li>
+<li><b>Add the charge-cut relay.</b> New 1-channel relay: test bus (from INA219 VIN−) → <b>COM</b>; <b>NC</b> → TP4056 IN+; IN → IO17; VCC → 5 V rail. The charger stays ON while the relay rests, and when the ESP32 is off.</li>
+<li><b>Add the 5 V boost.</b> Battery + → switch → boost IN. Set the output to <b>5.00 V</b> on a multimeter with nothing else connected. Add 1000 µF across 5 V and GND near the servo.</li>
+<li><b>Put the INA219 in the panel + line.</b> Array + → VIN+; VIN− → the test bus (goes to the relay COM bus and the charge relay COM). Wire 3V3, GND, SDA 21, SCL 22.</li>
+<li><b>Build the load bank.</b> 6-relay module: test bus → all six COM; each NO → its 5 W resistor (3.3, 4.7, 5.6, 10, 15, 22 Ω) → panel − (GND). Pins 13, 14, 25, 26, 27, 32. Coil VCC → 5 V rail, GND common.</li>
+<li><b>Plug in the small sensors.</b> DS18B20 → IO4 + 4.7 kΩ to 3V3. LDR divider → IO34. Battery divider 20k/10k → IO39. Moisture module AO → IO35, module VCC <b>3V3</b>.</li>
+<li><b>Take the old relay back.</b> Remove the wire from moisture DO to relay IN. Relay IN → IO16. COM → 5 V rail, NO → pump +, pump − → GND. Add 1N4007 across the pump (band to +).</li>
+<li><b>Mount the servo wiper.</b> SG90/MG90S on the roof ridge, arm = foam or felt strip across the four panels. Signal → IO18, V+ → 5 V rail, GND. Tune the park angle so it rests <b>off the glass</b> (about 140° on a typical SG90 — check it physically, not by the number).</li>
+<li><b>Power up and test in this order:</b> boost 5.00 V → INA219 found (serial “i”) → each relay clicks (serial “s”) → DS18B20 reads room temp → LDR rises under the lamp → soil AO changes wet/dry → pump clicks → servo sweeps. Only then add dust.</li>
+</ol>
+</div>
+<div>
+<div class="card">
+<h3 style="color:var(--sun)">Parts to buy for the upgrade</h3>
+<div class="twrap" style="border-width:2px"><table class="t" style="min-width:0">
+<tr><th>Part</th><th>Detail</th><th class="cost">₹</th></tr>
+<tr><td><b>ESP32 DevKit V1</b></td><td>30-pin · the one brain</td><td class="cost">450</td></tr>
+<tr><td><b>INA219</b> GY-219</td><td>0.1 Ω shunt · 26 V max</td><td class="cost">180</td></tr>
+<tr><td><b>6-channel relay module</b></td><td>5 V · opto-isolated</td><td class="cost">280</td></tr>
+<tr><td><b>Resistors ×6</b>, 5 W</td><td>3.3 · 4.7 · 5.6 · 10 · 15 · 22 Ω</td><td class="cost">200</td></tr>
+<tr><td><b>DS18B20</b> sensor</td><td>TO-92 (on panel back) or waterproof probe</td><td class="cost">130</td></tr>
+<tr><td><b>LDR</b> module or GL5528 + 10 kΩ</td><td>light check, AO → IO34</td><td class="cost">25</td></tr>
+<tr><td><b>1-channel relay</b></td><td>charge-cut · needs NC contact</td><td class="cost">60</td></tr>
+<tr><td><b>Boost 5 V 2 A</b></td><td>MT3608 type · set 5.00 V first</td><td class="cost">120</td></tr>
+<tr><td><b>Servo SG90 / MG90S</b> + foam</td><td>wiper · do not use MG996R</td><td class="cost">150</td></tr>
+<tr><td><b>1000 µF cap · 1N4007 · SS14 ×4</b></td><td>smoothing + protection</td><td class="cost">60</td></tr>
+<tr><td><b>Breadboard + jumpers</b></td><td>or solder on perfboard</td><td class="cost">100</td></tr>
+<tr><td><b>2.2 Ω 5 W + clips</b></td><td>“bad joint” fault prop</td><td class="cost">50</td></tr>
+<tr class="total"><td colspan="2">CORE UPGRADE</td><td class="cost">≈ ₹1,805</td></tr>
+<tr><td>LCD 16×2 I²C (optional)</td><td>live display on the model</td><td class="cost">+180</td></tr>
+</table></div>
+<p class="tiny">Fits the <b>₹2,000</b> cap (≈ ₹1,805 core, ≈ ₹1,985 with the LCD). Already on the model and reused: 4 panels, TP4056 + 18650, Songle relay, pump, moisture module, LED, lamp. If you already bought the ESP32/INA219 for the solar project, subtract them.</p>
+</div>
+<div class="warn" style="margin-top:14px"><b>The one mistake that ruins your data:</b> if the TP4056 stays connected during a sweep, it steals current at high voltage and bends the curve. That is why the charge-cut relay exists. Test it: unplug the ESP32 → TP4056 IN+ must read ≈ 6 V. Start a scan → the charger LED must go dark, then come back after the scan.</div>
+</div>
+</div>
+</section>
+<!-- 06 -->
+<section class="sec" id="demo">
+<div class="sechead"><span class="num">06</span><h2>Demo script &amp; props — for the teacher</h2><span class="rule"></span><span class="hint">Measure first, clean second</span></div>
+<div class="grid2">
+<div class="card">
+<h3 style="color:var(--field)">Props tray</h3>
+<div class="twrap" style="border-width:2px"><table class="t" style="min-width:0">
+<tr><th>Fault</th><th>Prop &amp; how to use it</th><th>Reset</th></tr>
+<tr><td><b>Clean</b></td><td>Wipe with a dry soft cloth. Say: “This is our reference.”</td><td>—</td></tr>
+<tr><td><b>Dust</b></td><td>2–4 g talcum or chalk powder, sieve evenly over the roof. Note the grams.</td><td>Brush + wipe, then re-scan.</td></tr>
+<tr><td><b>Shade</b></td><td>Black card or tape over the cells of ONE panel only.</td><td>Remove the card.</td></tr>
+<tr><td><b>Heat</b></td><td>Hairdryer on the BACK of the panel until DS18B20 shows 70–75 °C (never above 80).</td><td>Let it cool to room temp.</td></tr>
+<tr><td><b>Bad joint</b></td><td>Clip the 2.2 Ω 5 W resistor in series on the panel + wire (“bad-joint box”).</td><td>Remove the clip.</td></tr>
+<tr><td><b>Dry / wet soil</b></td><td>Move the probe between the dry cup and the watered cup.</td><td>Wait 5 s, read soil %.</td></tr>
+</table></div>
+</div>
+<div class="card">
+<h3 style="color:var(--sun)">The 6-minute show</h3>
+<ol class="steps">
+<li><b>Clean:</b> run a scan → “CLEAN”. Point at the table: “All 7 points are healthy.”</li>
+<li><b>Dust:</b> sprinkle powder → scan → “DUST” → <b>wiper sweeps 2 passes and parks</b> → scan again → “CLEAN”. Show the power before vs after — this is the winning number.</li>
+<li><b>Shade:</b> card over one panel → scan → “SHADE” → <b>wiper does NOT move</b>. “Wiping cannot fix shade, so we do not waste power.”</li>
+<li><b>Heat:</b> hairdryer on the back → scan → “HEAT” → no wipe. “The voltage dropped, not the light.”</li>
+<li><b>Bad joint:</b> clip 2.2 Ω → scan → “BAD JOINT” → no wipe. “This is the dangerous one — check joints, it can get hot.”</li>
+<li><b>Water loop:</b> dry soil → pump ON → wet soil → pump OFF. “The ESP32 waters only when needed, and pauses while it scans.”</li>
+</ol>
+</div>
+</div>
+<div class="callrow">
+<div class="warn"><b>Safety before you plug in:</b> set the boost to <b>5.00 V</b> before it touches the ESP32 · all grounds join one bus · relay coils, servo and pump run from the <b>5 V rail</b>, never from the ESP32 3V3 pin · 18650: never short it, never charge unattended, stop if it gets warm · water stays on the far side of the board · hairdryer only on the back, panel ≤ 80 °C.</div>
+<div class="callout"><b>Viva lines:</b> “Why cut the charger during a scan?” → so the charger cannot steal current from the test. “Why not wipe on shade or heat?” → the curve shows it is not dust, so wiping cannot help. “Won't the wiper shade the panel?” → it parks off the glass. “Same brain as the solar project?” → yes — one ESP32, two loops.</div>
+</div>
+</section>
+<!-- 07 -->
+<section class="sec" id="software">
+<div class="sechead"><span class="num">07</span><h2>Software blueprint &amp; blank results sheet</h2><span class="rule"></span><span class="hint">One sketch · two loops</span></div>
+<div class="grid2">
+<div class="card">
+<h3 style="color:var(--field)">How the combined sketch must flow</h3>
+<pre class="code"><b>setup()</b>
+  relays OFF · charge relay OFF  (NC = charger connected)
+  Wire 21/22 · INA219 0x40 · DS18B20 on 4
+  servo 18 → park pose (off the glass) · pump OFF
+
+<b>loop()</b>
+  every 5 s        → soilLoop()
+  every 10 min     → panelLoop()   (if light is steady)
+  serial commands  → s · a N · l NAME · c · t   (same as solar code)
+
+<b>soilLoop()</b>
+  raw = analogRead(35) → soil %   (calibrated)
+  if soil &lt; 35 % and not busy → pump ON
+  if soil &gt; 65 %              → pump OFF      (hysteresis)
+
+<b>panelLoop()</b>
+  if busy or light &lt; minimum → return
+  busy = true · pump OFF
+  charge relay ON  (IO17 LOW)   → charger wire opens
+  read 7 points: open circuit + K1..K6  (3.3 → 22 Ω)
+  charge relay OFF (IO17 HIGH)  → charger reconnects
+  cls = model_predict(9 features)   <i>← your solar code</i>
+  if cls == DUST → servo 2 passes → park → re-scan in 60 s
+  else           → LCD / buzzer message, NO wipe
+  pump resumes · busy = false</pre>
+<p class="tiny">Use <b>millis()</b> for the two timers. Only the sweep blocks (≈ 5 s), and the pump is paused for exactly that time. <b>Status:</b> the sweep, features and model already exist in <code>firmware/solar_diagnostic</code>; the irrigation loop, charge relay and servo lines still have to be merged into one sketch.</p>
+</div>
+<div class="card">
+<h3 style="color:var(--sun)">Blank results sheet <span class="badge-todo">not tested yet</span></h3>
+<table class="filltable">
+<tr><td>Array open-circuit voltage (meter)</td><td><span class="blank">000</span> V</td></tr>
+<tr><td>Array short-circuit current (meter)</td><td><span class="blank">000</span> A</td></tr>
+<tr><td>Soil raw — dry cup / wet cup</td><td><span class="blank">0000</span>/<span class="blank">0000</span></td></tr>
+<tr><td>Battery voltage — full / after demo</td><td><span class="blank">00.0</span> / <span class="blank">00.0</span> V</td></tr>
+<tr><td>Wipes needed to clear the dust layer</td><td><span class="blank">000</span> passes</td></tr>
+<tr><td>Pmax — clean → dusty (real sweeps)</td><td><span class="blank">0.00</span>→<span class="blank">0.00</span> W</td></tr>
+<tr><td>Cross-validation accuracy (analyze.py)</td><td><span class="blank">000</span> %</td></tr>
+<tr><td>Model vs hand written rules</td><td><span class="blank">000</span>% vs <span class="blank">000</span>%</td></tr>
+</table>
+<p class="tiny">Every blank gets a real value only after the build is tested. Until then, say <b>“design value”</b> or <b>“simulated value”</b> — never present a guess as a measurement.</p>
+</div>
+</div>
+</section>
+
+<footer class="foot"><span>Surya-Jal · Build Blueprint · Navyug School, Peshwa Road · pairs with the documentation and the 3D model (<a href="blueprint-3d.html">blueprint-3d.html</a>)</span><span>All grounds join one bus · 5 V logic only · Li-ion: never short</span></footer>
+</main>
+<script>
+(function(){
+  const $ = (s, r) => (r||document).querySelector(s);
+  const $$ = (s, r) => Array.from((r||document).querySelectorAll(s));
+  const svg = $('#wiring');
+
+  /* ---------- part details ---------- */
+  const PARTS = {
+    sun: {chip:'existing · kept', label:'Desk lamp — the “sun”', desc:'Shines on the roof panels. Keep it at the same distance and angle for every test.', note:'The LDR checks that the light stayed steady — a passing cloud must not look like a fault.'},
+    array: {chip:'existing · re-wired', label:'Roof solar array · 4 mini panels', desc:'Four 6 V panels in <b>parallel</b> = one 6 V / 5 W array. One SS14 diode per panel stops a shaded panel from pulling the others down.', note:'Meter check: array Voc must be 6–7 V — <b>never above 8 V</b> (TP4056 limit). If you read ~12 V, rewire all four in parallel.'},
+    ina: {chip:'new · I²C 0x40', label:'INA219 · volts + amps meter', desc:'Measures panel voltage and current at every point of the sweep. It sits in the panel + wire, so it sees all current leaving the panel.', note:'VIN+ from array + · VIN− to test bus · VCC 3V3 · SDA 21 · SCL 22.'},
+    crelay: {chip:'new · IO17', label:'Charge-cut relay', desc:'Opens the charger wire only while the panel is being swept. Wired <b>COM → NC</b> so the charger is connected when the relay rests — and when the ESP32 is off or booting.', note:'Why: without it the TP4056 steals current at high voltage during a sweep and bends the curve. Coil: 5 V rail + GND, IN ← IO17.'},
+    tp4056: {chip:'existing · moved', label:'TP4056 charger board · HW-373', desc:'Charges the 18650 at up to 1 A. Chips: TP4056 (charger), DW01A (protection), FS8205A (dual MOSFET).', note:'IN+ now comes from the charge-cut relay <b>NC</b> contact; IN− → GND; B+/B− → cell. While the ESP32 runs, the TP4056 may not stop at exactly 4.2 V — fine for a demo; stop if the cell gets warm.'},
+    bat: {chip:'existing · kept', label:'18650 Li-ion cell', desc:'3.7 V nominal, 4.2 V full. Runs the boost, which makes 5 V for the ESP32 and the actuators.', note:'Never short it. Keep it in the holder. Stop if it gets warm while charging.'},
+    sw: {chip:'existing · kept', label:'On/off switch', desc:'Master switch between the battery and the boost. It must NOT sit between the TP4056 and the cell — the charger needs to see the cell directly.', note:'It still feeds the house LED through its resistor, as before.'},
+    boost: {chip:'new', label:'5 V boost converter · 2 A', desc:'Turns 3.7–4.2 V from the cell into a steady 5.0 V for ESP32 VIN, relay coils, servo and pump.', note:'Set the output to <b>5.00 V with a multimeter before connecting anything</b>. Add 1000 µF across 5 V and GND.'},
+    loadbank: {chip:'new', label:'6-relay load bank', desc:'Six relays, each with one 5 W resistor: 3.3, 4.7, 5.6, 10, 15 and 22 Ω. Close one relay at a time to force one point on the panel I–V curve.', note:'Coil power: 5 V rail. Control: IO13, 14, 25, 26, 27, 32 (active LOW). Test bus → all COM; each NO → resistor → panel −.'},
+    esp: {chip:'new · the one brain', label:'ESP32 DevKit V1', desc:'Runs both jobs in one sketch. <b>Loop A</b> (every 5 s): read soil, switch pump. <b>Loop B</b> (every 10 min): cut charger → sweep 7 points → reconnect charger → name the fault → wipe only for dust.', note:'Same Arduino IDE and libraries as the solar firmware. Disable Wi-Fi to save power. Pause the pump during the ~5 s sweep. Use millis() timers for both loops — see section 07.'},
+    soil: {chip:'existing · changed use', label:'Soil moisture module · LM393 + probe', desc:'A comparator board with a 3362 trimpot. Its DO pin used to switch the relay by itself; now only <b>AO</b> is used, into IO35.', note:'Module VCC on <b>3V3</b> so AO can never exceed 3.3 V. Calibrate: note the raw value in dry soil and in wet soil.'},
+    ldr: {chip:'new', label:'LDR light sensor', desc:'Tells the ESP32 how bright the sun is at the panel. It proves the light did not change during a sweep (a fair test).', note:'3V3 → LDR → node → 10 kΩ → GND; node → IO34. Brighter light = higher number. Fix it beside the array in the same light — not under the wiper arm.'},
+    ds: {chip:'new', label:'DS18B20 temperature probe', desc:'Reads panel temperature for the heat fault. Waterproof probe taped to the back of the panel.', note:'DATA → IO4 with a 4.7 kΩ pull-up to 3V3 · VCC 3V3 · GND.'},
+    div: {chip:'new', label:'Battery divider · 20 kΩ / 10 kΩ', desc:'Lets the ESP32 watch the battery: 4.2 V becomes 1.4 V at IO39, safe for the ADC.', note:'18650 + → 20 kΩ → IO39 → 10 kΩ → GND.'},
+    servo: {chip:'new', label:'Wiper servo · SG90 / MG90S', desc:'Moves a foam or felt strip over the roof panels — only when the sweep says <b>DUST</b>. Parks off the glass so it never shades a test.', note:'Signal → IO18 · V+ → 5 V rail (never the ESP32 3V3 pin) · GND. Add 1000 µF. Avoid MG996R: it needs up to 2.5 A and browns out the board.'},
+    pump: {chip:'existing · re-wired', label:'Pump relay (old Songle) + mini pump', desc:'Songle SRD-05VDC-SL-C, 5 V coil, contacts rated 10 A. Its IN now comes from ESP32 IO16 instead of the moisture module DO.', note:'COM → 5 V rail · NO → pump + · pump − → GND. Fit a 1N4007 across the pump, band to +, if you have one. Check the pump label: 3–6 V is fine; a 3 V-only pump should run from the cell + instead.'},
+    lcd: {chip:'optional', label:'LCD 16×2 I²C + buzzer', desc:'Shows soil %, battery volts and the last fault on the model, in plain English.', note:'Shares SDA 21 / SCL 22 with the INA219 (LCD 0x27, INA219 0x40). Power the backpack from 3V3. Buzzer → IO19.'}
+  };
+
+  function showPart(id){
+    const d = PARTS[id]; if (!d) return;
+    $$('.part').forEach(p => p.classList.toggle('sel', p.dataset.id === id));
+    $('#partInfo').innerHTML = '<span class="lab">' + d.chip + '</span><h3>' + d.label + '</h3><p>' + d.desc + '</p><p class="note">' + d.note + '</p>';
+  }
+  svg.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.part'); if (p) showPart(p.dataset.id); });
+  svg.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const p = e.target.closest && e.target.closest('.part');
+      if (p) { e.preventDefault(); showPart(p.dataset.id); }
+    }
+  });
+
+  /* ---------- layer buttons ---------- */
+  const CAPS = {
+    all: 'Every part, every wire. Tap a box to see the chip and its pins. The numbered panel on the left explains one scan.',
+    power: 'POWER PATH — sun → roof array → INA219 → (charge-cut relay → TP4056 → 18650 → switch → boost) and → 6-relay test bank → back to panel −.',
+    scan: 'SOLAR SCAN — the ESP32 opens the charger relay, steps K1…K6, reads V and I through the INA219, then names the fault.',
+    water: 'WATER LOOP — soil probe → LM393 module (AO only) → IO35 → ESP32 → pump relay → pump → drip tray.',
+    wipe: 'WIPER — only when the sweep says DUST: ESP32 → IO18 → SG90 servo → foam strip on the roof ridge → parks off the glass.'
+  };
+  $$('.mapbar .pillbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      $$('.mapbar .pillbtn').forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+      const layer = b.dataset.layer;
+      svg.classList.remove('f-power', 'f-scan', 'f-water', 'f-wipe');
+      if (layer !== 'all') svg.classList.add('f-' + layer);
+      $('#mapcap').textContent = CAPS[layer];
+    });
+  });
+
+  /* ---------- simulation ---------- */
+  const LOADS = [3.3, 4.7, 5.6, 10, 15, 22];
+  const RELAY_PINS = [13, 14, 25, 26, 27, 32];
+  const FAULT = {
+    clean: {label:'CLEAN', cls:'ok', conf:97, why:'Current and voltage are both normal — the curve is healthy.', act:'No action. Keep watering.'},
+    dust: {label:'DUST', cls:'dust', conf:94, why:'Current fell, voltage stayed almost the same. Light is blocked — the panel is dirty, the wiring is fine.', act:'WIPER ON — 2 passes, park off the glass, then scan again.'},
+    shade: {label:'SHADE', cls:'shade', conf:91, why:'Current fell sharply while the light reading stayed steady. Part of the panel is covered.', act:'NO wipe. Move the shade, check cables or leaves.'},
+    heat: {label:'HEAT', cls:'heat', conf:89, why:'Voltage fell while the DS18B20 reads hot. Heat lowers voltage; the light is fine.', act:'NO wipe. Cool the panel, check the airflow.'},
+    series: {label:'BAD JOINT', cls:'series', conf:93, why:'The curve sags near the knee — extra resistance from a bad joint or a loose wire.', act:'NO wipe. Check every joint now — a bad joint can get hot (fire risk).'}
+  };
+  function panelModel(f){
+    const m = {Voc:6.8, Isc:0.78, a:0.55, Rs:0.15};
+    if (f === 'dust'){ m.Isc = 0.56; m.a = 0.58; m.Rs = 0.17; }
+    if (f === 'shade'){ m.Isc = 0.43; }
+    if (f === 'heat'){ m.Voc = 6.12; m.Isc = 0.80; }
+    if (f === 'series'){ m.Isc = 0.76; m.Rs = 2.35; }
+    return m;
+  }
+  function cellI(v, m){ return v >= m.Voc ? 0 : m.Isc * (1 - Math.exp((v - m.Voc) / m.a)); }
+  function pointAt(R, m){
+    if (R === Infinity) return {V: m.Voc, I: 0};
+    let lo = 0, hi = m.Isc;
+    for (let k = 0; k < 70; k++){
+      const i = (lo + hi) / 2;
+      if (i < cellI(i * (R + m.Rs), m)) lo = i; else hi = i;
+    }
+    const i = (lo + hi) / 2;
+    return {V: i * R, I: i};
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const fx = (x, n) => Number(x).toFixed(n === undefined ? 2 : n);
+  const setStep = t => { $('#stepLine').textContent = t; };
+
+  let fault = 'clean', busy = false;
+
+  function clearRows(){
+    for (let r = 0; r < 7; r++){
+      const tr = $('#m' + r);
+      tr.classList.remove('hot');
+      tr.children[2].textContent = '—';
+      tr.children[3].textContent = '—';
+      tr.children[4].textContent = '—';
+    }
+  }
+  function fillRow(r, p){
+    const tr = $('#m' + r);
+    tr.classList.add('hot');
+    tr.children[2].textContent = fx(p.V);
+    tr.children[3].textContent = p.I < 0.0005 ? '0.000' : fx(p.I, 3);
+    tr.children[4].textContent = fx(p.V * p.I);
+  }
+  function setSoil(s){
+    $$('[data-soil]').forEach(b => b.setAttribute('aria-pressed', b.dataset.soil === s ? 'true' : 'false'));
+    const on = s === 'dry';
+    $('#pumpLed').setAttribute('fill', on ? '#16a34a' : '#cbd5e1');
+    $('#pumpState').textContent = on ? 'pump: ON — watering' : 'pump: OFF — soil is wet';
+  }
+  function setFault(f){
+    fault = f;
+    $$('[data-fault]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fault === f ? 'true' : 'false'));
+    clearRows();
+    $('#verdict').textContent = 'READY';
+    $('#verdict').className = 'verdict idle';
+    $('#why').innerHTML = 'Fault chosen: <b>' + FAULT[f].label + '</b>. Press “Run one scan”.';
+    $('#act').textContent = 'Remember: the wiper only moves for DUST.';
+    $('#sVoc').textContent = '—'; $('#sIsc').textContent = '—'; $('#sPmax').textContent = '—';
+    $('#confLine').textContent = 'Confidence and actions are fixed teaching values for this demo.';
+    setStep('Idle. Panel state: ' + FAULT[f].label + '. Press “Run one scan”.');
+  }
+  async function runScan(){
+    if (busy) return;
+    busy = true;
+    const f = fault;
+    const m = panelModel(f);
+    $('#scanBtn').disabled = true;
+    clearRows();
+    $('#verdict').textContent = 'SCANNING…';
+    $('#verdict').className = 'verdict idle';
+    $('#why').textContent = 'Do not touch the panel — the whole sweep takes about 5 seconds.';
+    $('#act').textContent = '…';
+    let pmax = 0;
+    try {
+      const cr = $('#p-crelay');
+      cr.classList.add('glow');
+      setStep('0 · Charge-cut relay ON (IO17) → charger wire opened. Panel now feeds only our test.');
+      await sleep(700);
+      const oc = pointAt(Infinity, m);
+      fillRow(0, oc);
+      setStep('1 · All relays OFF → open-circuit point: ' + fx(oc.V) + ' V, 0 A.');
+      await sleep(700);
+      for (let k = 0; k < 6; k++){
+        const p = pointAt(LOADS[k], m);
+        pmax = Math.max(pmax, p.V * p.I);
+        $('#lrow' + k).classList.add('active');
+        fillRow(k + 1, p);
+        setStep('Step ' + (k + 2) + ' · K' + (k + 1) + ' ON (IO' + RELAY_PINS[k] + ') → ' + LOADS[k] + ' Ω: ' + fx(p.V) + ' V, ' + fx(p.I, 3) + ' A.');
+        await sleep(720);
+        $('#lrow' + k).classList.remove('active');
+      }
+      cr.classList.remove('glow');
+      setStep('Charger reconnected ✓ · all relays OFF. ESP32 reads the curve features and asks the model…');
+      await sleep(650);
+      const d = FAULT[f];
+      $('#verdict').textContent = d.label;
+      $('#verdict').className = 'verdict ' + d.cls;
+      $('#why').textContent = d.why;
+      $('#act').textContent = d.act;
+      $('#sVoc').textContent = fx(m.Voc) + ' V';
+      $('#sIsc').textContent = fx(m.Isc) + ' A';
+      $('#sPmax').textContent = fx(pmax) + ' W';
+      $('#confLine').textContent = 'Model confidence: ' + d.conf + ' % (teaching value). The real sketch uses 9 features + your trained model.';
+      if (f === 'dust'){
+        $('#p-array').classList.add('glow');
+        $('#p-servo').classList.add('glow');
+        svg.classList.add('wiping');
+        setStep('DUST → wiper ON: servo on IO18 sweeps 2 passes…');
+        await sleep(1900);
+        svg.classList.remove('wiping');
+        await sleep(450);
+        $('#p-array').classList.remove('glow');
+        $('#p-servo').classList.remove('glow');
+        setStep('Wiper parked off the glass ✓ · charger ON. Scan again — it should say CLEAN.');
+      } else if (f === 'clean'){
+        setStep('CLEAN ✓ · no relay action, no wipe. Soil loop keeps running.');
+      } else {
+        setStep('No wipe ✓ · the fault is not dust. Follow the advice on the right.');
+      }
+    } finally {
+      busy = false;
+      $('#scanBtn').disabled = false;
+    }
+  }
+
+  $$('[data-fault]').forEach(b => b.addEventListener('click', () => { if (!busy) setFault(b.dataset.fault); }));
+  $$('[data-soil]').forEach(b => b.addEventListener('click', () => { if (!busy) setSoil(b.dataset.soil); }));
+  $('#scanBtn').addEventListener('click', runScan);
+
+  setFault('clean');
+  setSoil('dry');
+})();
+</script>
+</body></html>

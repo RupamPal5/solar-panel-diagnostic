@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya-Jal Flowchart — Chart 1 ka Working | CBSE Science Exhibition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffbf2;--ink:#14261b;--field:#14532d;--leaf:#16803c;--sun:#d97706;--sunsoft:#fef3c7;--sky:#e8f3fe;--red:#b42318;--blue:#1d6fb8;--muted:#5b6b60;--line:#ddd3bd;--radius:18px;--shadow:0 1px 2px rgba(20,38,27,.06),0 12px 32px rgba(20,38,27,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#e9e4d6;background-image:radial-gradient(rgba(20,83,45,.14) 1px,transparent 1px);background-size:24px 24px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+a{color:inherit}:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.toolbar{max-width:1180px;margin:16px auto 0;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:10px;z-index:60;background:rgba(255,251,242,.94);border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 10px 24px rgba(20,38,27,.18)}
+.toolbar>span:last-child{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar .t{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--field)}
+.btn{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ink);display:inline-block}
+.btn:hover{transform:translate(-1px,-1px)}.btn.primary{background:var(--field);color:#fff}
+.btn.langbtn{background:var(--sunsoft);border-color:var(--sun);box-shadow:3px 3px 0 var(--sun)}
+.btn.langbtn:hover{box-shadow:4px 4px 0 var(--sun)}
+.sheet{max-width:1180px;margin:14px auto 28px;background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:0 24px 60px rgba(20,38,27,.22);padding:30px 34px 26px;position:relative;overflow:hidden}
+.sheet:before{content:"";position:absolute;inset:10px;border:1.5px dashed #14532d33;border-radius:18px;pointer-events:none;z-index:0}
+.sheet>*{position:relative;z-index:1}
+.eyebrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--field);border-bottom:3px solid var(--ink);padding-bottom:10px}
+.hero{padding:22px 0 6px;text-align:left}
+.kicker{display:inline-flex;background:var(--sunsoft);border:2px solid var(--sun);color:#92400e;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(38px,5.4vw,64px);line-height:1;margin:12px 0 8px;color:var(--field);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--sun)}
+.lede{font-size:19px;line-height:1.5;font-weight:600;margin:0;max-width:62ch}
+.lede b{color:var(--field)}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.ans{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:15px 16px;box-shadow:4px 4px 0 #14532d22}
+.ans .q{font-size:11.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--sun)}
+.ans p{margin:6px 0 0;font-size:15.5px;line-height:1.45;font-weight:700}
+.ans p span{font-family:"JetBrains Mono",monospace;color:var(--field)}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.sec{margin-top:30px}
+.sechead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{width:42px;height:42px;flex:none;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--sun)}
+.sechead h2{font-family:Fraunces,Georgia,serif;font-size:27px;margin:0;color:var(--field)}
+.sechead .rule{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--field) 0 14px,transparent 14px 20px);opacity:.55}
+.sechead .hint{font-size:12px;font-weight:700;color:var(--muted)}
+.flowcard{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px 18px 14px;box-shadow:var(--shadow)}
+svg.flow{width:100%;height:auto;display:block}
+.flowkey{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;font-size:12.5px;font-weight:800}
+.flowkey span{border:2px solid var(--ink);border-radius:999px;padding:5px 12px;background:#fff}
+.flowkey .k-process{background:var(--sky)}.flowkey .k-dec{background:var(--sunsoft)}.flowkey .k-loop{background:#dcfce7;border-style:dashed}
+/* accordion */
+.acc-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.acc{background:#fff;border:2.5px solid var(--ink);border-radius:18px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.acc.open{box-shadow:5px 5px 0 #d9770640}
+.acc-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:13px;width:100%;padding:16px 18px;cursor:pointer;font:inherit}
+.acc-btn:hover{background:#fff7e6}
+.acc-num{width:40px;height:40px;flex:none;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;border:2.5px solid var(--ink)}
+.acc:nth-child(even of .acc) .acc-num{background:var(--blue)}
+.acc-title{text-align:left;flex:1}
+.acc-title b{font-size:18px;display:block;line-height:1.25}
+.acc-title small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:2px}
+.acc-tags{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.atag{font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;border:2px solid var(--ink);background:var(--sunsoft)}
+.atag.xii{background:#e0e7ff}.atag.bonus{background:#fff;border-style:dashed;color:#7c2d12}
+.chev{font-size:22px;font-weight:900;color:var(--field);transition:transform .25s;flex:none}
+.acc.open .chev{transform:rotate(180deg)}
+.acc-body{border-top:2.5px solid var(--ink);padding:6px 18px 18px;background:#fffef9}
+.acc-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:14px}
+.col{border-radius:14px;padding:14px 15px;background:#f8fafc;border:1.5px solid #cbd5e1}
+.col h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.col p,.col li{font-size:13.8px;line-height:1.55}
+.col p{margin:0}.col ul{margin:0;padding-left:17px}.col li{margin:4px 0}
+.col.simple{background:#f0fdf4;border-color:#86c69a}.col.simple h4{color:var(--field)}
+.col.xi{background:#fffbeb;border-color:#e8c97a}.col.xi h4{color:#92400e}
+.col.xii{background:#eff6ff;border-color:#93c5fd}.col.xii h4{color:#1e40af}
+.col code,.viva code{background:var(--ink);color:#fde68a;border-radius:6px;padding:1px 7px;font-family:"JetBrains Mono",monospace;font-size:12px}
+.viva{margin-top:14px;background:#0f2417;color:#d1fae5;border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.6}
+.viva b{color:#fcd34d;text-transform:uppercase;font-size:12px;letter-spacing:.06em;display:block;margin-bottom:4px}
+/* table */
+.twrap{overflow:auto;border:2.5px solid var(--ink);border-radius:16px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th{background:var(--field);color:#fff;text-align:left;padding:11px 13px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td{padding:10px 13px;border-top:1.5px solid #dfe8dd;line-height:1.5;vertical-align:top}
+tr:nth-child(even) td{background:#f4faf3}
+td b{color:var(--field)}
+.pill{display:inline-block;font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.xi{background:var(--sunsoft)}.pill.xii{background:#e0e7ff}.pill.bonus{background:#fff;border-style:dashed;color:#7c2d12}
+.script{background:var(--field);color:#ecfdf5;border:3px solid var(--ink);border-radius:22px;padding:22px 26px}
+.script h3{font-family:Fraunces,serif;font-size:26px;margin:0 0 10px;color:#fff}
+.script p{font-size:16px;line-height:1.7;margin:0}
+.script .t{font-family:"JetBrains Mono",monospace;color:#fcd34d;font-size:12px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:3px solid var(--ink);font-size:12.5px;font-weight:700;color:var(--muted)}
+.foot a{color:var(--field)}
+@media(max-width:900px){.answers,.acc-grid{grid-template-columns:1fr}.acc-tags{display:none}.sheet{padding:22px 18px}.sechead h2{font-size:23px}}
+@media(max-width:640px){
+.toolbar{position:static;border-radius:20px;padding:10px 12px;margin:10px 10px 0}
+.toolbar .t{font-size:11px;line-height:1.4}
+.toolbar>span:last-child{width:100%}
+.toolbar .btn{flex:1 1 140px;text-align:center;padding:10px 8px;font-size:12.5px}
+.sheet{margin:10px 0 20px;border-radius:20px;padding:18px 14px 20px}
+.eyebrow{font-size:10.5px;line-height:1.7}
+h1{font-size:34px}
+.lede{font-size:16.5px}
+.flowcard{overflow-x:auto;padding:12px 10px}
+svg.flow{min-width:0}
+.sechead .hint{display:none}
+.acc-btn{padding:13px 12px}
+.acc-body{padding:2px 12px 14px}
+.script{padding:18px 16px}
+.foot{font-size:11.5px}
+}
+@media print{
+body{background:#fff}.toolbar,.acc-tools,.no-print{display:none!important}
+svg.flow{min-width:0!important}.flowcard{overflow:visible!important}
+.sheet{box-shadow:none;border:none;border-radius:0;margin:0;max-width:none;padding:8mm}.sheet:before{display:none}
+.acc{box-shadow:none;break-inside:avoid}.acc-body[hidden]{display:block!important}.chev{display:none}
+.flowcard{box-shadow:none;break-inside:avoid}
+@page{size:A4 portrait;margin:8mm}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="toolbar no-print"><span class="t">Surya-Jal · Flowchart — companion to Chart 1 only</span><span><a class="btn" href="1_chart-paper.html">← Back to Chart 1</a> <button class="btn langbtn" id="langToggle" type="button" aria-pressed="false" title="Switch the whole page between English and Hinglish">🌐 Switch to English</button> <button class="btn primary" onclick="window.print()">⎙ Print Flowchart</button></span></div>
+
+<main class="sheet">
+<div class="eyebrow"><span>CBSE Science Exhibition <span style="color:var(--sun)">●</span> 2026–27</span><span>Surya-Jal · Chart 1 Flowchart</span><span>Class XI–XII Concepts</span></div>
+
+<header class="hero">
+<span class="kicker">One page to understand the whole system — then tap each step below</span>
+<h1>How Surya-Jal <em>actually works</em></h1>
+<p class="lede">Read the flowchart top → bottom. <b>Diamonds (◆) are decisions</b>, boxes are actions, and the green dashed lines are <b>loops</b> — the system checks again and again, all day and all night.</p>
+<div class="answers">
+<div class="ans"><span class="q">Pump kab ON hota hai?</span><p>Soil dry mile → <span>moisture &lt; 35%</span></p></div>
+<div class="ans"><span class="q">Wiper kab chalta hai?</span><p>Panel dusty mile → <span>day-light low / noon</span></p></div>
+<div class="ans"><span class="q">Raat ko??</span><p>Battery stored power → <span>pump chalega</span></p></div>
+</div>
+<p class="note">Ye flowchart sirf <b>Chart 1 (poster)</b> ke 5 steps par bana hai — solar panel, battery, sensors, ESP32 decision, pump + drip, aur dust wiper. No extra folder/topic mixed in.</p>
+</header>
+
+<!-- FLOWCHART -->
+<section class="sec" aria-labelledby="f1">
+<div class="sechead"><span class="num">A</span><h2 id="f1">The perfect flowchart — start here</h2><span class="rule"></span><span class="hint">Print: A4 portrait</span></div>
+<div class="flowcard">
+<svg class="flow" viewBox="0 0 1180 1365" role="img" aria-label="Flowchart: sunlight to solar panel to battery to sensors to ESP32 decisions for pump and wiper, with feedback loops">
+<defs>
+<marker id="arD" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L13 6.5 L0 13Z" fill="#14261b"/></marker>
+<marker id="arG" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L13 6.5 L0 13Z" fill="#16803c"/></marker>
+<marker id="arR" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L13 6.5 L0 13Z" fill="#b42318"/></marker>
+</defs>
+<!-- START -->
+<rect x="425" y="18" width="330" height="58" rx="29" fill="#14532d" stroke="#14261b" stroke-width="4"/>
+<text x="590" y="55" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">START · Morning Sunlight ☀</text>
+<path d="M590 76 V98" stroke="#14261b" stroke-width="5" marker-end="url(#arD)"/>
+<!-- 1 PANEL -->
+<rect x="390" y="102" width="400" height="92" rx="18" fill="#ffffff" stroke="#14261b" stroke-width="4"/>
+<text x="590" y="140" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">1 · SOLAR PANEL</text>
+<text x="590" y="168" text-anchor="middle" font-size="17" fill="#334155">Sunlight → 12V electricity (DC)</text>
+<path d="M590 194 V216" stroke="#14261b" stroke-width="5" marker-end="url(#arD)"/>
+<!-- 2 BATTERY -->
+<rect x="390" y="220" width="400" height="92" rx="18" fill="#e8f3fe" stroke="#14261b" stroke-width="4"/>
+<text x="590" y="258" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">2 · CONTROLLER + BATTERY</text>
+<text x="590" y="286" text-anchor="middle" font-size="17" fill="#334155">Store power safely · Fuse protects</text>
+<path d="M590 312 V334" stroke="#14261b" stroke-width="5" marker-end="url(#arD)"/>
+<!-- 3 SENSORS -->
+<rect x="390" y="338" width="400" height="96" rx="18" fill="#ffffff" stroke="#14261b" stroke-width="4"/>
+<text x="590" y="374" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">3 · SENSORS CHECK</text>
+<text x="590" y="400" text-anchor="middle" font-size="16.5" fill="#334155">Soil moisture: dry or wet? · LDR: dusty or clear?</text>
+<path d="M590 434 V452" stroke="#14261b" stroke-width="5" marker-end="url(#arD)"/>
+<!-- DIAMOND 1 soil -->
+<polygon points="590,452 795,532 590,612 390,532" fill="#fef3c7" stroke="#d97706" stroke-width="5"/>
+<text x="590" y="524" text-anchor="middle" font-size="25" font-weight="900" fill="#14261b">Is soil DRY?</text>
+<text x="590" y="552" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">moisture &lt; 35% ?</text>
+<!-- YES pump -->
+<path d="M390 532 H225 V622" stroke="#16803c" stroke-width="6" fill="none" marker-end="url(#arG)"/>
+<rect x="272" y="502" width="62" height="30" rx="15" fill="#16803c"/><text x="303" y="523" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">YES</text>
+<rect x="55" y="626" width="340" height="96" rx="18" fill="#dbeafe" stroke="#14261b" stroke-width="4"/>
+<text x="225" y="662" text-anchor="middle" font-size="21" font-weight="900" fill="#14532d">4A · PUMP ON</text>
+<text x="225" y="688" text-anchor="middle" font-size="16" fill="#334155">Tank → Pump → Drip pipes</text>
+<text x="225" y="710" text-anchor="middle" font-size="16" fill="#334155">Drops reach plant roots</text>
+<path d="M225 722 V744" stroke="#14261b" stroke-width="5" marker-end="url(#arD)"/>
+<rect x="55" y="748" width="340" height="84" rx="18" fill="#dcfce7" stroke="#14532d" stroke-width="4"/>
+<text x="225" y="784" text-anchor="middle" font-size="20" font-weight="900" fill="#14532d">PLANTS GET WATER</text>
+<text x="225" y="810" text-anchor="middle" font-size="16" fill="#334155">Soil moisture starts rising</text>
+<!-- NO off -->
+<path d="M795 532 H955 V622" stroke="#64748b" stroke-width="6" fill="none" marker-end="url(#arD)"/>
+<rect x="848" y="502" width="56" height="30" rx="15" fill="#475569"/><text x="876" y="523" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">NO</text>
+<rect x="815" y="626" width="340" height="96" rx="18" fill="#f1f5f9" stroke="#14261b" stroke-width="4"/>
+<text x="985" y="662" text-anchor="middle" font-size="21" font-weight="900" fill="#14532d">4B · PUMP OFF</text>
+<text x="985" y="688" text-anchor="middle" font-size="16" fill="#334155">Soil wet — no watering needed</text>
+<text x="985" y="710" text-anchor="middle" font-size="16" fill="#334155">Wait · sensors will check again</text>
+<!-- converge to diamond2 -->
+<path d="M225 832 V886 H590 M985 722 V886 H590" stroke="#14261b" stroke-width="4" fill="none"/>
+<path d="M590 886 V906" stroke="#14261b" stroke-width="5" marker-end="url(#arD)"/>
+<!-- DIAMOND 2 dust -->
+<polygon points="590,906 795,986 590,1066 390,986" fill="#fef3c7" stroke="#d97706" stroke-width="5"/>
+<text x="590" y="978" text-anchor="middle" font-size="25" font-weight="900" fill="#14261b">Is panel DUSTY?</text>
+<text x="590" y="1006" text-anchor="middle" font-size="16.5" font-weight="700" fill="#92400e">day-light low? / noon?</text>
+<!-- YES wiper (right) -->
+<path d="M795 986 H955 V1062" stroke="#b42318" stroke-width="6" fill="none" marker-end="url(#arR)"/>
+<rect x="848" y="956" width="62" height="30" rx="15" fill="#b42318"/><text x="879" y="977" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">YES</text>
+<rect x="815" y="1066" width="340" height="96" rx="18" fill="#fee2e2" stroke="#14261b" stroke-width="4"/>
+<text x="985" y="1102" text-anchor="middle" font-size="21" font-weight="900" fill="#7a271a">5A · WIPER ON</text>
+<text x="985" y="1128" text-anchor="middle" font-size="16" fill="#334155">Servo sweeps soft foam blade</text>
+<text x="985" y="1150" text-anchor="middle" font-size="16" fill="#334155">Clean panel → more sunlight in</text>
+<!-- NO clean (left) -->
+<path d="M390 986 H225 V1062" stroke="#64748b" stroke-width="6" fill="none" marker-end="url(#arD)"/>
+<rect x="196" y="956" width="56" height="30" rx="15" fill="#475569"/><text x="224" y="977" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">NO</text>
+<rect x="55" y="1066" width="340" height="96" rx="18" fill="#f1f5f9" stroke="#14261b" stroke-width="4"/>
+<text x="225" y="1102" text-anchor="middle" font-size="21" font-weight="900" fill="#14532d">5B · NO WIPE NEEDED</text>
+<text x="225" y="1128" text-anchor="middle" font-size="16" fill="#334155">Panel is clean — keep charging</text>
+<text x="225" y="1150" text-anchor="middle" font-size="16" fill="#334155">No power wasted on wiping</text>
+<!-- converge END -->
+<path d="M225 1162 V1212 H590 M985 1162 V1212 H590" stroke="#14261b" stroke-width="4" fill="none"/>
+<path d="M590 1212 V1232" stroke="#14261b" stroke-width="5" marker-end="url(#arD)"/>
+<rect x="350" y="1236" width="480" height="64" rx="32" fill="#14532d" stroke="#14261b" stroke-width="4"/>
+<text x="590" y="1276" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">SYSTEM REPEATS · Day &amp; Night ↺</text>
+<text x="590" y="1332" text-anchor="middle" font-size="17" font-weight="700" fill="#5b6b60">Two loops run together: ① soil-moisture loop (water) &nbsp; ② clean-panel loop (power)</text>
+<!-- LOOPS -->
+<path d="M55 790 H30 V386 H386" stroke="#16803c" stroke-width="4.5" stroke-dasharray="11 8" fill="none" marker-end="url(#arG)"/>
+<text x="22" y="590" text-anchor="middle" font-size="15" font-weight="900" fill="#16803c" transform="rotate(-90 22 590)">FEEDBACK · sensor checks again</text>
+<path d="M1155 1114 H1164 V148 H796" stroke="#d97706" stroke-width="4.5" stroke-dasharray="11 8" fill="none" marker-end="url(#arD)"/>
+<text x="1140" y="640" text-anchor="middle" font-size="15" font-weight="900" fill="#92400e" transform="rotate(-90 1140 640)">CLEAN PANEL → MORE POWER → STEP 1</text>
+</svg>
+<div class="flowkey"><span class="k-process">▭ Box = kaam hota hai (action)</span><span class="k-dec">◆ Diamond = sawal (decision)</span><span class="k-loop">┄ Dashed = loop / feedback</span></div>
+</div>
+</section>
+
+<!-- ACCORDION -->
+<section class="sec" aria-labelledby="f2">
+<div class="sechead"><span class="num">B</span><h2 id="f2">Step-by-step samjho — tap karo</h2><span class="rule"></span><span class="hint">Har step: simple kahani + Class XI + XII concept</span></div>
+<div class="acc-tools no-print"><button class="btn" id="expandAll" type="button">Expand all ▾</button><button class="btn" id="collapseAll" type="button">Collapse all ▴</button></div>
+
+<!-- 1 -->
+<article class="acc open">
+<button class="acc-btn" type="button" aria-expanded="true" aria-controls="acc1"><span class="acc-num">1</span><span class="acc-title"><b>Sunlight → Solar Panel</b><small>Light becomes electricity — the system’s power factory</small></span><span class="acc-tags"><span class="atag">XI Physics</span><span class="atag xii">XII Physics</span></span><span class="chev">⌄</span></button>
+<div class="acc-body" id="acc1">
+<div class="acc-grid">
+<div class="col simple"><h4>🔍 Simple me — kya hota hai?</h4><p>Panel tilted ~30° sun ki taraf rakha hai taaki zyada sunlight mile. Panel ke andar silicon cells hote hain — sunlight padte hi electrons hilne lagte hain aur wire me <b>current (12V DC)</b> behta hai. Dhoop jitni tez, power utni zyada.</p></div>
+<div class="col xi"><h4>Class 11 · Physics</h4><ul><li><b>Work, Energy &amp; Power:</b> energy kabhi khatm nahi hoti, sirf form badalti hai — Light energy → Electrical energy.</li><li>Panel thoda garam bhi hota hai, matlab kuch energy <b>heat loss</b> me jati hai (efficiency 100% nahi hoti).</li></ul></div>
+<div class="col xii"><h4>Class 12 · Physics</h4><ul><li><b>Semiconductor p–n junction:</b> junction ke andar electric field electron–hole pairs ko alag karta hai — yahi separated electrons current banate hain. (Solar cell isi junction ka application hai.)</li><li><b>Dual Nature:</b> light ko photons (energy packets) ki tarah socho, <code>E = hf</code> — photon ki energy electron ko “kick” deti hai.</li></ul></div>
+</div>
+<div class="viva"><b>🎤 Judge poochhe: “Solar cell me current kyun banta hai?”</b>“Photon silicon ke electron ko energy deta hai; p–n junction ka internal electric field electron ko ek side aur hole ko dusri side bhej deta hai — is alag hone se wire me DC current flow hota hai.”</div>
+</div></article>
+
+<!-- 2 -->
+<article class="acc">
+<button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc2"><span class="acc-num">2</span><span class="acc-title"><b>Controller + Battery — power bachao (store karo)</b><small>Din ki dhoop, raat ki bijli — system rukta nahi</small></span><span class="acc-tags"><span class="atag">XI Physics</span><span class="atag xii">XII Chem + Phy</span></span><span class="chev">⌄</span></button>
+<div class="acc-body" id="acc2" hidden>
+<div class="acc-grid">
+<div class="col simple"><h4>🔍 Simple me</h4><p>Panel se aayi power seedha use karne ke bajaye <b>battery me store</b> karte hain. <b>Charge controller</b> battery ko overcharge hone se rokta hai, aur <b>5A fuse</b> short-circuit par wire garam hokar melt ho jata hai — taaki board jalne se bache. Isi stored power se shaam/raat me pump chalta hai.</p></div>
+<div class="col xi"><h4>Class 11 · Physics</h4><ul><li><b>Energy storage:</b> battery ki capacity <code>Energy ≈ Voltage × Ah</code> se samjhi jati hai. Humari demo battery: 12V × 7Ah ≈ <b>84 Wh</b> nominal.</li><li>Measurement (Units): multimeter se voltage check karke charging confirm hoti hai.</li></ul></div>
+<div class="col xii"><h4>Class 12 · Chem + Physics</h4><ul><li><b>Chemistry — Electrochemistry:</b> lead-acid battery reversible hai. Discharge: <code>Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</code>; charging me reaction ulta chalti hai. 6 cells × ~2V ≈ 12V.</li><li><b>Physics — Current Electricity:</b> fuse <b>heating effect</b> par kaam karta hai (<code>H = I²Rt</code>) — zyada current = zyada heat = fuse melt = circuit safe.</li></ul></div>
+</div>
+<div class="viva"><b>🎤 Judge poochhe: “Panel seedha battery se kyun nahi?”</b>“Bina controller ke overcharging se battery garam hokar kharab ho sakti hai. Controller voltage/current limit karta hai, aur fuse short-circuit se bachata hai.”</div>
+</div></article>
+
+<!-- 3 -->
+<article class="acc">
+<button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc3"><span class="acc-num">3</span><span class="acc-title"><b>Sensors — mitti aur roshni ki jaan-pehchan</b><small>System “aankh” aur “ungli” se soil ko feel karta hai</small></span><span class="acc-tags"><span class="atag">XI Phy · Bio</span><span class="atag xii">XII Phy · Chem</span></span><span class="chev">⌄</span></button>
+<div class="acc-body" id="acc3" hidden>
+<div class="acc-grid">
+<div class="col simple"><h4>🔍 Simple me</h4><p><b>Moisture sensor</b> mitti me dala hota hai. Geeli mitti me paani zyada hota hai isliye electric signal asani se guzarta hai; sukhi mitti me signal kamzor padta hai. Sensor isi farak ko <b>0% (dry) – 100% (wet)</b> me badal deta hai. <b>LDR</b> dusra sensor hai jo light measure karta hai — panel par dhoop kam mile matlab dust/shade ka doubt.</p></div>
+<div class="col xi"><h4>Class 11 · Physics + Bio</h4><ul><li><b>Physics — Measurement:</b> sensor ki reading ko pehle calibrate karte hain (sukhi mitti = low, geeli = high), tabhi % sahi banta hai.</li><li><b>Biology — Photosynthesis:</b> paudha paani ko raw material ki tarah use karta hai; din me mitti sukhti hai isliye nami regular check karni padti hai.</li></ul></div>
+<div class="col xii"><h4>Class 12 · Physics + Chem</h4><ul><li><b>Physics — Resistance &amp; Ohm’s law (<code>V = IR</code>):</b> nami badli → resistance/conductance badla → voltage reading badli.</li><li><b>Chemistry — Solutions/Electrochemistry:</b> soil-water ek solution hai jisme dissolved salts ions hote hain; ions ki wajah se conduction hota hai.</li><li><b>LDR = photoconductivity:</b> light padte hi semiconductor me zyada charge carriers bante hain, resistance gir jata hai.</li></ul></div>
+</div>
+<div class="viva"><b>🎤 Judge poochhe: “Sensor geeli/sukhi mitti kaise pehchanta hai?”</b>“Paani + dissolved ions current ko asani se guzarne dete hain. Sukhi mitti me rasta mushkil hota hai. Sensor isi resistance change ko voltage me padhkar % me convert karta hai.”</div>
+</div></article>
+
+<!-- 4 -->
+<article class="acc">
+<button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc4"><span class="acc-num">4</span><span class="acc-title"><b>ESP32 — dimaag jo decision leta hai</b><small>Do sawal, do jawab — bilkul flowchart ke diamonds ki tarah</small></span><span class="acc-tags"><span class="atag">XI CS</span><span class="atag xii">XII Phy*</span><span class="atag bonus">Bonus</span></span><span class="chev">⌄</span></button>
+<div class="acc-body" id="acc4" hidden>
+<div class="acc-grid">
+<div class="col simple"><h4>🔍 Simple me — logic</h4><p>ESP32 har kuch seconds me sensors ki readings leta hai aur <b>rule</b> lagata hai:</p><ul><li>Moisture <code>&lt; 35%</code> → <b>Pump ON</b></li><li>Moisture <code>&gt; 65%</code> → <b>Pump OFF</b></li><li>35–65% ke beech → <b>pichla state rakho</b> (ye band hi genius hai!)</li><li>Dusty / noon ho aur panel ganda mile → <b>Wiper ON</b></li></ul></div>
+<div class="col xi"><h4>Class 11 · Computer Science</h4><ul><li><b>Algorithm + if–else:</b> “agar dry to pump chalo, warna ruko” — ye exact flowchart wala diamond hi code me likha hota hai.</li><li><b>Loops:</b> <code>while(true)</code> type loop reading → decision → action ko baar-baar repeat karta hai. Isi liye system automatic hai.</li></ul></div>
+<div class="col xii"><h4>Class 12 · Physics*</h4><ul><li><b>Analog → Digital (ADC):</b> sensor ka analog voltage ESP32 ke andar digital number me badalta hai, phir % niklta hai.</li><li><b>Digital logic idea*:</b> AND/OR jaise decisions software me hote hain — hardware gates ki jagah ESP32 code. (Physics ke logic-gates topic ka idea, CS application.)</li></ul></div>
+</div>
+<div class="viva"><b>🎤 Judge poochhe: “35% aur 65% do number kyun? Ek 50% kyun nahi?”</b>“Ek hi number par reading 49–51% hoti to pump har second ON–OFF hota (relay kharab hota). 35–65% ka <b>hysteresis band</b> pump ko stable rakhta hai — ye professional control systems ki trick hai.”</div>
+</div></article>
+
+<!-- 5 -->
+<article class="acc">
+<button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc5"><span class="acc-num">5</span><span class="acc-title"><b>Pump + Tank + Drip — boond boond paudhe ki jad tak</b><small>Flood nahi, sirf jarurat jitna paani</small></span><span class="acc-tags"><span class="atag">XI Physics + Bio</span><span class="atag xii">XII Physics</span></span><span class="chev">⌄</span></button>
+<div class="acc-body" id="acc5" hidden>
+<div class="acc-grid">
+<div class="col simple"><h4>🔍 Simple me</h4><p>Tank (borewell demo) ka paani mini pump utha kar pipes me dhakelti hai. Pipes ke saath chhote-chhote <b>drip emitters</b> hote hain jinse paani boond-boond karke seedha <b>jad (roots)</b> par girta hai. Upar ki mitti poori geeli nahi hoti, isliye paani waste nahi hota.</p></div>
+<div class="col xi"><h4>Class 11 · Physics + Biology</h4><ul><li><b>Physics — Work, Energy, Power &amp; Fluids:</b> motor electrical energy ko mechanical work me badal kar paani ko height (<code>mgh</code>) tak uthata hai; pipe me pressure (<code>P = F/A</code>) paani ko aage dhakelti hai.</li><li><b>Surface tension:</b> chhote hole se boond banti hai — paani ki satah ka tension hi drop ko pakadta hai.</li><li><b>Biology — Photosynthesis:</b> paudha paani use karta hai; jad tak paani pahunchna hi growth ki shuruaat hai.</li></ul></div>
+<div class="col xii"><h4>Class 12 · Physics</h4><ul><li><b>Current Electricity — <code>P = VI</code>:</b> pump motor jitni zyada power legi, utna zyada paani utha payegi; battery sizing isi par depend karta hai.</li></ul></div>
+</div>
+<div class="viva"><b>🎤 Judge poochhe: “Drip flood se behtar kyun hai?”</b>“Flood me poori satah geeli hoti hai — paani hawa me ud jata hai. Drip me sirf jad ke paas nami milti hai, evaporation aur runoff dono kam, aur jadon ko hawa (oxygen) bhi milti rehti hai.”</div>
+</div></article>
+
+<!-- 6 -->
+<article class="acc">
+<button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc6"><span class="acc-num">6</span><span class="acc-title"><b>Dust-Wiper — ganda panel saaf, power wapas</b><small>Servo ghumta hai, foam dust uthata hai</small></span><span class="acc-tags"><span class="atag">XI Physics</span><span class="atag xii">XII Physics</span></span><span class="chev">⌄</span></button>
+<div class="acc-body" id="acc6" hidden>
+<div class="acc-grid">
+<div class="col simple"><h4>🔍 Simple me</h4><p>Panel par jami dust dhoop ko rok deti hai, isliye power gir jati hai. Jab ESP32 ko dust ka signal milta hai (LDR par kam light / noon demo), <b>servo motor</b> apni baanh ghumata hai aur <b>soft foam blade</b> panel par phisal kar dust hata deta hai. Saaf panel = zyada sunlight = zyada charging.</p></div>
+<div class="col xi"><h4>Class 11 · Physics</h4><ul><li><b>Rotational Motion — Torque:</b> servo motor chhota torque laga kar arm ko angle (0°→90°→0°) me ghumata hai — circular motion ka practical use.</li><li><b>Laws of Motion — Friction:</b> foam aur dust ke beech halka friction dust ko utha leta hai; hard brush isliye nahi, kyunki woh glass scratch karke panel ko permanently kamzor kar dega.</li></ul></div>
+<div class="col xii"><h4>Class 12 · Physics</h4><ul><li><b>Semiconductors:</b> dust photons ko cells tak pahunchne se rokta hai → electron–hole pairs kam bante hain → current kam. Wiper condition hata kar wapas normal karta hai.</li></ul></div>
+</div>
+<div class="viva"><b>🎤 Judge poochhe: “Wiper roz kyun nahi chalate?”</b>“Roz chalane se bijli waste aur foam ghisega. Dust ho tabhi saaf karna smart hai — isiliye pehle sensor check karta hai, phir wiper chalta hai.” + Flour-dust demo ka before/after multimeter reading dikhao.</div>
+</div></article>
+
+<!-- 7 -->
+<article class="acc">
+<button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc7"><span class="acc-num">7</span><span class="acc-title"><b>Feedback Loop — system khud ko dubara check karta hai</b><small>Ek baar watering ≠ automatic. Loop = automatic.</small></span><span class="acc-tags"><span class="atag">XI Bio · Phy · CS</span><span class="atag xii">XII Chem*</span><span class="atag bonus">Bonus</span></span><span class="chev">⌄</span></button>
+<div class="acc-body" id="acc7" hidden>
+<div class="acc-grid">
+<div class="col simple"><h4>🔍 Simple me</h4><p>Pump chalne ke baad mitti geeli hoti hai → sensor nayi reading deta hai → ESP32 pump band karta hai. Din me dhoop aur paudhe ki water-loss se mitti phir sukhti hai → loop phir chalta hai. <b>Output (nami) hi agla input ban jata hai</b> — isko feedback kehte hain.</p></div>
+<div class="col xi"><h4>Class 11 · Bio + Physics + CS</h4><ul><li><b>Biology — Photosynthesis setup:</b> din me light me plant active rehta hai aur paani use hota hai, isliye soil dubara dry hoti hai — loop ki wajah yahi hai.</li><li><b>Physics — Thermal/Evaporation:</b> garmi me paani jaldi uddta (evaporate) hai, isliye dopahar ke baad nami tez girti hai.</li><li><b>CS — while loop:</b> check → decide → act → repeat. Yehi automatic system ki paribhasha hai.</li></ul></div>
+<div class="col xii"><h4>Class 12 · Chemistry*</h4><ul><li><b>Solutions — Osmosis idea*:</b> jad ke baal (root hairs) paani ko andar kheenchne ke liye osmosis–type process use karte hain; isiliye paani jad ke paas hona sabse important hai, patti par nahi.</li></ul></div>
+</div>
+<div class="viva"><b>🎤 Judge poochhe: “Ye automatic kaise hai, timer se kyun nahi?”</b>“Timer sirf ghadi dekhta hai, mitti nahi. Humara system sensor se actual nami padhta hai — barish ho jaye to pump khud band, garmi me khud zyada chalega. Isiliye ye feedback control hai, sirf timer nahi.”</div>
+</div></article>
+</section>
+
+<!-- SYLLABUS MAP -->
+<section class="sec" aria-labelledby="f3">
+<div class="sechead"><span class="num">C</span><h2 id="f3">Syllabus quick-map — friends ke liye revision</h2><span class="rule"></span><span class="hint">Ek nazar me pura science</span></div>
+<div class="twrap"><table>
+<tr><th>Concept</th><th>Class · Subject</th><th>Surya-Jal me kahan?</th><th>Yaad rakhne ki trick</th></tr>
+<tr><td><b>p–n junction &amp; photon energy</b></td><td><span class="pill xii">XII Physics</span></td><td>Step 1 panel, Step 6 dust effect</td><td>“Junction = traffic police jo e–h ko alag rakhe”</td></tr>
+<tr><td><b>Energy conversion &amp; power</b></td><td><span class="pill xi">XI Physics</span></td><td>Step 1, 2, 5 (panel → battery → pump)</td><td>Light → Bijli → Chemical → Mechanical</td></tr>
+<tr><td><b>Lead-acid battery (reversible)</b></td><td><span class="pill xii">XII Chemistry</span></td><td>Step 2 storage</td><td>Charge = reaction ulta, discharge = sidha</td></tr>
+<tr><td><b>Ohm’s law, resistance, fuse heating</b></td><td><span class="pill xii">XII Physics</span></td><td>Step 2 fuse, Step 3 sensors</td><td><code>V=IR</code> aur <code>H=I²Rt</code> — sensor + safety dono yahin se</td></tr>
+<tr><td><b>Electrolytic conduction in solutions</b></td><td><span class="pill xii">XII Chemistry</span></td><td>Step 3 soil moisture</td><td>Geeli mitti = ions ka highway</td></tr>
+<tr><td><b>Pressure, surface tension, <code>mgh</code></b></td><td><span class="pill xi">XI Physics</span></td><td>Step 5 pump + drip drops</td><td>“Uthana = mgh, dhakelna = pressure, boond = surface tension”</td></tr>
+<tr><td><b>Torque (rotation) + friction</b></td><td><span class="pill xi">XI Physics</span></td><td>Step 6 servo wiper</td><td>Servo ghumta hai torque se, foam pakadta hai friction se</td></tr>
+<tr><td><b>Photosynthesis &amp; plant water need</b></td><td><span class="pill xi">XI Biology</span></td><td>Step 3, 5, 7 loop</td><td>Din me plant active → paani use → mitti dry → loop repeat</td></tr>
+<tr><td><b>Algorithm, if–else, while loop, ADC</b></td><td><span class="pill xi">XI CS</span> <span class="pill xii">XII Phy*</span></td><td>Step 4 ESP32 decision</td><td>Flowchart ka diamond = code ka <code>if</code></td></tr>
+<tr><td><b>Osmosis at roots</b></td><td><span class="pill bonus">Bonus*</span></td><td>Step 5, 7 jad tak paani</td><td>Paani patti par nahi, jad ke paas chahiye</td></tr>
+</table></div>
+<p class="note">* <b>Honest note for friends:</b> solar-cell application, digital-logic hardware aur osmosis–transport depth current rationalised book me trimmed/deleted topics me jaate hain — lekin exhibition viva ke liye ye concepts bahut kaam ke hain, isliye Bonus tag diya hai. Board exam ke liye apni class ke current chapters hi padhna.</p>
+</section>
+
+<!-- 30 sec script -->
+<section class="sec" aria-labelledby="f4">
+<div class="sechead"><span class="num">D</span><h2 id="f4">30-second viva script — yaad kar lo</h2><span class="rule"></span><span class="hint">Flowchart ko ungli se trace karke bolo</span></div>
+<div class="script"><span class="t">Start ◆ · Sunlight → Panel → Battery → Sensors → Decision → Action → Loop</span>
+<h3>“Sir, system aise kaam karta hai…”</h3>
+<p>“Subah ki dhoop panel par padti hai aur p–n junction se <b>12V bijli</b> banti hai. Controller battery ko safely charge karta hai, fuse short-circuit se bachata hai. <b>Sensors</b> har kuch seconds me mitti ki nami padhte hain. Agar nami <b>35% se neeche</b> hai to ESP32 pump ON karta hai aur tank ka paani drip se jadon tak jata hai; <b>65% se upar</b> pump band. Agar panel par <b>dust</b> hai to servo foam wiper ghumakar panel saaf kar deta hai, jisse charging badh jati hai. <b>Feedback loop</b> se system din-raat khud check karta rehta hai — isiliye paani bachta hai, bijli bill zero hai, aur kisan ko baar-baar dekhna nahi padta.”</p></div>
+</section>
+
+<div class="foot"><span>Flowchart companion to <a href="1_chart-paper.html">Chart 1 (Poster)</a> · Wiring ke liye Chart 2 kholo</span><span>Print: A4 portrait · Accordion print me auto-open ho jayega</span></div>
+</main>
+<script>
+function setAcc(btn,open){
+  const acc=btn.closest('.acc'), body=acc.querySelector('.acc-body');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  body.hidden=!open; acc.classList.toggle('open',open);
+}
+document.querySelectorAll('.acc-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>setAcc(btn,btn.getAttribute('aria-expanded')!=='true'));
+});
+document.getElementById('expandAll').addEventListener('click',()=>document.querySelectorAll('.acc-btn').forEach(b=>setAcc(b,true)));
+document.getElementById('collapseAll').addEventListener('click',()=>document.querySelectorAll('.acc-btn').forEach(b=>setAcc(b,false)));
+</script>
+
+<script>
+(function(){
+  var PAIRS = [["Pump kab ON hota hai?", "When does the pump turn ON?"], ["Soil dry mile → ", "When the soil is dry → "], ["Wiper kab chalta hai?", "When does the wiper run?"], ["Panel dusty mile → ", "When the panel is dusty → "], ["Raat ko??", "At night?"], ["pump chalega", "the pump will run"], ["Ye flowchart sirf ", "This flowchart is based only on the 5 steps of "], [" ke 5 steps par bana hai — solar panel, battery, sensors, ESP32 decision, pump + drip, aur dust wiper. No extra folder/topic mixed in.", " — solar panel, battery, sensors, ESP32 decisions, pump + drip, and dust wiper. No extra folder/topic has been mixed in."], ["Box = kaam hota hai (action)", "Box = an action happens"], ["Diamond = sawal (decision)", "Diamond = a question (decision)"], ["Step-by-step samjho — tap karo", "Understand step by step — tap to open"], ["Har step: simple kahani + Class XI + XII concept", "Every step: a simple story + Class XI + XII concepts"], ["🔍 Simple me — kya hota hai?", "🔍 Simple explanation — what happens?"], ["🔍 Simple me — logic", "🔍 Simple explanation — the logic"], ["🔍 Simple me", "🔍 Simple explanation"], ["🎤 Judge poochhe: ", "🎤 If a judge asks: "], ["Controller + Battery — power bachao (store karo)", "Controller + Battery — store power safely"], ["Din ki dhoop, raat ki bijli — system rukta nahi", "Daytime sunshine, night-time power — the system never stops"], ["Sensors — mitti aur roshni ki jaan-pehchan", "Sensors — identifying soil and light"], ["System “aankh” aur “ungli” se soil ko feel karta hai", "The system “feels” the soil like an eye and a finger"], ["ESP32 — dimaag jo decision leta hai", "ESP32 — the brain that takes decisions"], ["Do sawal, do jawab — bilkul flowchart ke diamonds ki tarah", "Two questions, two answers — just like the flowchart diamonds"], ["Pump + Tank + Drip — boond boond paudhe ki jad tak", "Pump + Tank + Drip — drop by drop to the plant roots"], ["Flood nahi, sirf jarurat jitna paani", "Not flood — only as much water as needed"], ["Dust-Wiper — ganda panel saaf, power wapas", "Dust Wiper — a dirty panel cleaned, power restored"], ["Servo ghumta hai, foam dust uthata hai", "The servo rotates and the foam lifts the dust"], ["Feedback Loop — system khud ko dubara check karta hai", "Feedback Loop — the system checks itself again"], ["Ek baar watering ≠ automatic. Loop = automatic.", "Watering once ≠ automatic. A loop = automatic."], ["Panel tilted ~30° sun ki taraf rakha hai taaki zyada sunlight mile. Panel ke andar silicon cells hote hain — sunlight padte hi electrons hilne lagte hain aur wire me ", "The panel is tilted ~30° towards the sun so it receives more sunlight. Inside the panel there are silicon cells — as soon as sunlight falls on them, electrons start moving and in the wire "], [" behta hai. Dhoop jitni tez, power utni zyada.", " flows. The stronger the sunshine, the more power."], [" energy kabhi khatm nahi hoti, sirf form badalti hai — Light energy → Electrical energy.", " energy is never destroyed, it only changes form — Light energy → Electrical energy."], ["Panel thoda garam bhi hota hai, matlab kuch energy ", "The panel also becomes slightly hot, which means some energy goes to "], [" me jati hai (efficiency 100% nahi hoti).", " (efficiency is not 100%)."], [" junction ke andar electric field electron–hole pairs ko alag karta hai — yahi separated electrons current banate hain. (Solar cell isi junction ka application hai.)", " inside the junction, the electric field separates electron–hole pairs — these separated electrons form the current. (A solar cell is an application of this junction.)"], ["light ko photons (energy packets) ki tarah socho, ", "think of light as photons (energy packets), "], [" — photon ki energy electron ko “kick” deti hai.", " — the photon’s energy gives a “kick” to an electron."], ["Judge poochhe: “Solar cell me current kyun banta hai?”", "If a judge asks: “Why does a solar cell produce current?”"], ["“Photon silicon ke electron ko energy deta hai; p–n junction ka internal electric field electron ko ek side aur hole ko dusri side bhej deta hai — is alag hone se wire me DC current flow hota hai.”", "“A photon gives energy to an electron in silicon; the internal electric field of the p–n junction sends the electron to one side and the hole to the other — this separation makes DC current flow in the wire.”"], ["Panel se aayi power seedha use karne ke bajaye ", "Instead of using the panel’s power directly, we "], ["battery me store", "store it in the battery"], [" karte hain. ", ". "], [" battery ko overcharge hone se rokta hai, aur ", " stops the battery from overcharging, and "], [" short-circuit par wire garam hokar melt ho jata hai — taaki board jalne se bache. Isi stored power se shaam/raat me pump chalta hai.", " melts when a wire overheats during a short circuit — so the board does not burn. This stored power runs the pump in the evening and at night."], [" battery ki capacity ", " a battery’s capacity is understood by "], [" se samjhi jati hai. Humari demo battery: 12V × 7Ah ≈ ", ". Our demo battery: 12V × 7Ah ≈ "], ["Measurement (Units): multimeter se voltage check karke charging confirm hoti hai.", "Measurement (Units): checking the voltage with a multimeter confirms charging."], [" lead-acid battery reversible hai. Discharge: ", " a lead-acid battery is reversible. Discharge: "], ["; charging me reaction ulta chalti hai. 6 cells × ~2V ≈ 12V.", "; during charging the reaction runs in reverse. 6 cells × ~2V ≈ 12V."], [" par kaam karta hai (", " works on this principle ("], [") — zyada current = zyada heat = fuse melt = circuit safe.", ") — more current = more heat = fuse melts = circuit safe."], ["Judge poochhe: “Panel seedha battery se kyun nahi?”", "If a judge asks: “Why not connect the panel directly to the battery?”"], ["“Bina controller ke overcharging se battery garam hokar kharab ho sakti hai. Controller voltage/current limit karta hai, aur fuse short-circuit se bachata hai.”", "“Without a controller, overcharging can heat and damage the battery. The controller limits voltage/current, and the fuse protects against short circuits.”"], [" mitti me dala hota hai. Geeli mitti me paani zyada hota hai isliye electric signal asani se guzarta hai; sukhi mitti me signal kamzor padta hai. Sensor isi farak ko ", " is placed in the soil. Wet soil has more water, so the electric signal passes easily; in dry soil the signal becomes weak. The sensor converts this difference into "], [" me badal deta hai. ", ". "], [" dusra sensor hai jo light measure karta hai — panel par dhoop kam mile matlab dust/shade ka doubt.", " is another sensor that measures light — less sunlight on the panel means a doubt of dust/shade."], [" sensor ki reading ko pehle calibrate karte hain (sukhi mitti = low, geeli = high), tabhi % sahi banta hai.", " the sensor reading is first calibrated (dry soil = low, wet soil = high), only then the % is correct."], [" paudha paani ko raw material ki tarah use karta hai; din me mitti sukhti hai isliye nami regular check karni padti hai.", " the plant uses water as a raw material; during the day the soil dries, so moisture must be checked regularly."], [" nami badli → resistance/conductance badla → voltage reading badli.", " moisture changes → resistance/conductance changes → voltage reading changes."], [" soil-water ek solution hai jisme dissolved salts ions hote hain; ions ki wajah se conduction hota hai.", " soil water is a solution containing dissolved salt ions; conduction happens because of these ions."], [" light padte hi semiconductor me zyada charge carriers bante hain, resistance gir jata hai.", " as soon as light falls, more charge carriers are created in the semiconductor, and resistance falls."], ["Judge poochhe: “Sensor geeli/sukhi mitti kaise pehchanta hai?”", "If a judge asks: “How does the sensor distinguish wet/dry soil?”"], ["“Paani + dissolved ions current ko asani se guzarne dete hain. Sukhi mitti me rasta mushkil hota hai. Sensor isi resistance change ko voltage me padhkar % me convert karta hai.”", "“Water + dissolved ions let current pass easily. In dry soil the path is difficult. The sensor reads this resistance change as voltage and converts it to %.”"], ["ESP32 har kuch seconds me sensors ki readings leta hai aur ", "Every few seconds the ESP32 reads the sensors and applies a "], ["35–65% ke beech → ", "Between 35–65% → "], ["pichla state rakho", "keep the previous state"], [" (ye band hi genius hai!)", " (this band itself is the genius part!)"], ["Dusty / noon ho aur panel ganda mile → ", "If it is dusty/noon and the panel is dirty → "], [" “agar dry to pump chalo, warna ruko” — ye exact flowchart wala diamond hi code me likha hota hai.", " “if dry, start the pump, otherwise stop” — this exact flowchart diamond is what is written in code."], [" type loop reading → decision → action ko baar-baar repeat karta hai. Isi liye system automatic hai.", " type loop repeats reading → decision → action again and again. That is why the system is automatic."], [" sensor ka analog voltage ESP32 ke andar digital number me badalta hai, phir % niklta hai.", " the sensor’s analog voltage is converted inside the ESP32 into a digital number, then the % is calculated."], [" AND/OR jaise decisions software me hote hain — hardware gates ki jagah ESP32 code. (Physics ke logic-gates topic ka idea, CS application.)", " decisions like AND/OR happen in software — ESP32 code instead of hardware gates. (An idea from the Physics logic-gates topic, applied in CS.)"], ["Judge poochhe: “35% aur 65% do number kyun? Ek 50% kyun nahi?”", "If a judge asks: “Why two numbers, 35% and 65%? Why not one 50%?”"], ["“Ek hi number par reading 49–51% hoti to pump har second ON–OFF hota (relay kharab hota). 35–65% ka ", "“With a single number, if the reading hovered at 49–51%, the pump would switch ON–OFF every second (damaging the relay). The 35–65% "], [" pump ko stable rakhta hai — ye professional control systems ki trick hai.”", " keeps the pump stable — this is the trick used in professional control systems.”"], ["Tank (borewell demo) ka paani mini pump utha kar pipes me dhakelti hai. Pipes ke saath chhote-chhote ", "The mini pump lifts water from the tank (borewell demo) and pushes it into the pipes. Small "], [" hote hain jinse paani boond-boond karke seedha ", " are fitted, from which water falls drop by drop directly "], [" par girta hai. Upar ki mitti poori geeli nahi hoti, isliye paani waste nahi hota.", ". The top soil does not become fully wet, so water is not wasted."], ["motor electrical energy ko mechanical work me badal kar paani ko height (", "the motor converts electrical energy into mechanical work and lifts water to a height ("], [") tak uthata hai; pipe me pressure (", "); pressure in the pipe ("], [") paani ko aage dhakelti hai.", ") pushes the water forward."], [" chhote hole se boond banti hai — paani ki satah ka tension hi drop ko pakadta hai.", " a drop forms from a small hole — the tension at the water surface holds the drop together."], [" paudha paani use karta hai; jad tak paani pahunchna hi growth ki shuruaat hai.", " the plant uses water; water reaching the roots is the beginning of growth."], [" pump motor jitni zyada power legi, utna zyada paani utha payegi; battery sizing isi par depend karta hai.", " the more power the pump motor draws, the more water it can lift; battery sizing depends on this."], ["Judge poochhe: “Drip flood se behtar kyun hai?”", "If a judge asks: “Why is drip better than flood?”"], ["“Flood me poori satah geeli hoti hai — paani hawa me ud jata hai. Drip me sirf jad ke paas nami milti hai, evaporation aur runoff dono kam, aur jadon ko hawa (oxygen) bhi milti rehti hai.”", "“In flood irrigation the whole surface becomes wet — water evaporates into the air. In drip, moisture reaches only near the roots, so evaporation and runoff are both low, and roots keep getting air (oxygen).”"], ["Panel par jami dust dhoop ko rok deti hai, isliye power gir jati hai. Jab ESP32 ko dust ka signal milta hai (LDR par kam light / noon demo), ", "Dust settled on the panel blocks sunlight, so power falls. When the ESP32 gets a dust signal (low light on LDR / noon demo), "], [" apni baanh ghumata hai aur ", " rotates its arm and the "], [" panel par phisal kar dust hata deta hai. Saaf panel = zyada sunlight = zyada charging.", " slides over the panel and removes the dust. Clean panel = more sunlight = more charging."], [" servo motor chhota torque laga kar arm ko angle (0°→90°→0°) me ghumata hai — circular motion ka practical use.", " the servo motor applies a small torque to rotate the arm through an angle (0°→90°→0°) — a practical use of circular motion."], [" foam aur dust ke beech halka friction dust ko utha leta hai; hard brush isliye nahi, kyunki woh glass scratch karke panel ko permanently kamzor kar dega.", " light friction between foam and dust lifts the dust; a hard brush is avoided because it would scratch the glass and permanently weaken the panel."], [" dust photons ko cells tak pahunchne se rokta hai → electron–hole pairs kam bante hain → current kam. Wiper condition hata kar wapas normal karta hai.", " dust stops photons from reaching the cells → fewer electron–hole pairs are formed → current falls. The wiper removes this condition and restores normality."], ["Judge poochhe: “Wiper roz kyun nahi chalate?”", "If a judge asks: “Why not run the wiper daily?”"], ["“Roz chalane se bijli waste aur foam ghisega. Dust ho tabhi saaf karna smart hai — isiliye pehle sensor check karta hai, phir wiper chalta hai.” + Flour-dust demo ka before/after multimeter reading dikhao.", "“Running it daily would waste electricity and wear the foam. Cleaning only when there is dust is smart — that is why the sensor checks first, then the wiper runs.” + Show the before/after multimeter readings of the flour-dust demo."], ["Pump chalne ke baad mitti geeli hoti hai → sensor nayi reading deta hai → ESP32 pump band karta hai. Din me dhoop aur paudhe ki water-loss se mitti phir sukhti hai → loop phir chalta hai. ", "After the pump runs, the soil becomes wet → the sensor gives a new reading → the ESP32 stops the pump. During the day, sunshine and the plant’s water loss dry the soil again → the loop runs again. "], ["Output (nami) hi agla input ban jata hai", "The output (moisture) itself becomes the next input"], [" — isko feedback kehte hain.", " — this is called feedback."], [" din me light me plant active rehta hai aur paani use hota hai, isliye soil dubara dry hoti hai — loop ki wajah yahi hai.", " during the day the plant stays active in light and uses water, so the soil becomes dry again — this is the reason for the loop."], [" garmi me paani jaldi uddta (evaporate) hai, isliye dopahar ke baad nami tez girti hai.", " in heat, water evaporates quickly, so moisture falls rapidly after noon."], [" check → decide → act → repeat. Yehi automatic system ki paribhasha hai.", " check → decide → act → repeat. This is the definition of an automatic system."], [" jad ke baal (root hairs) paani ko andar kheenchne ke liye osmosis–type process use karte hain; isiliye paani jad ke paas hona sabse important hai, patti par nahi.", " root hairs use an osmosis-type process to draw water in; that is why water near the roots is most important, not on the leaves."], ["Judge poochhe: “Ye automatic kaise hai, timer se kyun nahi?”", "If a judge asks: “How is this automatic? Why not just a timer?”"], ["“Timer sirf ghadi dekhta hai, mitti nahi. Humara system sensor se actual nami padhta hai — barish ho jaye to pump khud band, garmi me khud zyada chalega. Isiliye ye feedback control hai, sirf timer nahi.”", "“A timer only looks at the clock, not the soil. Our system reads the actual moisture from sensors — if it rains the pump stops by itself, in heat it runs more. That is why this is feedback control, not just a timer.”"], ["Syllabus quick-map — friends ke liye revision", "Syllabus quick-map — revision for friends"], ["Ek nazar me pura science", "The whole science at a glance"], ["Surya-Jal me kahan?", "Where in Surya-Jal?"], ["Yaad rakhne ki trick", "Trick to remember"], ["“Junction = traffic police jo e–h ko alag rakhe”", "“Junction = traffic police that keeps e–h separated”"], ["Light → Bijli → Chemical → Mechanical", "Light → Electricity → Chemical → Mechanical"], ["Charge = reaction ulta, discharge = sidha", "Charge = reverse reaction, discharge = forward reaction"], [" aur ", " and "], [" — sensor + safety dono yahin se", " — both sensor and safety come from here"], ["Geeli mitti = ions ka highway", "Wet soil = a highway for ions"], ["“Uthana = mgh, dhakelna = pressure, boond = surface tension”", "“Lifting = mgh, pushing = pressure, drop = surface tension”"], ["Servo ghumta hai torque se, foam pakadta hai friction se", "The servo rotates by torque, the foam grips by friction"], ["Din me plant active → paani use → mitti dry → loop repeat", "By day the plant is active → uses water → soil dries → loop repeats"], ["Flowchart ka diamond = code ka ", "Flowchart diamond = code’s "], ["Paani patti par nahi, jad ke paas chahiye", "Water is needed at the roots, not on the leaves"], [" solar-cell application, digital-logic hardware aur osmosis–transport depth current rationalised book me trimmed/deleted topics me jaate hain — lekin exhibition viva ke liye ye concepts bahut kaam ke hain, isliye Bonus tag diya hai. Board exam ke liye apni class ke current chapters hi padhna.", " solar-cell applications, digital-logic hardware and osmosis–transport depth are trimmed/deleted topics in the current rationalised book — but these concepts are very useful for exhibition viva, so they carry a Bonus tag. For board exams, study only your class’s current chapters."], ["30-second viva script — yaad kar lo", "30-second viva script — memorise this"], ["Flowchart ko ungli se trace karke bolo", "Trace the flowchart with your finger and say it"], ["“Sir, system aise kaam karta hai…”", "“Sir, the system works like this…”"], ["“Subah ki dhoop panel par padti hai aur p–n junction se ", "“Morning sunlight falls on the panel and the p–n junction produces "], ["12V bijli", "12V electricity"], [" banti hai. Controller battery ko safely charge karta hai, fuse short-circuit se bachata hai. ", ". The controller charges the battery safely, and the fuse protects against short circuits. "], [" har kuch seconds me mitti ki nami padhte hain. Agar nami ", " read the soil moisture every few seconds. If moisture is "], ["35% se neeche", "below 35%"], [" hai to ESP32 pump ON karta hai aur tank ka paani drip se jadon tak jata hai; ", ", the ESP32 turns the pump ON and tank water reaches the roots through the drip; "], ["65% se upar", "above 65%"], [" pump band. Agar panel par ", " the pump stops. If there is "], [" hai to servo foam wiper ghumakar panel saaf kar deta hai, jisse charging badh jati hai. ", " on the panel, the servo foam wiper rotates and cleans the panel, increasing charging. "], [" se system din-raat khud check karta rehta hai — isiliye paani bachta hai, bijli bill zero hai, aur kisan ko baar-baar dekhna nahi padta.”", " keeps the system checking itself day and night — so water is saved, the electricity bill is zero, and the farmer does not have to check again and again.”"], [" · Wiring ke liye Chart 2 kholo", " · Open Chart 2 for wiring"], ["Print: A4 portrait · Accordion print me auto-open ho jayega", "Print: A4 portrait · Accordions auto-open in print"], ["Step 5, 7 jad tak paani", "Step 5, 7 — water to the roots"], [" lagata hai:", ":"], ["jad (roots)", "at the roots"]];
+  PAIRS.sort(function(a,b){return b[0].length-a[0].length;});
+  var nodes=[];
+  function collect(){
+    nodes=[];
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
+      var tag=p.tagName; if(tag==='SCRIPT'||tag==='STYLE') return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest('#langToggle')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    var cur; while(cur=w.nextNode()){cur._orig=cur.nodeValue; nodes.push(cur);}
+  }
+  function apply(en){
+    nodes.forEach(function(n){
+      var txt=n._orig;
+      if(en){for(var i=0;i<PAIRS.length;i++){var h=PAIRS[i][0]; if(txt.indexOf(h)!==-1) txt=txt.split(h).join(PAIRS[i][1]);}}
+      n.nodeValue=txt;
+    });
+  }
+  var btn=document.getElementById('langToggle'); if(!btn) return;
+  collect();
+  var en=false;
+  try{en=localStorage.getItem('suryaFlowLang')==='en';}catch(e){}
+  function render(){
+    apply(en);
+    btn.setAttribute('aria-pressed',en?'true':'false');
+    btn.textContent=en?'\uD83C\uDF10 Hinglish me dekho':'\uD83C\uDF10 Switch to English';
+    document.documentElement.lang=en?'en':'hi-Latn';
+    try{localStorage.setItem('suryaFlowLang',en?'en':'hi');}catch(e){}
+  }
+  if(en) render();
+  btn.addEventListener('click',function(){en=!en; render();});
+})();
+</script>
+
+</body></html>

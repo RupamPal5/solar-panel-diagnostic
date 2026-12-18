@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya-Jal — Chart Paper | CBSE Science Exhibition 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--paper:#fffbf2;--ink:#14261b;--field:#14532d;--leaf:#16803c;--sun:#d97706;--sunsoft:#fef3c7;
+--sky:#e8f3fe;--line:#ddd3bd;--red:#b42318;--muted:#5b6b60;--radius:18px;
+--shadow:0 1px 2px rgba(20,38,27,.06),0 12px 32px rgba(20,38,27,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9e4d6;background-image:radial-gradient(rgba(20,83,45,.14) 1px,transparent 1px);background-size:24px 24px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+/* toolbar (screen only) */
+.toolbar{max-width:1240px;margin:16px auto 0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar .t{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--field)}
+.toolbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn.primary{background:var(--field);color:#fff}
+/* sheet */
+.sheet{max-width:1240px;margin:14px auto 28px;background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:0 24px 60px rgba(20,38,27,.22);padding:30px 34px 26px;position:relative;overflow:hidden}
+.sheet:before{content:"";position:absolute;inset:10px;border:1.5px dashed #14532d33;border-radius:18px;pointer-events:none}
+/* masthead */
+.eyebrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--field);border-bottom:3px solid var(--ink);padding-bottom:10px}
+.eyebrow .dot{color:var(--sun)}
+.mast{display:grid;grid-template-columns:7fr 5fr;gap:26px;padding:22px 0 4px;align-items:start}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--sunsoft);border:2px solid var(--sun);color:#92400e;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(44px,6vw,76px);line-height:.95;margin:12px 0 8px;letter-spacing:-.02em;color:var(--field)}
+h1 em{font-style:normal;color:var(--sun)}
+.lede{font-size:20px;line-height:1.4;font-weight:600;margin:0;max-width:34ch}
+.lede b{color:var(--field)}
+.fillrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:13.5px;color:var(--muted)}
+.fillrow b{color:var(--ink);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.blank{display:inline-block;min-width:150px;border-bottom:2.5px dotted var(--sun);color:transparent}
+.blank.sm{min-width:56px}.blank.lg{min-width:210px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 12px 10px;box-shadow:4px 4px 0 #14532d22}
+.stat .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:20px;color:var(--field);line-height:1}
+.stat .l{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.35;text-transform:uppercase;letter-spacing:.05em}
+.herofig{margin:0;position:relative}
+.herofig img{width:100%;height:340px;object-fit:cover;display:block;border:3px solid var(--ink);border-radius:20px;background:#dbeafe}
+.herofig figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:700;line-height:1.4;box-shadow:4px 4px 0 #00000022}
+.herofig figcaption span{color:var(--sun);font-family:"JetBrains Mono",monospace}
+/* sections */
+.sec{margin-top:28px}
+.sechead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{width:42px;height:42px;flex:none;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--sun)}
+.sechead h2{font-family:Fraunces,Georgia,serif;font-size:27px;margin:0;color:var(--field);letter-spacing:-.01em}
+.sechead .rule{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--field) 0 14px,transparent 14px 20px);opacity:.55}
+.sechead .hint{font-size:12px;font-weight:700;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:1.25fr 1.1fr .9fr;gap:16px}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);padding:18px 19px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16px;text-transform:uppercase;letter-spacing:.07em}
+.card p,.card li{font-size:14.5px;line-height:1.55}
+.card ul{margin:0;padding-left:19px}.card li{margin:6px 0}
+.card li::marker{color:var(--sun);font-weight:900}
+.problem{background:#fff7f5;border-color:var(--red)}
+.problem h3{color:var(--red)}
+.solution{background:var(--field);color:#eafff1;border-color:var(--ink)}
+.solution h3{color:#fcd34d}
+.solution li::marker{color:#fcd34d}
+.audience h3{color:var(--sun)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;background:var(--sunsoft)}
+.problem .tag{background:#fee4e2;border-color:var(--red);color:#7a271a}
+/* photos */
+.photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+.photos figure{margin:0;background:#fff;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.photos img{width:100%;height:185px;object-fit:cover;display:block;background:#dbeafe;transition:transform .4s}
+.photos figure:hover img{transform:scale(1.04)}
+.photos figcaption{padding:11px 14px;font-size:13.5px;line-height:1.45}
+.photos figcaption b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--field);margin-bottom:3px}
+.photos .no{font-family:"JetBrains Mono",monospace;color:var(--sun);font-weight:700}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;position:relative}
+.step{background:var(--sky);border:2.5px solid #1d6fb8;border-radius:16px;padding:16px 12px;text-align:center;position:relative;margin-right:22px}
+.step:last-child{margin-right:0}
+.step:not(:last-child):after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:900;color:var(--field);z-index:2}
+.step .ic{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center}
+.step .ic svg{width:24px;height:24px}
+.step b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;line-height:1.3}
+.step span{display:block;font-size:12.5px;color:#33526b;margin-top:5px;line-height:1.4}
+.step .sn{position:absolute;top:-11px;left:-9px;background:var(--sun);color:#451a03;border:2px solid var(--ink);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px}
+.logic{margin-top:14px;background:#0f2417;color:#d1fae5;border-radius:14px;padding:14px 18px;font-size:14px;line-height:1.6}
+.logic code{background:#fff;color:#14532d;font-family:"JetBrains Mono",monospace;font-weight:700;padding:2px 8px;border-radius:6px;font-size:12.5px;white-space:nowrap}
+.logic b{color:#fcd34d}
+/* map */
+.mapwrap{display:grid;grid-template-columns:8fr 4fr;gap:16px;align-items:start}
+.mapcard{background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+svg.diagram{width:100%;height:auto;display:block}
+.zone{transition:opacity .2s,filter .2s}
+.mapwrap.focus-a .zone:not(.z-a),.mapwrap.focus-b .zone:not(.z-b),.mapwrap.focus-c .zone:not(.z-c),.mapwrap.focus-d .zone:not(.z-d){opacity:.18}
+.legend{display:grid;gap:10px}
+.leg{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer}
+.leg:hover,.leg:focus-visible{background:var(--sunsoft)}
+.leg .zn{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;color:#fff;border:2px solid var(--ink)}
+.leg b{font-size:14px}.leg p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.sizebox{background:var(--field);color:#fff;border-radius:var(--radius);border:2.5px solid var(--ink);padding:16px 18px}
+.sizebox .big{font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:700;color:#fcd34d;line-height:1.25}
+.sizebox p{font-size:13px;line-height:1.55;margin:8px 0 0;color:#d1fae5}
+/* science grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check{list-style:none!important;padding:0!important}
+.check li{padding-left:28px;position:relative}
+.check li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--leaf);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.warnlist li:before{background:var(--red)!important;content:"!"!important}
+/* table */
+.twrap{overflow:auto;border:2.5px solid var(--ink);border-radius:16px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{background:var(--field);color:#fff;text-align:left;padding:11px 13px;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+td{padding:10px 13px;border-top:1.5px solid #dfe8dd;line-height:1.45;vertical-align:top}
+tr:nth-child(even) td{background:#f4faf3}
+td.cost,th.cost{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+tr.total td{background:var(--sunsoft)!important;font-weight:800;border-top:3px solid var(--ink)}
+.src{font-size:12px;color:var(--muted);margin:9px 2px 0}
+/* conclusion */
+.concl{background:var(--field);color:#ecfdf5;border:3px solid var(--ink);border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.concl h3{font-family:Fraunces,serif;font-size:28px;margin:0 0 8px;color:#fff}
+.concl p{margin:0;line-height:1.6;font-size:15px}
+.concl .motto{font-family:Fraunces,serif;font-size:clamp(24px,3vw,36px);line-height:1.25;text-align:center;color:#fcd34d;font-weight:900}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:3px solid var(--ink);font-size:12.5px;font-weight:700;color:var(--muted)}
+.foot a{color:var(--field)}
+@media(max-width:980px){.mast,.grid3,.mapwrap,.grid2,.concl{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr;gap:12px}.step{margin-right:0}.step:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-18px;transform:none}.photos{grid-template-columns:1fr}.sheet{padding:22px 18px}}
+@media print{
+body{background:#fff}.toolbar{display:none}.sheet{box-shadow:none;border:none;border-radius:0;margin:0;max-width:none;padding:10mm}
+.sheet:before{display:none}
+.card,.stat,.mapcard{box-shadow:none;break-inside:avoid}
+.photos figure:hover img{transform:none}
+@page{size:A3 landscape;margin:6mm}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="toolbar no-print"><span class="t">Surya-Jal · Chart 1 of 2 — print this behind the model</span><span class="acts"><a class="btn" href="2_wiring-connections.html">Open Chart 2 · Wiring →</a><a class="btn" href="3_farmer-webpage.html">Chart 3 · Farmer App →</a><button class="btn primary" onclick="window.print()">⎙ Print A3</button></span></div>
+
+<main class="sheet">
+<div class="eyebrow"><span>CBSE Science Exhibition <span class="dot">●</span> 2026–27</span><span>STEM for a Sustainable &amp; Viksit Bharat</span><span>Working Model</span></div>
+
+<header class="mast">
+<div>
+<span class="kicker">☀ Automatic solar irrigation · Class project</span>
+<h1>Surya<em>–Jal</em></h1>
+<p class="lede">A solar-powered irrigation system that <b>checks the soil itself</b>, waters only when dry — and <b>cleans its own panel</b> when dust builds up.</p>
+<div class="fillrow">
+<span><b>Team</b><br><span class="blank lg">name</span></span>
+<span><b>Class</b><br><span class="blank sm">11</span></span>
+<span><b>School</b><br><span class="blank lg">school</span></span>
+<span><b>Mentor</b><br><span class="blank">teacher</span></span>
+</div>
+<div class="stats">
+<div class="stat"><div class="n">48×36×60″</div><div class="l">CBSE max size (W×D×H)</div></div>
+<div class="stat"><div class="n">36×24″</div><div class="l">Our board size</div></div>
+<div class="stat"><div class="n">₹4.9–7.1k</div><div class="l">School model budget*</div></div>
+<div class="stat"><div class="n">12V / 5V</div><div class="l">Fully low-voltage · safe</div></div>
+</div>
+</div>
+<figure class="herofig">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1100&q=75" alt="Solar panels under sunlight">
+<figcaption><span>01</span> &nbsp;Sunlight in → electricity out. The panel (left of our model) charges a battery by day, so the pump can also run in the evening.</figcaption>
+</figure>
+</header>
+
+<!-- 01 -->
+<section class="sec" aria-labelledby="s1">
+<div class="sechead"><span class="num">01</span><h2 id="s1">The problem — and our answer</h2><span class="rule"></span><span class="hint">Read in 20 seconds</span></div>
+<div class="grid3">
+<article class="card problem"><h3>The problem</h3><ul>
+<li>Watering is done by <b>guesswork</b> — soil is checked again and again by hand.</li>
+<li>Electric/diesel pumps cost money and need the grid. Flood watering wastes water.</li>
+<li><b>Dust on panels</b> in summer blocks sunlight, so solar power quietly drops.</li></ul>
+<div class="tags"><span class="tag">Water wasted</span><span class="tag">Power cost</span><span class="tag">Dust loss</span></div></article>
+
+<article class="card solution"><h3>Our solution</h3><ul>
+<li><b>Solar panel + battery</b> — power stored for day and night.</li>
+<li><b>Soil-moisture sensors</b> tell the ESP32 “dry” or “wet”.</li>
+<li><b>ESP32 logic</b> switches the pump ON only when soil is dry.</li>
+<li><b>Auto wiper</b> sweeps dust off the panel.</li>
+<li><b>Drip pipes</b> deliver drops at the roots, not floods.</li></ul></article>
+
+<article class="card audience"><h3>For whom?</h3><ul>
+<li><b>Farmers</b> — small fields, nurseries, orchard rows.</li>
+<li><b>Home gardeners</b> — kitchen garden, pots, lawns.</li>
+<li><b>Schools &amp; rooftops</b> — low cost, no pump electricity bill.</li></ul>
+<p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">Battery backup means watering can happen after sunset too.</p></article>
+</div>
+
+<div class="photos">
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=70" alt="Solar panel in sunlight"><figcaption><b><span class="no">A</span> Power from the sun</b>Photovoltaic effect: sunlight creates electric current in the panel cells.</figcaption></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=70" alt="Watering young plants"><figcaption><b><span class="no">B</span> Water at the root</b>Drip lines give small, steady drops — less evaporation, less runoff.</figcaption></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=70" alt="Seedling held in soil"><figcaption><b><span class="no">C</span> Sense the soil</b>Moisture sensors ask every few seconds: “Is the soil dry yet?”</figcaption></figure>
+</div>
+</section>
+
+<!-- 02 -->
+<section class="sec" aria-labelledby="s2">
+<div class="sechead"><span class="num">02</span><h2 id="s2">How it works — in 5 steps</h2><span class="rule"></span><span class="hint">Follow the arrows</span></div>
+<div class="card" style="padding:22px">
+<div class="flow">
+<div class="step"><span class="sn">1</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><circle cx="12" cy="12" r="4" fill="#f59e0b" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div><b>Sunlight</b><span>Panel makes<br>12V power</span></div>
+<div class="step"><span class="sn">2</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 11v3M11 11v3"/></svg></div><b>Battery charges</b><span>Controller protects<br>and stores power</span></div>
+<div class="step"><span class="sn">3</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1d6fb8" stroke-width="2"><path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11Z"/></svg></div><b>Sensors check</b><span>Soil moisture<br>+ light (dust)</span></div>
+<div class="step"><span class="sn">4</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l2 2M19 5l-2 2M5 19l2-2M19 19l-2-2"/></svg></div><b>ESP32 decides</b><span>Dry? Pump ON<br>Dusty? Wiper ON</span></div>
+<div class="step"><span class="sn">5</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M12 2s7 8 7 13a7 7 0 1 1-14 0c0-5 7-13 7-13Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></div><b>Pump + drip</b><span>Tank → pipes<br>→ plant roots</span></div>
+</div>
+<div class="logic"><b>Logic for viva:</b> &nbsp;Moisture &lt; 35% → <code>Pump ON</code> &nbsp;·&nbsp; Moisture &gt; 65% → <code>Pump OFF</code> &nbsp;·&nbsp; Panel check finds DUST → <code>Wiper sweeps</code> (shade/heat → advice only, no wipe). &nbsp;Honest name: <b>automatic control system</b> (rule-based logic in ESP32) — farmer sees it all on Chart 3 webpage.</div>
+</div>
+</section>
+
+<!-- 03 -->
+<section class="sec" aria-labelledby="s3">
+<div class="sechead"><span class="num">03</span><h2 id="s3">Model map — where everything goes</h2><span class="rule"></span><span class="hint">Hover / tap a zone</span></div>
+<div class="mapwrap" id="mapwrap">
+<div class="mapcard">
+<svg class="diagram" viewBox="0 0 920 330" role="img" aria-label="Top view layout: solar panel left, ESP32 and battery centre, water tank and plants right">
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#14261b"/></marker></defs>
+<!-- board -->
+<rect x="30" y="42" width="860" height="230" rx="16" fill="#fef9e7" stroke="#14261b" stroke-width="5"/>
+<!-- dimension top -->
+<path d="M30 22 H890" stroke="#14261b" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<rect x="330" y="6" width="260" height="26" rx="13" fill="#fff" stroke="#14261b" stroke-width="2.5"/><text x="460" y="23" text-anchor="middle" font-size="14" font-weight="800">BOARD WIDTH · 36″</text>
+<path d="M12 42 V272" stroke="#14261b" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<rect x="2" y="132" width="110" height="26" rx="13" fill="#fff" stroke="#14261b" stroke-width="2.5" transform="rotate(-90 57 145)"/><text x="18" y="160" text-anchor="middle" font-size="13" font-weight="800" transform="rotate(-90 18 157)">DEPTH · 24″</text>
+<!-- A panel -->
+<g class="zone z-a"><rect x="60" y="70" width="300" height="170" rx="12" fill="#1e40af" stroke="#14261b" stroke-width="4"/>
+<path d="M82 108 H338 M82 144 H338 M82 180 H338 M82 216 H338" stroke="#93c5fd" stroke-width="3"/>
+<rect x="60" y="70" width="300" height="30" rx="12" fill="#f59e0b" stroke="#14261b" stroke-width="3"/><text x="210" y="90" text-anchor="middle" font-size="14" font-weight="900">A · WIPER ARM (SERVO)</text>
+<circle cx="210" cy="155" r="30" fill="#fff"/><text x="210" y="163" text-anchor="middle" font-size="20" font-weight="900">A</text>
+<text x="210" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">SOLAR PANEL · tilted ~30°</text></g>
+<!-- B arduino+battery -->
+<g class="zone z-b"><rect x="395" y="70" width="195" height="88" rx="12" fill="#fff" stroke="#14261b" stroke-width="4"/><circle cx="428" cy="102" r="16" fill="#14532d"/><text x="428" y="108" text-anchor="middle" fill="#fff" font-weight="900">B</text><text x="510" y="104" text-anchor="middle" font-size="16" font-weight="900">ESP32 BOX</text><text x="492" y="128" text-anchor="middle" font-size="12.5">DevKit · Wi-Fi · Relays · LCD</text><text x="492" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#b42318">BRAIN — keep dry</text>
+<rect x="395" y="175" width="195" height="65" rx="12" fill="#14261b"/><text x="492" y="205" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">BATTERY 12V</text><text x="492" y="226" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">+ 5A fuse on (+) live</text></g>
+<!-- C tank -->
+<g class="zone z-c"><ellipse cx="725" cy="108" rx="118" ry="52" fill="#0284c7" stroke="#14261b" stroke-width="4"/><circle cx="665" cy="96" r="15" fill="#14532d"/><text x="665" y="102" text-anchor="middle" fill="#fff" font-weight="900">C</text><text x="740" y="106" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">WATER TANK</text><text x="725" y="128" text-anchor="middle" fill="#e0f2fe" font-size="12.5">borewell demo · 10–20 L</text></g>
+<!-- D farm -->
+<g class="zone z-d"><rect x="625" y="178" width="235" height="72" rx="12" fill="#dcfce7" stroke="#14532d" stroke-width="3.5"/><circle cx="650" cy="196" r="14" fill="#14532d"/><text x="650" y="202" text-anchor="middle" fill="#fff" font-weight="900">D</text>
+<path d="M645 215 H845 M645 235 H845" stroke="#14261b" stroke-width="4"/><circle cx="690" cy="215" r="9" fill="#22c55e"/><circle cx="745" cy="215" r="9" fill="#22c55e"/><circle cx="800" cy="215" r="9" fill="#22c55e"/><circle cx="690" cy="235" r="9" fill="#22c55e"/><circle cx="745" cy="235" r="9" fill="#22c55e"/><circle cx="800" cy="235" r="9" fill="#22c55e"/>
+<text x="760" y="199" text-anchor="middle" font-size="13" font-weight="800">PLANTS + DRIP PIPES</text></g>
+<path d="M360 150 H395 M590 205 H625 M725 160 V178" stroke="#b42318" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="460" y="305" text-anchor="middle" font-size="14" font-weight="800">FRONT ↑ &nbsp;·&nbsp; Left = power &nbsp;·&nbsp; Centre = brain &nbsp;·&nbsp; Right = water + plants &nbsp;·&nbsp; BACK ↓</text>
+</svg>
+<p style="margin:10px 4px 0;font-size:13px;color:var(--muted)"><b style="color:var(--red)">Safety:</b> Battery + ESP32 stay dry and away from the tank. Water side and power side never mix.</p>
+</div>
+<div style="display:grid;gap:12px">
+<div class="legend" id="legend">
+<div class="leg" tabindex="0" data-zone="a"><span class="zn" style="background:#1e40af">A</span><span><b>Solar panel + wiper</b><p>Tilted ~30°. Servo sweeps foam blade when LDR senses dust / at noon.</p></span></div>
+<div class="leg" tabindex="0" data-zone="b"><span class="zn" style="background:#14532d">B</span><span><b>ESP32 + battery</b><p>Brain, relays, LCD. Battery stores daytime solar for evening pumping.</p></span></div>
+<div class="leg" tabindex="0" data-zone="c"><span class="zn" style="background:#0284c7">C</span><span><b>Water tank</b><p>Demo borewell reservoir. Mini pump inside / below draws from here.</p></span></div>
+<div class="leg" tabindex="0" data-zone="d"><span class="zn" style="background:#16a34a">D</span><span><b>Farm plot + drip</b><p>Plants in rows, moisture sensors in soil, drip lateral along roots.</p></span></div>
+</div>
+<div class="sizebox"><div class="big">CBSE MAX<br>48″ W × 36″ D × 60″ H</div><p>122 × 91 × 152 cm (CBSE Science Exhibition portal). Our model: 36″ × 24″ board, panel top ≈30″ — comfortably inside limits. Chart stand goes behind, total &lt; 60″. No mains supply needed.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 04 -->
+<section class="sec" aria-labelledby="s4">
+<div class="sechead"><span class="num">04</span><h2 id="s4">Science &amp; advantages</h2><span class="rule"></span></div>
+<div class="grid2">
+<article class="card"><h3 style="color:var(--field)">🔬 Science behind it</h3><ul class="check">
+<li><b>Photovoltaic effect</b> — sunlight creates current in solar cells.</li>
+<li><b>Soil moisture</b> — wet soil conducts differently; sensor reads the change.</li>
+<li><b>Transpiration</b> — plants lose water from leaves in midday heat.</li>
+<li><b>Drip efficiency</b> — water reaches roots; less evaporation &amp; runoff.</li>
+<li><b>Dust effect</b> — a dust film blocks photons, current drops; wiper restores light.</li>
+<li><b>Panel health (I-V fingerprint)</b> — ESP32 sweeps panel voltage/current; the curve shape tells dust vs shade vs heat <i>before</i> wiping (Chart 3).</li></ul></article>
+<article class="card"><h3 style="color:var(--sun)">✓ Advantages</h3><ul class="check">
+<li>Saves water — waters only when the soil actually needs it.</li>
+<li>No electricity bill; keeps working during power cuts.</li>
+<li>Clean panel charges the battery faster (measure before/after dusting!).</li>
+<li>Less daily checking for farmer / gardener.</li>
+<li>Low-cost, repairable, and scalable to a real farm size.</li></ul></article>
+</div>
+</section>
+
+<!-- 05 -->
+<section class="sec" aria-labelledby="s5">
+<div class="sechead"><span class="num">05</span><h2 id="s5">Materials — low-budget school model</h2><span class="rule"></span><span class="hint">*approx. INR</span></div>
+<div class="twrap"><table>
+<tr><th style="width:38px">#</th><th>Material</th><th>What it does</th><th>School-demo choice</th><th class="cost">Approx. cost</th></tr>
+<tr><td>1</td><td><b>Solar panel 20W / 12V</b></td><td>Makes power, charges battery</td><td>Small polycrystalline panel</td><td class="cost">₹700–900</td></tr>
+<tr><td>2</td><td><b>Battery 12V 7Ah + controller</b></td><td>Stores power safely for night</td><td>Sealed lead-acid + 10A PWM controller + 5A fuse</td><td class="cost">₹1,200–1,700</td></tr>
+<tr><td>3</td><td><b>ESP32 DevKit + relays ×2</b></td><td>Brain; switches pump &amp; wiper</td><td>Built-in Wi-Fi → farmer webpage (Chart 3)</td><td class="cost">₹550–800</td></tr>
+<tr><td>4</td><td><b>Moisture sensors ×2–3</b></td><td>Checks dry / wet soil</td><td><b>Capacitive</b> type — does not rust quickly</td><td class="cost">₹150 ea.</td></tr>
+<tr><td>5</td><td><b>Mini pump 12V + tank 10–20L</b></td><td>Lifts water (borewell demo)</td><td>Submersible pump ≈240 LPH</td><td class="cost">₹650–900</td></tr>
+<tr><td>6</td><td><b>MG996R servo + foam wiper</b></td><td>Sweeps dust off panel</td><td>Servo arm + soft foam blade</td><td class="cost">₹350–500</td></tr>
+<tr><td>7</td><td><b>Pipes, drip lateral, emitters</b></td><td>Carries water to plants</td><td>½″ PVC + black drip pipe</td><td class="cost">₹400–600</td></tr>
+<tr><td>8a</td><td><b>INA219 + DS18B20</b></td><td>Panel-health I-V sweep (Chart 3)</td><td>Current sensor + panel temp probe</td><td class="cost">₹310</td></tr>
+<tr><td>8</td><td><b>Board, wires, LCD, fuse</b></td><td>Model body + live display</td><td>36″×24″ plywood/MDF · LCD 16×2 I2C</td><td class="cost">₹900–1,200</td></tr>
+<tr class="total"><td colspan="4">ESTIMATED TOTAL — school demonstration model</td><td class="cost">≈ ₹4,900–7,100</td></tr>
+</table></div>
+<p class="src">*Planning ranges for India — confirm your local market price. A farm-size system (larger panel, pump, tank, battery bank) is costed separately. Wiring for every item above: Chart 2.</p>
+</section>
+
+<!-- 06 -->
+<section class="sec" aria-labelledby="s6">
+<div class="sechead"><span class="num">06</span><h2 id="s6">Honest limits · future · conclusion</h2><span class="rule"></span></div>
+<div class="grid3">
+<article class="card problem"><h3>Limitations</h3><ul class="check warnlist">
+<li>One pot sensor ≠ whole field — use 2–3 sensors.</li>
+<li>Cloudy days charge slowly; battery backup is limited.</li>
+<li>Wiper must be soft foam — hard brushes scratch panels.</li>
+<li>Demo pump is small; real farms need a bigger pump.</li></ul></article>
+<article class="card"><h3 style="color:#1d6fb8">Future scope</h3><ul>
+<li>Mobile app / SMS alert for the farmer.</li>
+<li>Weather input — skip watering if rain is coming.</li>
+<li>Sun-tracking panel + bigger battery bank.</li>
+<li>Camera sensing for dry leaves / plant disease.</li></ul></article>
+<div class="sizebox" style="background:var(--sunsoft);color:var(--ink)"><div class="big" style="color:var(--sun);font-family:Fraunces,serif;font-size:26px">Try this demo</div><p style="color:#5b4a1f">Sprinkle a little flour dust on one corner of the panel. Note the multimeter reading, press demo → wiper sweeps → note the reading again. <b>That before/after number wins viva.</b></p></div>
+</div>
+<div class="concl" style="margin-top:16px"><div><h3>Conclusion</h3><p>Sunlight + soil sensing + drip water = <b>more growth, less water, less cost</b>. Our model proves watering can be automated with a clean solar panel — cheaply, safely, and with parts anyone can repair.</p></div><div class="motto">Save water.<br>Use the sun. ☀</div></div>
+</section>
+
+<div class="foot"><span>Chart 1 of 2 (poster) — display behind the model · <a href="2_wiring-connections.html">Chart 2: Wiring →</a> · <a href="3_farmer-webpage.html">Chart 3: Farmer webpage →</a></span><span>Print: A3 landscape · Source for size: CBSE Science Exhibition portal</span></div>
+</main>
+<script>
+const wrap=document.getElementById('mapwrap');
+document.querySelectorAll('.leg').forEach(el=>{
+  const z=el.dataset.zone;
+  const on=()=>{wrap.className='mapwrap focus-'+z};
+  const off=()=>{wrap.className='mapwrap'};
+  el.addEventListener('mouseenter',on); el.addEventListener('mouseleave',off);
+  el.addEventListener('focus',on); el.addEventListener('blur',off);
+  el.addEventListener('click',on);
+});
+</script>
+</body></html>

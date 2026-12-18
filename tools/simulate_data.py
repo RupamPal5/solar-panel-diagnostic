@@ -42,7 +42,10 @@ RS0 = 0.55        # series resistance                         [ohm]
 RSH0 = 400.0      # shunt resistance                          [ohm]
 VOC_TEMPCO = -0.0264   # panel-level Voc tempco             [V/C]
 
-LOADS = [3.3, 4.7, 6.8, 10.0, 15.0, 22.0]
+# Real load bank on the bench (config.h LOAD_OHMS): K3 is a 5.6 ohm part,
+# not the 6.8 ohm in the blueprint. Keep this in step with the firmware so
+# the synthetic sweeps have the same six load points as the real sweep.
+LOADS = [3.3, 4.7, 5.6, 10.0, 15.0, 22.0]
 LDR_REF = 3000.0       # nominal "clear sun" LDR reading
 
 

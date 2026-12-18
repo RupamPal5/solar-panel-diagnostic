@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueprint 3D — Surya-Jal School Model | CBSE Science Exhibition 2026–27</title>
+<style>
+:root{--paper:#fffbf2;--ink:#14261b;--field:#14532d;--sun:#d97706;--muted:#5b6b60;--blue:#1d6fb8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f3eddc;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+#app{position:relative;width:100%;height:100dvh}
+#scene{position:absolute;inset:0}
+canvas{display:block}
+.panel{position:absolute;background:rgba(255,251,242,.97);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 rgba(20,83,45,.15)}
+#hud{top:12px;left:12px;max-width:320px;padding:11px 13px}
+#hud .kicker{display:inline-block;background:#fef3c7;border:1.5px solid var(--sun);color:#92400e;font-weight:900;font-size:10px;border-radius:999px;padding:2px 8px;letter-spacing:.05em}
+#hud h1{margin:6px 0 3px;font-size:21px;line-height:1.1;color:var(--field)}
+#hud p{margin:0;font-size:12.5px;line-height:1.45}
+#controls{left:12px;bottom:12px;width:328px;max-width:calc(100vw - 24px);padding:11px 13px}
+#controls h2{margin:0 0 7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.row:last-child{margin-bottom:0}
+.lbl{width:100%;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;font-weight:800;font-size:12.5px;border:2px solid var(--ink);border-radius:999px;padding:6px 11px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+button:hover{transform:translate(-1px,-1px)}
+button[aria-pressed="true"]{background:var(--field);color:#fff}
+button.amber{background:var(--sun);color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+#info{top:12px;right:12px;width:312px;max-width:calc(100vw - 24px);padding:13px 14px;max-height:calc(100dvh - 24px);overflow:auto}
+#info .lab{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+#info h2{margin:3px 0 3px;font-size:20px;color:var(--field)}
+#info .chip{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;color:#92400e;margin-bottom:5px}
+#info p{margin:5px 0;font-size:13px;line-height:1.5}
+#info .note{font-size:12px;color:#33526b;background:#e8f3fe;border:1.5px dashed var(--blue);border-radius:10px;padding:7px 9px}
+#step{left:50%;transform:translateX(-50%);bottom:12px;max-width:min(600px,calc(100vw - 24px));padding:8px 13px;font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;background:#0f2417;color:#d1fae5;border-color:#0f2417;text-align:center}
+#hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(20,38,27,.85);color:#fff;font-weight:800;font-size:11.5px;border-radius:999px;padding:6px 12px;white-space:nowrap}
+#verdict{display:none;margin-top:8px;font-weight:900;font-size:14px;border:2px solid var(--ink);border-radius:10px;padding:6px 9px;background:#f1f5f9;text-align:center}
+#verdict.show{display:block}
+#verdict.ok{background:#dcfce7;color:#14532d}
+#verdict.dust{background:#fef3c7;color:#92400e}
+#verdict.shade{background:#e0e7ff;color:#3730a3}
+#verdict.heat{background:#fee2e2;color:#991b1b}
+#verdict.series{background:#fce7f3;color:#9d174d}
+a.back{position:absolute;top:12px;right:336px;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;font-size:12.5px;border:2px solid var(--ink);border-radius:999px;padding:7px 12px;box-shadow:2px 2px 0 var(--ink)}
+@media(max-width:900px){
+  #hud{max-width:56vw;padding:9px 11px}
+  #hud h1{font-size:17px;margin:4px 0 0}
+  #hud p{display:none}
+  #hud .kicker{font-size:9px}
+  a.back{right:12px;top:12px;font-size:12px;padding:6px 10px}
+  #step{top:80px;bottom:auto;left:12px;right:12px;transform:none;max-width:none;font-size:11px;padding:6px 9px}
+  #info{top:136px;bottom:auto;left:12px;right:12px;width:auto;max-height:22dvh;padding:10px 12px}
+  #info h2{font-size:16px}
+  #info p{font-size:12px}
+  #controls{left:12px;right:12px;bottom:12px;width:auto;padding:10px 12px}
+  #controls button{font-size:12px;padding:6px 9px}
+  #hint{display:none}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="app">
+<div id="scene" aria-label="3D model of the Surya-Jal school model and upgraded blueprint"></div>
+<div id="hint">Drag to turn · Scroll to zoom · Click any part</div>
+<a class="back" href="blueprint.html">← 2D blueprint</a>
+
+<header class="panel" id="hud">
+<span class="kicker">CBSE SCIENCE EXHIBITION · 2026–27</span>
+<h1>Surya–Jal in 3D</h1>
+<p>House with roof panels, lamp sun, water jar, pump and tray — plus the new ESP32 board on the right. A <b>design model</b>. Values are not measured yet.</p>
+</header>
+
+<aside class="panel" id="info" aria-live="polite">
+<span class="lab">Tap a part in 3D</span>
+<h2 id="infoTitle">Every part tells its story</h2>
+<div class="chip" id="infoChip">start here</div>
+<p id="infoDesc">Click the house, panels, jar, pump, ESP32 or any board. Use the buttons below to run a scan or change the soil.</p>
+<p class="note" id="infoNote">During a scan the charger is cut, so the test current is clean.</p>
+<div id="verdict">READY</div>
+</aside>
+
+<section class="panel" id="controls" aria-label="3D controls">
+<h2>Play the model</h2>
+<div class="row" role="group" aria-label="Show layer">
+<span class="lbl">Show</span>
+<button data-layer="all" aria-pressed="true">Whole model</button>
+<button data-layer="power" aria-pressed="false">Power</button>
+<button data-layer="scan" aria-pressed="false">Solar scan</button>
+<button data-layer="water" aria-pressed="false">Water</button>
+<button data-layer="wipe" aria-pressed="false">Wiper</button>
+<button id="labelsBtn" aria-pressed="true">Labels</button>
+</div>
+<div class="row" role="group" aria-label="Panel fault">
+<span class="lbl">Fault on panel</span>
+<button data-fault="clean" aria-pressed="true">Clean</button>
+<button data-fault="dust" aria-pressed="false">Dust</button>
+<button data-fault="shade" aria-pressed="false">Shade</button>
+<button data-fault="heat" aria-pressed="false">Heat</button>
+<button data-fault="series" aria-pressed="false">Bad joint</button>
+</div>
+<div class="row" role="group" aria-label="Soil and scan">
+<span class="lbl">Soil + scan</span>
+<button data-soil="dry" aria-pressed="true">Dry — pump ON</button>
+<button data-soil="wet" aria-pressed="false">Wet — pump OFF</button>
+<button id="scanBtn" class="amber">▶ Run one scan</button>
+<button id="resetCam">Reset view</button>
+</div>
+</section>
+
+<div class="panel" id="step" aria-live="polite">Idle. Turn the model, tap a part, or press “Run one scan”.</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const container = $('#scene');
+
+/* ---------- renderer / camera (crisp) ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf7f1de);
+scene.fog = new THREE.Fog(0xf7f1de, 26, 48);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 120);
+const CAM_HOME = new THREE.Vector3(7.8, 6.4, 10.2);
+const TARGET_HOME = new THREE.Vector3(-0.2, 0.7, 0);
+camera.position.copy(CAM_HOME);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(TARGET_HOME);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 3.5;
+controls.maxDistance = 22;
+
+scene.add(new THREE.HemisphereLight(0xfffbe8, 0x9db89a, 0.95));
+const sunLight = new THREE.DirectionalLight(0xffffff, 2.2);
+sunLight.position.set(6, 11, 7);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.camera.left = -8; sunLight.shadow.camera.right = 8;
+sunLight.shadow.camera.top = 8; sunLight.shadow.camera.bottom = -8;
+sunLight.shadow.bias = -0.0004;
+scene.add(sunLight);
+const fill = new THREE.DirectionalLight(0xdbeafe, 0.5);
+fill.position.set(-7, 5, -2);
+scene.add(fill);
+
+/* ---------- helpers ---------- */
+const PARTS = {};
+const partGroups = [];
+const pickMeshes = [];
+const allLabels = [];
+
+function std(color, opt={}) {
+  return new THREE.MeshStandardMaterial(Object.assign({color, roughness:0.62, metalness:0.06}, opt));
+}
+function box(w,h,d,color,x=0,y=0,z=0,parent=scene,opt={}) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), std(color,opt));
+  m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+function rbox(w,h,d,r,color,x=0,y=0,z=0,parent=scene,opt={}) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r), std(color,opt));
+  m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+function cyl(rt,rb,h,color,x=0,y=0,z=0,parent=scene,seg=32,opt={}) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg), std(color,opt));
+  m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+function labelSprite(text, bg='#14532d') {
+  const fs = 46;
+  const probe = document.createElement('canvas').getContext('2d');
+  probe.font = `900 ${fs}px system-ui, Arial, sans-serif`;
+  const tw = Math.ceil(probe.measureText(text).width);
+  const c = document.createElement('canvas'); c.width = tw + 72; c.height = 104;
+  const g = c.getContext('2d');
+  g.fillStyle = bg;
+  g.beginPath(); g.roundRect(4, 12, c.width-8, 80, 40); g.fill();
+  g.lineWidth = 5; g.strokeStyle = 'rgba(20,38,27,.9)'; g.stroke();
+  g.fillStyle = '#ffffff'; g.font = `900 ${fs}px system-ui, Arial, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, c.width/2, 54);
+  const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = 8; tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false}));
+  const h = 0.30;
+  sp.scale.set(h * c.width/c.height, h, 1);
+  sp.renderOrder = 30;
+  allLabels.push(sp);
+  return sp;
+}
+function addLabel(group, text, x,y,z, bg) {
+  const sp = labelSprite(text, bg);
+  sp.position.set(x,y,z);
+  group.add(sp);
+  return sp;
+}
+function register(id, group, info, layers) {
+  group.traverse(o => { if (o.isMesh) { o.userData.partId = id; o.userData.origMat = o.material; pickMeshes.push(o); } });
+  PARTS[id] = {group, info, layers};
+  partGroups.push({id, group, layers});
+  return group;
+}
+function wire(points, color=0xd97706, radius=0.026, parent=scene) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.08);
+  const geo = new THREE.TubeGeometry(curve, 64, radius, 10, false);
+  const m = new THREE.Mesh(geo, std(color,{roughness:0.38}));
+  m.castShadow = true;
+  parent.add(m);
+  return {mesh:m, curve};
+}
+function topTexture(lines, bg='#111827', fg='#f8fafc', accent='#f59e0b') {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0,0,512,256);
+  g.strokeStyle = accent; g.lineWidth = 6; g.strokeRect(10,10,492,236);
+  g.fillStyle = fg; g.textAlign = 'center';
+  lines.forEach((s,i) => {
+    g.font = (i===0 ? '900 74px' : '700 40px') + ' system-ui, Arial, sans-serif';
+    g.fillText(s, 256, 104 + i*62);
+  });
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function panelTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 384;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1e4fd8'; g.fillRect(0,0,512,384);
+  const grad = g.createLinearGradient(0,0,512,384);
+  grad.addColorStop(0,'rgba(255,255,255,.30)'); grad.addColorStop(.45,'rgba(255,255,255,0)'); grad.addColorStop(1,'rgba(0,0,0,.16)');
+  g.fillStyle = grad; g.fillRect(0,0,512,384);
+  g.strokeStyle = '#dbeafe'; g.lineWidth = 5;
+  for (let x=0; x<=512; x+=64) { g.beginPath(); g.moveTo(x,0); g.lineTo(x,384); g.stroke(); }
+  for (let y=0; y<=384; y+=64) { g.beginPath(); g.moveTo(0,y); g.lineTo(512,y); g.stroke(); }
+  g.strokeStyle = '#0f172a'; g.lineWidth = 16; g.strokeRect(0,0,512,384);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const PANEL_TEX = panelTexture();
+function solarPanel(parent) {
+  const g = new THREE.Group(); parent.add(g);
+  rbox(1.02, 0.06, 0.78, 0.02, 0x172554, 0,0,0, g);
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(0.98,0.74),
+    new THREE.MeshStandardMaterial({map:PANEL_TEX, roughness:0.28, metalness:0.22}));
+  top.rotation.x = -Math.PI/2; top.position.y = 0.033; top.receiveShadow = true; g.add(top);
+  return g;
+}
+
+/* ---------- part stories ---------- */
+const INFO = {
+  sun:{label:'Desk lamp — the “sun”', chip:'existing · kept', desc:'It shines on the roof panels. Keep its spot and angle fixed for every test, so light does not change between tests.', note:'The LDR checks the light stayed steady. A passing cloud must not look like a fault.'},
+  array:{label:'Roof solar array · 4 mini panels', chip:'existing · re-wired', desc:'Four 6 V panels in <b>parallel</b> make one 6 V array. One SS14 diode under each panel stops a shaded panel from pulling the others down.', note:'Meter check: open-circuit voltage 6–7 V, never above 8 V. The wiper parks off the glass, so it cannot shade a test.'},
+  servo:{label:'Wiper servo · SG90 / MG90S', chip:'new · signal IO18', desc:'A small servo moves a foam strip over the roof panels. It runs <b>only when the scan says DUST</b>, then parks off the glass at 0°.', note:'Power comes from the 5 V rail — never from the ESP32 3V3 pin. Avoid a big MG996R servo; it can brown out the board.'},
+  lamp:{label:'House lamp', chip:'existing · kept', desc:'The small lamp on the model shows stored solar power as light. It stays on the battery side, after the switch.', note:'It is not part of the diagnosis. It proves the battery and boost are alive.'},
+  jar:{label:'Water jar + mini pump', chip:'existing · re-wired', desc:'The white mini pump lifts water from the jar through the tube to the drip tray. Its Songle relay now takes its signal from <b>ESP32 IO16</b>.', note:'Relay COM → 5 V rail · NO → pump + · pump − → GND. A 1N4007 diode across the pump is a good safety add.'},
+  tray:{label:'Plant tray + soil probe', chip:'existing · sensor reused', desc:'The LM393 moisture module now reports only its analog value AO to <b>IO35</b>. The ESP32 decides, so the pump runs only when needed.', note:'Pump ON below 35% soil moisture, OFF above 65%. This gap stops fast on/off switching.'},
+  ina:{label:'INA219 · volts + amps meter', chip:'new · I²C 0x40 · SDA 21 SCL 22', desc:'It measures panel voltage and current at every sweep point. It sits in the panel + wire, so it sees all current leaving the panel.', note:'0.1 Ω shunt · 26 V max · VCC 3V3. Seven points make the I–V curve.'},
+  crelay:{label:'Charge-cut relay', chip:'new · IO17', desc:'It opens the charger wire only during a scan. Wired <b>COM → NC</b>, so the charger stays connected at rest — and even when the ESP32 is off.', note:'Without it, the TP4056 steals current at high voltage and bends the curve. Watch its LED during a scan.'},
+  tp4056:{label:'TP4056 charger board', chip:'existing · HW-373 V1.2.1', desc:'Your board from the photos. TP4056 charges the cell; DW01A + 8205A protect it. IN+ now comes from the charge-cut relay NC contact.', note:'Charging LED check: it should go dark during the 5 s scan, then come back.'},
+  bat:{label:'18650 Li-ion cell', chip:'existing · kept', desc:'Stores the day sunlight for the pump, ESP32 and servo. 3.7 V nominal, 4.2 V full.', note:'Never short it. Keep it in the holder. Stop and unplug if it gets warm while charging.'},
+  boost:{label:'5 V boost converter', chip:'new · 2 A', desc:'Turns 3.7–4.2 V from the cell into a steady 5.0 V for ESP32 VIN, relay coils, servo and pump.', note:'Set 5.00 V with a multimeter <b>before</b> connecting anything. Add 1000 µF across 5 V and GND.'},
+  loadbank:{label:'6-relay load bank', chip:'new · IO13 14 25 26 27 32', desc:'Six relays, each switching one 5 W resistor: 3.3, 4.7, 6.8, 10, 15 and 22 Ω. Close one at a time to force one point on the panel I–V curve.', note:'Watch K1–K6 light one by one in a scan. The return wire goes to panel −, which is system ground.'},
+  esp:{label:'ESP32 DevKit V1 — the one brain', chip:'new · one Arduino sketch', desc:'<b>Loop A</b> every 5 s: read soil, switch pump. <b>Loop B</b> every 10 min: pause pump, cut charger, sweep 7 points, reconnect, name the fault, wipe only for dust.', note:'3V3 goes to sensors only. 5 V goes to VIN from the boost — never 12 V.'},
+  soilmod:{label:'Soil moisture module · LM393', chip:'existing · AO only', desc:'The comparator board from your photos. Its DO wire is removed; only AO is used, into IO35.', note:'Power the module from 3V3 so AO can never exceed 3.3 V. Calibrate dry and wet raw values.'},
+  ldr:{label:'LDR light sensor', chip:'new · IO34', desc:'It tells the ESP32 how bright the light is at the panel. If the light changed during a sweep, the result is not fair.', note:'3V3 → LDR → node → 10 kΩ → GND; node → IO34. Fix it beside the array, not under the wiper arm.'},
+  ds:{label:'DS18B20 panel temperature', chip:'new · IO4', desc:'The waterproof probe is taped to the back of the panel. Heat lowers voltage, so this sensor helps name the HEAT fault.', note:'DATA → IO4 with a 4.7 kΩ pull-up to 3V3. Never heat the panel above 80 °C in the demo.'},
+  div:{label:'Battery sense · 20k / 10k', chip:'new · IO39', desc:'A divider lets the ESP32 watch the battery safely: 4.2 V becomes 1.4 V at the pin.', note:'18650 + → 20 kΩ → IO39 → 10 kΩ → GND.'},
+  pumprelay:{label:'Pump relay · Songle', chip:'existing · signal now IO16', desc:'Your old relay, kept. The ESP32 drives its IN pin from IO16; it switches 5 V to the mini pump.', note:'COM → 5 V rail · NO → pump + · pump − → GND. The pump power pair runs along the front lane to the pump.'},
+  lcd:{label:'LCD 16×2 I²C + buzzer', chip:'optional · 0x27 · buzzer IO19', desc:'Shows soil %, battery volts, the last fault and the next action in plain English.', note:'It shares SDA 21 / SCL 22 with the INA219. Power the backpack from 3V3.'},
+  switch:{label:'ON / OFF switch', chip:'existing · kept', desc:'Master switch between battery and boost. It must not sit between the TP4056 and the cell — the charger needs the cell directly.', note:'The house lamp is fed after this switch, as before.'}
+};
+let selHelper = null, selGroup = null;
+function refreshSelBox() {
+  if (selHelper) { scene.remove(selHelper); selHelper.geometry.dispose(); selHelper = null; }
+  if (!selGroup) return;
+  const b = new THREE.Box3();
+  let found = false;
+  selGroup.traverse(o => { if (o.isMesh) { b.expandByObject(o); found = true; } });
+  if (!found || b.isEmpty()) return;
+  selHelper = new THREE.Box3Helper(b, 0xd97706);
+  selHelper.material.depthTest = false;
+  selHelper.renderOrder = 40;
+  scene.add(selHelper);
+}
+function showPart(id) {
+  const d = (PARTS[id] && PARTS[id].info) || INFO[id]; if (!d) return;
+  $('#infoTitle').innerHTML = d.label;
+  $('#infoChip').textContent = d.chip;
+  $('#infoDesc').innerHTML = d.desc;
+  $('#infoNote').innerHTML = d.note;
+  selGroup = PARTS[id] ? PARTS[id].group : null;
+  refreshSelBox();
+}
+
+/* ---------- base: table only, no clutter ---------- */
+const table = new THREE.Group(); scene.add(table);
+rbox(12.4, 0.18, 7.6, 0.04, 0xe9ddc2, 0, -0.09, 0, table, {roughness:0.85});
+rbox(12.55, 0.10, 7.75, 0.03, 0x6b4f35, 0, -0.22, 0, table, {roughness:0.9});
+const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(50,50), new THREE.ShadowMaterial({opacity:0.16}));
+shadowCatcher.rotation.x = -Math.PI/2; shadowCatcher.position.y = -0.62; shadowCatcher.receiveShadow = true; scene.add(shadowCatcher);
+
+/* ---------- sun lamp ---------- */
+const sunG = new THREE.Group(); sunG.position.set(-5.35, 0, -1.55); scene.add(sunG);
+cyl(0.26,0.34,0.10,0x374151,0,0.05,0,sunG);
+box(0.09,1.15,0.09,0x374151,0,0.62,0,sunG);
+const lampShade = cyl(0.20,0.46,0.44,0xf59e0b,0.20,1.28,0,sunG,36,{side:THREE.DoubleSide, roughness:0.45});
+lampShade.rotation.z = -0.85;
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16,28,20),
+  new THREE.MeshStandardMaterial({color:0xfde68a, emissive:0xffb020, emissiveIntensity:2.0, roughness:0.25}));
+bulb.position.set(0.38,1.16,0); bulb.userData.keepEmissive = true; sunG.add(bulb);
+const lampLight = new THREE.PointLight(0xffd27a, 10, 7, 1.8);
+lampLight.position.set(0.46,1.18,0); sunG.add(lampLight);
+addLabel(sunG, 'DESK LAMP', 0, 1.95, 0, '#d97706');
+register('sun', sunG, INFO.sun, ['power','scan']);
+
+/* ---------- house + roof panels + wiper ---------- */
+const houseG = new THREE.Group(); houseG.position.set(-4.15, 0, -1.65); scene.add(houseG);
+rbox(3.0, 1.30, 2.0, 0.05, 0xfdf3d8, 0, 0.65, 0, houseG, {roughness:0.8});
+box(3.16,0.12,2.16,0x92400e,0,0.06,0,houseG);
+const roofL = box(1.80,0.09,2.24,0x14532d,-0.82,1.62,0,houseG,{roughness:0.75}); roofL.rotation.z = 0.60;
+const roofR = box(1.80,0.09,2.24,0x14532d, 0.82,1.62,0,houseG,{roughness:0.75}); roofR.rotation.z = -0.60;
+box(0.16,0.20,2.28,0x0f2417,0,2.10,0,houseG);
+rbox(0.64,0.86,0.08,0.03,0x7c2d12,-0.48,0.45,1.02,houseG);
+rbox(0.60,0.50,0.08,0.03,0x7dd3fc, 0.64,0.84,1.02,houseG,{roughness:0.2, metalness:0.15});
+rbox(0.60,0.50,0.08,0.03,0x7dd3fc,-1.06,0.84,1.02,houseG,{roughness:0.2, metalness:0.15});
+cyl(0.13,0.16,0.42,0xe5e7eb,0.98,2.02,-0.48,houseG,24);
+cyl(0.25,0.25,0.08,0x9ca3af,0.98,2.26,-0.48,houseG,24);
+addLabel(houseG, 'HOUSE', 0, 2.62, 0.5, '#14532d');
+register('house-static', houseG, INFO.array, ['power','scan','wipe']);
+
+const arrayG = new THREE.Group(); arrayG.position.copy(houseG.position); scene.add(arrayG);
+const panelGroups = [];
+for (const [px,pz] of [[-0.80,-0.55],[-0.80,0.55],[0.80,-0.55],[0.80,0.55]]) {
+  const holder = new THREE.Group();
+  holder.position.set(px, 1.78, pz);
+  holder.rotation.z = px < 0 ? 0.60 : -0.60;
+  arrayG.add(holder);
+  panelGroups.push(solarPanel(holder));
+}
+addLabel(arrayG, 'ROOF PANELS ×4', 0, 2.62, -0.55, '#1d4ed8');
+register('array', arrayG, INFO.array, ['power','scan','wipe']);
+
+// wiper on the front-right slope, parks off the glass
+const wiperPivot = new THREE.Group();
+wiperPivot.position.set(1.30, 1.22, 1.06); arrayG.add(wiperPivot);
+cyl(0.12,0.14,0.20,0x111827,0,0,0,wiperPivot,24);
+const wiperArm = new THREE.Group(); wiperPivot.add(wiperArm);
+rbox(0.08,0.06,1.45,0.02,0xf59e0b,0,0.12,0.66,wiperArm);
+box(0.34,0.20,0.16,0x1f2937,0,0.04,1.38,wiperArm);
+box(0.38,0.09,0.30,0xfde68a,0,-0.07,1.38,wiperArm);
+const wiperBaseAngle = -0.95;
+wiperPivot.rotation.y = wiperBaseAngle;
+register('servo', wiperPivot, INFO.servo, ['scan','wipe','power']);
+
+/* house lamp */
+const lampG = new THREE.Group(); lampG.position.set(-4.85, 1.12, -0.52); scene.add(lampG);
+cyl(0.13,0.16,0.12,0xfef3c7,0,0,0,lampG,24);
+const houseBulb = new THREE.Mesh(new THREE.SphereGeometry(0.13,24,18),
+  new THREE.MeshStandardMaterial({color:0xfef9c3, emissive:0xffd34d, emissiveIntensity:1.5, roughness:0.3}));
+houseBulb.position.set(0,0.16,0); houseBulb.userData.keepEmissive = true; lampG.add(houseBulb);
+register('lamp', lampG, INFO.lamp, ['power']);
+
+/* ---------- front row: tray, jar, pump (one clean line) ---------- */
+const trayG = new THREE.Group(); trayG.position.set(-4.65, 0, 1.45); scene.add(trayG);
+rbox(1.75,0.16,1.12,0.03,0xd6d3d1,0,0.08,0,trayG);
+rbox(1.60,0.32,0.96,0.03,0x9a3412,0,0.27,0,trayG);
+const soilMesh = rbox(1.48,0.12,0.84,0.03,0x78350f,0,0.46,0,trayG,{roughness:1});
+const plantMat = std(0x22c55e,{roughness:0.9});
+for (let i=0;i<6;i++) {
+  const s = new THREE.Mesh(new THREE.ConeGeometry(0.12,0.36,10), plantMat);
+  s.position.set(-0.48 + (i%3)*0.48, 0.66, -0.20 + Math.floor(i/3)*0.40);
+  s.castShadow = true; trayG.add(s);
+}
+addLabel(trayG, 'PLANT TRAY', 0, 1.25, 0, '#92400e');
+register('tray', trayG, INFO.tray, ['water']);
+
+// soil probe in tray + module in front of tray
+const probeG = new THREE.Group(); probeG.position.set(-3.95, 0.42, 1.95); probeG.rotation.z = 0.45; scene.add(probeG);
+rbox(0.09,0.62,0.30,0.02,0xeab308,0,0.22,0,probeG);
+box(0.05,0.36,0.20,0x94a3b8,0,-0.16,0,probeG);
+register('probe-static', probeG, INFO.tray, ['water']);
+
+const soilG = new THREE.Group(); soilG.position.set(-3.55, 0.02, 2.45); scene.add(soilG);
+rbox(0.62,0.07,0.92,0.02,0x2563eb,0,0.035,0,soilG);
+rbox(0.20,0.16,0.20,0.02,0x111827,0,0.15,0,soilG);
+const soilLedMat = new THREE.MeshStandardMaterial({color:0x22c55e, emissive:0x16a34a, emissiveIntensity:1.4});
+const soilLed = new THREE.Mesh(new THREE.BoxGeometry(0.13,0.05,0.09), soilLedMat);
+soilLed.position.set(0.15,0.13,0.28); soilLed.userData.keepEmissive = true; soilG.add(soilLed);
+register('soilmod', soilG, INFO.soilmod, ['water']);
+
+const jarG = new THREE.Group(); jarG.position.set(-2.45, 0, 1.50); scene.add(jarG);
+cyl(0.52,0.46,0.98,0xbae6fd,0,0.49,0,jarG,40,{transparent:true,opacity:0.65,roughness:0.12});
+cyl(0.45,0.42,0.58,0x38bdf8,0,0.30,0,jarG,40,{transparent:true,opacity:0.8,roughness:0.25});
+cyl(0.54,0.54,0.09,0x0369a1,0,1.01,0,jarG,40);
+addLabel(jarG, 'WATER JAR', 0, 1.52, 0, '#0369a1');
+register('jar-water', jarG, INFO.jar, ['water','power']);
+
+const pumpG = new THREE.Group(); pumpG.position.set(-1.55, 0.06, 1.50); scene.add(pumpG);
+rbox(0.44,0.52,0.44,0.06,0xf8fafc,0,0.28,0,pumpG,{roughness:0.45});
+cyl(0.11,0.11,0.22,0x334155,0,0.62,0,pumpG,24);
+const pumpLampMat = new THREE.MeshStandardMaterial({color:0x22c55e, emissive:0x16a34a, emissiveIntensity:1.8, roughness:0.3});
+const pumpLamp = new THREE.Mesh(new THREE.SphereGeometry(0.06,18,14), pumpLampMat);
+pumpLamp.position.set(0.24,0.44,0.12); pumpLamp.userData.keepEmissive = true; pumpG.add(pumpLamp);
+addLabel(pumpG, 'PUMP', 0, 1.08, 0, '#0369a1');
+register('pump-static', pumpG, INFO.jar, ['water','power']);
+
+// one smooth water tube: pump -> tray
+const tube = wire([[-1.55,0.78,1.50],[-2.05,1.28,1.35],[-3.10,1.42,1.05],[-4.05,1.30,1.25],[-4.55,1.05,1.42]], 0x38bdf8, 0.055);
+tube.mesh.material.transparent = true; tube.mesh.material.opacity = 0.85;
+const dropCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-4.55,1.05,1.42), new THREE.Vector3(-4.62,0.75,1.45), new THREE.Vector3(-4.65,0.52,1.45)
+]);
+const stream = wire([[-4.55,1.05,1.42],[-4.62,0.75,1.45],[-4.65,0.52,1.45]], 0x38bdf8, 0.030);
+stream.mesh.visible = false;
+const drops = [];
+for (let i=0;i<8;i++) {
+  const d = new THREE.Mesh(new THREE.SphereGeometry(0.042,14,10),
+    new THREE.MeshStandardMaterial({color:0x38bdf8, transparent:true, opacity:0.9, roughness:0.2}));
+  d.castShadow = true; scene.add(d); drops.push(d);
+}
+
+// LDR on a small pole, left of the house
+const ldrG = new THREE.Group(); ldrG.position.set(-5.45, 0, 0.45); scene.add(ldrG);
+cyl(0.05,0.07,0.55,0x6b7280,0,0.28,0,ldrG,16);
+cyl(0.17,0.19,0.16,0xfde68a,0,0.62,0,ldrG,28);
+register('ldr', ldrG, INFO.ldr, ['scan','power']);
+
+/* ---------- electronics board: spaced grid, big parts ---------- */
+const boardG = new THREE.Group(); boardG.position.set(2.70, 0, 0.20); scene.add(boardG);
+rbox(5.4,0.12,3.6,0.04,0x14532d,0,0.06,0,boardG,{roughness:0.55});
+rbox(5.4,0.03,3.6,0.01,0xffffff,0,0.125,0,boardG,{roughness:0.9, transparent:true, opacity:0.0});
+const B = (x,y,z) => [2.70+x, y, 0.20+z]; // board local -> world
+
+// back row: TP4056 | charge-cut | INA219 | boost
+const tpG = new THREE.Group(); tpG.position.set(-1.95,0.12,-1.18); boardG.add(tpG);
+rbox(1.15,0.07,0.82,0.02,0x1d4ed8,0,0.035,0,tpG);
+{
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(1.08,0.75), new THREE.MeshStandardMaterial({map:topTexture(['TP4056','CHARGER'],'#1d4ed8','#ffffff','#bfdbfe'), roughness:0.5}));
+  t.rotation.x = -Math.PI/2; t.position.y = 0.073; tpG.add(t);
+}
+rbox(0.34,0.12,0.34,0.02,0x111827,-0.18,0.13,0,tpG);
+const tpLedRMat = new THREE.MeshStandardMaterial({color:0xef4444, emissive:0xdc2626, emissiveIntensity:1.6});
+const tpLedR = new THREE.Mesh(new THREE.BoxGeometry(0.17,0.06,0.11), tpLedRMat);
+tpLedR.position.set(0.34,0.11,0.20); tpLedR.userData.keepEmissive = true; tpG.add(tpLedR);
+const tpLedGMat = new THREE.MeshStandardMaterial({color:0x22c55e, emissive:0x16a34a, emissiveIntensity:0.15});
+const tpLedG = new THREE.Mesh(new THREE.BoxGeometry(0.17,0.06,0.11), tpLedGMat);
+tpLedG.position.set(0.34,0.11,-0.20); tpLedG.userData.keepEmissive = true; tpG.add(tpLedG);
+register('tp4056', tpG, INFO.tp4056, ['power','scan']);
+
+const crG = new THREE.Group(); crG.position.set(-0.72,0.12,-1.18); boardG.add(crG);
+rbox(0.66,0.56,0.52,0.04,0x2563eb,0,0.28,0,crG,{roughness:0.45});
+rbox(0.42,0.10,0.32,0.02,0xf8fafc,0,0.60,0,crG);
+const crLedMat = new THREE.MeshStandardMaterial({color:0xf59e0b, emissive:0xd97706, emissiveIntensity:0.25});
+const crLed = new THREE.Mesh(new THREE.BoxGeometry(0.13,0.07,0.09), crLedMat);
+crLed.position.set(0.24,0.44,0.27); crLed.userData.keepEmissive = true; crG.add(crLed);
+register('crelay', crG, INFO.crelay, ['power','scan']);
+
+const inaG = new THREE.Group(); inaG.position.set(0.48,0.12,-1.18); boardG.add(inaG);
+rbox(0.88,0.07,0.62,0.02,0x0f766e,0,0.035,0,inaG);
+{
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(0.82,0.56), new THREE.MeshStandardMaterial({map:topTexture(['INA219','V + A METER'],'#0f766e','#ffffff','#99f6e4'), roughness:0.5}));
+  t.rotation.x = -Math.PI/2; t.position.y = 0.073; inaG.add(t);
+}
+rbox(0.30,0.11,0.30,0.02,0x111827,-0.20,0.12,0,inaG);
+register('ina', inaG, INFO.ina, ['power','scan']);
+
+const bstG = new THREE.Group(); bstG.position.set(1.88,0.12,-1.18); boardG.add(bstG);
+rbox(1.05,0.07,0.78,0.02,0x1f2937,0,0.035,0,bstG);
+cyl(0.17,0.17,0.36,0x374151,-0.28,0.24,0,bstG,24);
+cyl(0.13,0.13,0.28,0x6b7280,0.20,0.20,0,bstG,24);
+rbox(0.24,0.14,0.24,0.02,0xf59e0b,0.34,0.13,-0.20,bstG);
+register('boost', bstG, INFO.boost, ['power','water']);
+
+// middle row: battery | switch | divider | pump relay
+const batG = new THREE.Group(); batG.position.set(-1.95,0.12,-0.18); boardG.add(batG);
+rbox(1.55,0.14,0.88,0.03,0x111827,0,0.07,0,batG);
+const cell = cyl(0.31,0.31,1.22,0x3b82f6,0,0.34,0,batG,36,{roughness:0.35}); cell.rotation.z = Math.PI/2;
+const cellRing = cyl(0.315,0.315,0.16,0xe5e7eb,0.52,0.34,0,batG,36); cellRing.rotation.z = Math.PI/2;
+box(0.09,0.36,0.12,0xfbbf24,-0.78,0.26,0,batG);
+box(0.09,0.36,0.12,0xfbbf24, 0.78,0.26,0,batG);
+register('bat', batG, INFO.bat, ['power']);
+
+const swG = new THREE.Group(); swG.position.set(-0.55,0.12,-0.18); boardG.add(swG);
+rbox(0.48,0.20,0.34,0.03,0xdc2626,0,0.12,0,swG);
+box(0.11,0.14,0.20,0x111827,0.09,0.27,0,swG);
+register('switch', swG, INFO.switch, ['power']);
+
+const divG = new THREE.Group(); divG.position.set(0.48,0.12,-0.18); boardG.add(divG);
+rbox(0.62,0.06,0.44,0.02,0x7c2d12,0,0.03,0,divG);
+cyl(0.07,0.07,0.18,0xb45309,-0.13,0.14,0,divG,16);
+cyl(0.07,0.07,0.18,0xb45309, 0.13,0.14,0,divG,16);
+register('div', divG, INFO.div, ['power']);
+
+const prG = new THREE.Group(); prG.position.set(1.88,0.12,-0.18); boardG.add(prG);
+rbox(0.72,0.52,0.56,0.04,0x2563eb,0,0.26,0,prG,{roughness:0.45});
+const prLedMat = new THREE.MeshStandardMaterial({color:0x22c55e, emissive:0x16a34a, emissiveIntensity:0.3});
+const prLed = new THREE.Mesh(new THREE.BoxGeometry(0.13,0.07,0.09), prLedMat);
+prLed.position.set(0.24,0.40,0.29); prLed.userData.keepEmissive = true; prG.add(prLed);
+register('pumprelay', prG, INFO.pumprelay, ['water','power']);
+
+// front row: ESP32 (big, centre) | load bank (right column)
+const espG = new THREE.Group(); espG.position.set(-1.05,0.12,0.92); boardG.add(espG);
+rbox(2.15,0.08,1.02,0.03,0x111827,0,0.04,0,espG);
+{
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(2.08,0.95), new THREE.MeshStandardMaterial({map:topTexture(['ESP32','DEVKIT V1'],'#111827','#f8fafc','#f59e0b'), roughness:0.45}));
+  t.rotation.x = -Math.PI/2; t.position.y = 0.083; espG.add(t);
+}
+rbox(0.55,0.16,0.55,0.03,0xd1d5db,-0.65,0.16,0,espG,{metalness:0.5, roughness:0.35});
+const espLedMat = new THREE.MeshStandardMaterial({color:0x22c55e, emissive:0x16a34a, emissiveIntensity:1.4});
+const espLed = new THREE.Mesh(new THREE.BoxGeometry(0.13,0.06,0.09), espLedMat);
+espLed.position.set(0.15,0.13,0.30); espLed.userData.keepEmissive = true; espG.add(espLed);
+for (let i=0;i<8;i++) {
+  box(0.10,0.14,0.10,0xe5e7eb,-0.92+i*0.26,0.10,-0.56,espG);
+  box(0.10,0.14,0.10,0xe5e7eb,-0.92+i*0.26,0.10, 0.56,espG);
+}
+addLabel(espG, 'ESP32', 0, 0.85, 0, '#111827');
+register('esp', espG, INFO.esp, ['power','scan','water','wipe']);
+
+const lbG = new THREE.Group(); lbG.position.set(1.88,0.12,0.72); boardG.add(lbG);
+rbox(1.00,0.07,2.30,0.02,0x7dd3fc,0,0.035,0,lbG);
+const lbLeds = [], lbLedMats = [];
+for (let i=0;i<6;i++) {
+  const z = -0.92 + i*0.37;
+  rbox(0.78,0.38,0.30,0.03,0x2563eb,0,0.24,z,lbG,{roughness:0.45});
+  rbox(0.22,0.10,0.15,0.02,0xfbbf24,-0.26,0.47,z,lbG);
+  const m = new THREE.MeshStandardMaterial({color:0x991b1b, emissive:0xdc2626, emissiveIntensity:0.12});
+  const led = new THREE.Mesh(new THREE.BoxGeometry(0.11,0.06,0.08), m);
+  led.position.set(0.40,0.34,z); led.userData.keepEmissive = true; led.userData.noDim = true; lbG.add(led);
+  lbLeds.push(led); lbLedMats.push(m);
+  const r = cyl(0.06,0.06,0.24,0xb45309,0.52,0.16,z,lbG,16); r.rotation.z = Math.PI/2;
+}
+addLabel(lbG, 'LOAD BANK', 0, 1.05, 0, '#1d4ed8');
+register('loadbank', lbG, INFO.loadbank, ['power','scan']);
+
+// LCD standing at the back-right corner of the board
+const lcdG = new THREE.Group(); lcdG.position.set(4.95, 0.02, -1.55); lcdG.rotation.y = -0.35; scene.add(lcdG);
+rbox(1.45,0.85,0.09,0.03,0x14532d,0,0.62,0,lcdG);
+{
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.25,0.60),
+    new THREE.MeshStandardMaterial({map:topTexture(['20%  4.1V','READY'],'#0284c7','#ffffff','#bae6fd'), roughness:0.3, emissive:0x0369a1, emissiveIntensity:0.25}));
+  scr.position.set(0,0.62,0.05); lcdG.add(scr);
+}
+box(0.10,0.30,0.10,0x374151,-0.45,0.18,-0.05,lcdG);
+box(0.10,0.30,0.10,0x374151, 0.45,0.18,-0.05,lcdG);
+register('lcd', lcdG, INFO.lcd, ['power','scan','water']);
+
+// DS18B20 probe taped on the house right wall
+const dsG = new THREE.Group(); dsG.position.set(-2.58, 0.85, -1.35); dsG.rotation.z = 1.2; scene.add(dsG);
+cyl(0.065,0.065,0.55,0xd1d5db,0,0,0,dsG,20,{metalness:0.6, roughness:0.3});
+register('ds', dsG, INFO.ds, ['scan','power']);
+
+// one board label only (no label spam)
+addLabel(boardG, 'POWER BOARD', 0, 0.45, -1.78, '#14532d');
+
+/* ---------- wires: checked chain, neat lanes ---------- */
+const wireSets = {power:[], scan:[], water:[], wipe:[]};
+function w(layer, pts, color=0xd97706, r=0.026) {
+  const t = wire(pts, color, r);
+  wireSets[layer].push(t.mesh);
+  return t;
+}
+// CHECKED POWER CHAIN: panels + -> INA219 -> charge-cut -> TP4056 -> cell -> switch -> boost -> ESP32 VIN
+w('power', [[-2.85,1.05,-1.70],[-2.55,0.38,-2.05],[1.20,0.26,-2.10],[2.95,0.28,-1.55],...[B(0.48,0.34,-1.18)]], 0xf97316, 0.032); // panel+ to INA
+w('power', [[-3.05,0.85,-1.95],[-2.75,0.34,-2.30],[1.00,0.22,-2.35],[0.75,0.24,B(-1.95,0,-1.18)[2]]], 0x111827, 0.030); // panel- = GND to TP4056 B-
+w('scan',   [B(0.20,0.34,-1.18), B(-0.45,0.36,-1.18)], 0x7c3aed, 0.026); // INA out -> charge-cut COM (purple: scan path)
+w('power',  [B(-1.02,0.34,-1.18), B(-1.55,0.34,-1.18)], 0xf97316, 0.028); // charge-cut NC -> TP4056 IN+
+w('power',  [B(-1.95,0.30,-0.85), B(-1.95,0.36,-0.48)], 0xdc2626, 0.030); // TP4056 -> cell +
+w('power',  [B(-1.30,0.36,-0.18), B(-0.85,0.34,-0.18)], 0xdc2626, 0.030); // cell + -> switch
+w('power',  [B(-0.28,0.34,-0.18),[3.30,0.30,-0.55], B(1.60,0.34,-0.95)], 0xdc2626, 0.030); // switch -> boost IN
+w('power',  [B(1.72,0.36,-0.90),[4.30,0.30,0.10],[3.30,0.28,0.75], B(0.15,0.32,0.92)], 0xdc2626, 0.030); // boost 5V -> ESP32 VIN
+w('scan',   [B(0.80,0.34,-1.05),[3.85,0.30,-0.70], B(1.55,0.36,-0.15)], 0x7c3aed, 0.026); // panel+ tap -> load bank
+w('scan',   [B(0.35,0.32,0.92), B(1.30,0.34,0.45)], 0x7c3aed, 0.022); // ESP32 -> load bank coils
+w('power',  [B(1.88,0.30,1.85),[4.55,0.24,2.05],[1.20,0.22,2.15]], 0x111827, 0.024); // load bank return -> GND lane
+// signal wires (short, on/near board)
+w('water',  [B(0.10,0.30,1.35),[3.05,0.28,1.55],[4.30,0.32,0.35], B(1.88,0.40,0.10)], 0x2563eb, 0.024); // ESP32 IO16 -> pump relay IN
+w('water',  [B(1.62,0.32,0.10),[3.60,0.26,1.95],[0.40,0.24,2.55],[-1.25,0.30,1.85]], 0xdc2626, 0.024); // pump relay NO -> pump +
+w('water',  [[-1.75,0.22,1.85],[-0.60,0.20,2.62],[3.40,0.22,2.10]], 0x111827, 0.022); // pump - -> GND lane
+w('water',  [[-3.55,0.18,2.45],[-2.20,0.22,2.35],[0.40,0.26,1.95], B(-2.05,0.30,0.92)], 0x16a34a, 0.024); // soil AO -> IO35
+w('scan',   [[-5.45,0.55,0.45],[-4.60,0.30,1.05],[-2.60,0.24,2.05],[0.55,0.28,1.80], B(-2.12,0.30,0.70)], 0x16a34a, 0.022); // LDR -> IO34
+w('scan',   [[-2.55,0.95,-1.15],[-1.80,0.35,-2.28],[0.60,0.24,-2.42],[1.55,0.28,-1.55], B(-1.85,0.32,0.62)], 0x16a34a, 0.022); // DS18B20 -> IO4
+w('wipe',   [B(-0.60,0.30,0.55),[-0.90,0.26,0.95],[-2.40,0.32,0.55],[-2.85,0.75,0.15],[-2.85,1.20,-0.55]], 0xf59e0b, 0.024); // ESP32 IO18 -> wiper servo
+w('power',  [B(0.48,0.30,-0.88), B(-0.10,0.30,-0.45), B(-1.30,0.30,0.55)], 0x2563eb, 0.020); // I2C to INA219 (short)
+w('power',  [[B(0.20,0.30,0.70)[0],0.28,-1.05],[4.55,0.28,-1.35],[4.90,0.35,-1.50]], 0x0ea5e9, 0.020); // I2C to LCD
+
+/* ---------- layers ---------- */
+let layer = 'all';
+const dimMat = new THREE.MeshStandardMaterial({color:0x9ca3af, transparent:true, opacity:0.25, roughness:0.95});
+function setLayer(name) {
+  layer = name;
+  $$('[data-layer]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer === name)));
+  partGroups.forEach(p => {
+    const on = name === 'all' || p.layers.includes(name);
+    p.group.traverse(o => {
+      if (!o.isMesh || o.userData.noDim) return;
+      o.material = on ? o.userData.origMat : dimMat;
+      o.castShadow = on;
+    });
+  });
+  Object.entries(wireSets).forEach(([k, arr]) => arr.forEach(m => m.visible = (name === 'all' || k === name)));
+  tube.mesh.visible = (name === 'all' || name === 'water');
+  stream.mesh.visible = pumpOn && (name === 'all' || name === 'water');
+  const hints = {
+    all:['Whole model','House and water parts are your school model. The board on the right is the new electronics. Click any part.'],
+    power:['Power path','Follow the orange and red wires: panels → INA219 → charge-cut → TP4056 → cell → switch → boost → ESP32. Black is ground.'],
+    scan:['Solar scan','Purple wires carry the charge-cut and load-bank commands. Run a scan and watch K1–K6 light one by one.'],
+    water:['Water loop','Soil AO (green) goes to the ESP32. IO16 drives the pump relay (blue), and the red/black pair runs to the pump.'],
+    wipe:['Wiper path','The yellow wire goes from ESP32 IO18 up to the roof servo. It moves only when the verdict is DUST.']
+  };
+  const h = hints[name];
+  if (h) {
+    $('#infoTitle').textContent = h[0];
+    $('#infoChip').textContent = 'layer view';
+    $('#infoDesc').textContent = h[1];
+    $('#infoNote').textContent = 'Click a part for its full story. “Whole model” brings everything back.';
+    selGroup = null; refreshSelBox();
+  }
+}
+$$('[data-layer]').forEach(b => b.addEventListener('click', () => setLayer(b.dataset.layer)));
+let labelsOn = true;
+$('#labelsBtn').addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  $('#labelsBtn').setAttribute('aria-pressed', String(labelsOn));
+  allLabels.forEach(sp => sp.visible = labelsOn);
+});
+
+/* ---------- state ---------- */
+let fault = 'clean';
+let soilMoisture = 25;
+let pumpOn = true;
+let scanning = false, scanT0 = 0, wipeStart = -9999, wipeActive = false, camTween = null;
+
+const VKEY = {clean:'ok', dust:'dust', shade:'shade', heat:'heat', series:'series'};
+const VLABEL = {clean:'PANEL HEALTHY', dust:'DUSTY PANEL', shade:'PARTIAL SHADE', heat:'HEAT STRESS', series:'BAD JOINT / SERIES FAULT'};
+const VACTION = {
+  clean:'Action: none. The pump was paused for 6 s, then restored.',
+  dust:'Action: servo wipes the foam strip, then parks off the glass.',
+  shade:'Action: no wipe. A shadow is not dirt. The pump was paused for 6 s, then restored.',
+  heat:'Action: notify teacher. A hot panel makes less voltage. The pump was paused for 6 s, then restored.',
+  series:'Action: check the blue wires and solder joints. The pump was paused for 6 s, then restored.'
+};
+const VNOTE = {
+  clean:'All 7 points fit the healthy curve. A design value until the real model is tested.',
+  dust:'Low current, near-normal voltage. The wiper earns its place here.',
+  shade:'Current drops early in the sweep. A clean panel can still be shaded by the lamp or a pillar.',
+  heat:'Voltage drops more than current. The DS18B20 probe confirms this one.',
+  series:'Voltage collapses at high current. Check the joints before blaming the panel.'
+};
+function setVerdict(cls, text) {
+  const v = $('#verdict');
+  v.className = 'show ' + cls;
+  v.textContent = text;
+}
+function showFaultInfo() {
+  $('#infoTitle').textContent = VLABEL[fault];
+  $('#infoChip').textContent = 'after one scan';
+  $('#infoDesc').innerHTML = VACTION[fault];
+  $('#infoNote').innerHTML = VNOTE[fault];
+  selGroup = null; refreshSelBox();
+}
+$$('[data-fault]').forEach(b => b.addEventListener('click', () => {
+  fault = b.dataset.fault;
+  $$('[data-fault]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  applyFaultVisuals();
+  $('#step').textContent = 'Fault set to ' + VLABEL[fault] + '. Press “Run one scan”.';
+  if (fault !== 'clean') showPart('array');
+}));
+function applyFaultVisuals() {
+  panelGroups.forEach((pg, i) => {
+    pg.traverse(o => {
+      if (!o.isMesh || !o.material || !o.material.map) return;
+      if (!o.userData._faultOrig) o.userData._faultOrig = o.material;
+      const base = o.userData._faultOrig;
+      o.userData.origMat = base;
+      if (fault === 'dust' && i < 2) o.material = new THREE.MeshStandardMaterial({map:base.map, color:0xb08968, roughness:0.95});
+      else if (fault === 'shade' && i === 3) o.material = new THREE.MeshStandardMaterial({map:base.map, color:0x334155, roughness:0.6});
+      else if (fault === 'heat') o.material = new THREE.MeshStandardMaterial({map:base.map, color:0xfca5a5, emissive:0x991b1b, emissiveIntensity:0.22, roughness:0.5});
+      else o.material = base;
+    });
+  });
+}
+
+/* ---------- soil + pump ---------- */
+function setSoil(moisture) {
+  soilMoisture = moisture;
+  pumpOn = moisture < 35;
+  stream.mesh.visible = pumpOn && (layer === 'all' || layer === 'water');
+  pumpLampMat.emissiveIntensity = pumpOn ? 2.2 : 0.12;
+  pumpLampMat.color.setHex(pumpOn ? 0x22c55e : 0x475569);
+  prLedMat.emissiveIntensity = pumpOn ? 1.8 : 0.15;
+  soilMesh.material.color.setHex(pumpOn ? 0x78350f : 0x5b3a1a);
+  $('#step').textContent = pumpOn
+    ? 'Soil dry (' + moisture + '%). Pump ON — water flows jar → pump → tray.'
+    : 'Soil wet (' + moisture + '%). Pump OFF — the ESP32 saved the water.';
+}
+$$('[data-soil]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-soil]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  setSoil(b.dataset.soil === 'dry' ? 25 : 72);
+  showPart('tray');
+}));
+
+/* ---------- scan ---------- */
+function setLbLeds(activeIdx) {
+  lbLedMats.forEach((m, i) => {
+    const on = i === activeIdx;
+    m.emissiveIntensity = on ? 2.4 : 0.12;
+    m.color.setHex(on ? 0xef4444 : 0x991b1b);
+  });
+  crLedMat.emissiveIntensity = activeIdx >= 0 ? 2.4 : 0.25;
+  tpLedRMat.emissiveIntensity = activeIdx >= 0 ? 0.1 : 1.6;
+  tpLedGMat.emissiveIntensity = activeIdx >= 0 ? 0.1 : 0.15;
+}
+function flyTo(pos, target) {
+  camTween = {fromPos:camera.position.clone(), toPos:pos.clone(), fromTg:controls.target.clone(), toTg:target.clone(), t0:performance.now(), dur:900};
+}
+function startScan() {
+  if (scanning) return;
+  scanning = true; scanT0 = performance.now(); wipeActive = false;
+  pumpLampMat.emissiveIntensity = 0.12;
+  prLedMat.emissiveIntensity = 0.12;
+  stream.mesh.visible = false;
+  $('#scanBtn').disabled = true;
+  $('#scanBtn').textContent = 'Scanning…';
+  setVerdict('shade', 'SCANNING…');
+  flyTo(new THREE.Vector3(2.2, 3.4, 6.4), new THREE.Vector3(2.9, 0.5, 0.1));
+  showPart('loadbank');
+  $('#step').textContent = 'Scan: pump paused · charger cut · K1–K6 ON one by one · INA219 reads each point…';
+  setTimeout(() => {
+    scanning = false;
+    $('#scanBtn').disabled = false;
+    $('#scanBtn').textContent = '▶ Run one scan';
+    setLbLeds(-1);
+    setSoil(soilMoisture);
+    setVerdict(VKEY[fault], VLABEL[fault]);
+    showFaultInfo();
+    if (fault === 'dust') {
+      wipeActive = true; wipeStart = performance.now();
+      $('#step').textContent = 'DUST detected → servo wipes the foam strip, then parks off the glass.';
+      flyTo(new THREE.Vector3(-1.2, 3.2, 4.8), new THREE.Vector3(-3.4, 1.3, -1.2));
+    } else {
+      $('#step').textContent = VACTION[fault];
+      flyTo(CAM_HOME, TARGET_HOME);
+    }
+  }, 5000);
+}
+$('#scanBtn').addEventListener('click', startScan);
+$('#resetCam').addEventListener('click', () => flyTo(CAM_HOME, TARGET_HOME));
+
+/* ---------- picking ---------- */
+const ray = new THREE.Raycaster();
+const ptr = new THREE.Vector2();
+let downAt = 0, downX = 0, downY = 0;
+renderer.domElement.addEventListener('pointerdown', e => { downAt = performance.now(); downX = e.clientX; downY = e.clientY; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (performance.now() - downAt > 350) return;
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+  ptr.x = (e.clientX / innerWidth) * 2 - 1;
+  ptr.y = -(e.clientY / innerHeight) * 2 + 1;
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(pickMeshes, false);
+  if (!hits.length) return;
+  const id = hits[0].object.userData.partId;
+  if (id && PARTS[id]) showPart(id);
+});
+
+/* ---------- animate ---------- */
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const now = performance.now();
+  const t = clock.elapsedTime;
+  if (camTween) {
+    const k = Math.min(1, (now - camTween.t0) / camTween.dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    camera.position.lerpVectors(camTween.fromPos, camTween.toPos, e);
+    controls.target.lerpVectors(camTween.fromTg, camTween.toTg, e);
+    if (k >= 1) camTween = null;
+  }
+  if (scanning) {
+    const el = (now - scanT0) / 1000;
+    setLbLeds(Math.min(5, Math.floor(el / 0.72)));
+  }
+  if (pumpOn && !scanning && (layer === 'all' || layer === 'water')) {
+    stream.mesh.visible = true;
+    drops.forEach((d, i) => {
+      d.position.copy(dropCurve.getPoint((t * 0.55 + i / drops.length) % 1));
+      d.visible = true;
+    });
+  } else {
+    if (!scanning) stream.mesh.visible = false;
+    drops.forEach(d => d.visible = false);
+  }
+  if (wipeActive) {
+    const el = (now - wipeStart) / 1000;
+    if (el < 2.6) wiperPivot.rotation.y = wiperBaseAngle + Math.sin((el / 2.6) * Math.PI * 3) * 0.85;
+    else {
+      wiperPivot.rotation.y = wiperBaseAngle;
+      wipeActive = false;
+      $('#step').textContent = 'Wipe done. Servo parked at 0° — off the glass, no shade. Pump restored.';
+    }
+  }
+  if (selGroup === wiperPivot || selGroup === arrayG) refreshSelBox();
+  bulb.material.emissiveIntensity = 2.0 + Math.sin(t * 2.2) * 0.2;
+  controls.update();
+  renderer.render(scene, camera);
+}
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* init */
+applyFaultVisuals();
+setSoil(25);
+setLayer('all');
+showPart('esp');
+$('#step').textContent = 'Soil dry (25%). Pump ON — water flows jar → pump → tray. Press “Run one scan” to test the panel.';
+animate();
+</script>
+</body>
+</html>
